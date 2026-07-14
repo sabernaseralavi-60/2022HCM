@@ -1,0 +1,202 @@
+---
+title: "فصل ۲۲ | Chapter 22 — میدان‌های ترافیکی | Roundabouts"
+---
+
+::: {.callout-note appearance="minimal"}
+::: {.lang-fa}
+**متناظر با متن رسمی:** HCM7، جلد ۳ (جریان با وقفه)، فصل ۲۲ «میدان‌های ترافیکی».
+:::
+::: {.lang-en}
+**Maps to the official text:** HCM7, Volume 3 (Interrupted Flow), Chapter 22 "Roundabouts."
+:::
+:::
+
+## نه ایست، نه چراغ — فقط تسلیم | Neither STOP nor signal — just yield
+
+::: {.lang-fa}
+میدان‌های ترافیکی سومین و آخرین عضو خانواده‌ی «تقاطع‌های بدون چراغ» در این کتاب‌اند. مثل [فصل ۲۰](ch20-twsc-intersections.qmd) و [فصل ۲۱](ch21-awsc-intersections.qmd)، اینجا هم هیچ چراغ راهنمایی وجود ندارد؛ اما بر خلاف آن دو، اصلاً تابلوی ایست هم نیست — فقط تابلوی «تسلیم (YIELD)». راننده‌ی ورودی باید به ترافیکِ در حالِ چرخش (circulating flow) که از سمت چپ می‌آید تسلیم شود و منتظر شکاف مناسب بماند.
+
+این یعنی از نظر ریاضی، میدان‌ها به همان خانواده‌ی «پذیرش شکاف» تعلق دارند که در فصل ۲۰ دیدیم — HCM7 حتی صراحتاً می‌گوید میدان‌ها از همان **فرمول تأخیر کنترلِ TWSC** استفاده می‌کنند. تنها چیزی که فرق دارد، مدل *ظرفیت* است.
+:::
+::: {.lang-en}
+Roundabouts are the third and final member of the "unsignalized intersection" family in this book. Like [Chapter 20](ch20-twsc-intersections.qmd) and [Chapter 21](ch21-awsc-intersections.qmd), there's no traffic signal here either; but unlike those two, there isn't even a STOP sign — just a YIELD sign. An entering driver must yield to the circulating flow coming from the left and wait for a suitable gap.
+
+Mathematically, that means roundabouts belong to the same "gap acceptance" family we saw in Chapter 20 — HCM7 explicitly states that roundabouts use the same **TWSC control-delay formula**. The only thing that's different is the *capacity* model.
+:::
+
+## معادلات کلیدی | Key equations
+
+::: {.lang-fa}
+### ظرفیت ورودی (مدل رگرسیونی)
+
+به‌جای شکاف بحرانی/فاصله‌ی پیروی، HCM7 برای میدان‌ها یک مدل رگرسیونیِ نمایی مستقیم بر پایه‌ی جریان چرخشی ارائه می‌دهد — برگرفته از داده‌های میدانی واقعیِ میدان‌های آمریکا. برای یک ورودی تک‌خطه‌ی مقابلِ یک خط چرخشی:
+:::
+::: {.lang-en}
+### Entry capacity (a regression model)
+
+Instead of critical headway/follow-up headway, HCM7 gives roundabouts a direct exponential regression model based on the circulating flow — fitted from real field data at U.S. roundabouts. For a single-lane entry conflicted by one circulating lane:
+:::
+
+$$c_{e} = 1{,}380\, e^{-0.00102\, v_{c}}$$
+
+::: {.lang-fa}
+| نماد | تعریف | واحد |
+|---|---|---|
+| $c_e$ | ظرفیت ورودی (سواری‌معادل) | pc/h |
+| $v_c$ | جریان چرخشیِ تداخلی | pc/h |
+
+هرچه جریان چرخشی بیشتر شود، ظرفیت ورودی به‌صورت نمایی افت می‌کند — نه خطی. این یعنی نزدیک ظرفیت، حتی یک افزایش کوچک در جریان چرخشی می‌تواند اثر نامتناسبی روی ظرفیت ورودی بگذارد.
+:::
+::: {.lang-en}
+| Symbol | Definition | Units |
+|---|---|---|
+| $c_e$ | Entry capacity (passenger-car equivalent) | pc/h |
+| $v_c$ | Conflicting circulating flow | pc/h |
+
+As circulating flow increases, entry capacity drops off *exponentially* — not linearly. Near capacity, even a small increase in circulating flow can have a disproportionate effect on entry capacity.
+:::
+
+### تأخیر کنترل (همان فرمول TWSC) | Control delay (the same TWSC formula)
+
+$$d = \frac{3600}{c_e}+900\,T\left[(x-1)+\sqrt{(x-1)^2+\frac{3600}{c_e}\cdot\frac{x}{450\,T}}\right]+5, \qquad x = \frac{v_e}{c_e}$$
+
+::: {.lang-fa}
+که $v_e$ تقاضای ورودیِ همان خط (veh/h) است. این دقیقاً همان فرمول [فصل ۲۰](ch20-twsc-intersections.qmd) است، فقط با $c_m = c_e$.
+
+### معیار سطح سرویس
+
+همان جدول فصل‌های ۲۰ و ۲۱:
+:::
+::: {.lang-en}
+where $v_e$ is the entry demand for that lane (veh/h). This is exactly the [Chapter 20](ch20-twsc-intersections.qmd) formula, just with $c_m = c_e$.
+
+### LOS criteria
+
+The same table as Chapters 20 and 21:
+:::
+
+| LOS | تأخیر کنترل / Control Delay (s/veh) |
+|:---:|:---|
+| A | 0 – 10 |
+| B | > 10 – 15 |
+| C | > 15 – 25 |
+| D | > 25 – 35 |
+| E | > 35 – 50 |
+| F | > 50، یا v/c > 1.0 / or v/c > 1.0 |
+
+## ماشین‌حساب تعاملی: ظرفیت ورودی میدان | Interactive calculator: roundabout entry capacity
+
+::: {.lang-fa}
+جریان چرخشی و تقاضای ورودی را تغییر دهید و ببینید ظرفیت، تأخیر، و LOS چطور واکنش نشان می‌دهند.
+:::
+::: {.lang-en}
+Change the circulating flow and entry demand and watch capacity, delay, and LOS respond.
+:::
+
+<div class="ojs-inputs">
+```{ojs}
+viewof rb_in = Inputs.form({
+  vc: Inputs.range([0, 1400], {value: 500, step: 10, label: "جریان چرخشی / Circulating flow vc (veh/h)"}),
+  ve: Inputs.range([0, 1000], {value: 300, step: 10, label: "تقاضای ورودی / Entry demand ve (veh/h)"})
+})
+```
+</div>
+
+```{ojs}
+rb_T = 0.25
+rb_delayf = (x, cm, T) => 3600 / cm + 900 * T * ((x - 1) + Math.sqrt(Math.pow(x - 1, 2) + (3600 / cm) * (x / (450 * T)))) + 5
+rb_losOf = d => {
+  if (d <= 10) return "A";
+  if (d <= 15) return "B";
+  if (d <= 25) return "C";
+  if (d <= 35) return "D";
+  if (d <= 50) return "E";
+  return "F";
+}
+rb_ce = 1380 * Math.exp(-0.00102 * rb_in.vc)
+rb_x = rb_in.ve / rb_ce
+rb_d = rb_delayf(rb_x, rb_ce, rb_T)
+rb_LOS = rb_x > 1.0 ? "F" : rb_losOf(rb_d)
+```
+
+<div class="result-card">
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">ظرفیت ورودی / Entry capacity c<sub>e</sub></div>
+  <div class="stat-value">${rb_ce.toFixed(0)} <span style="font-size:0.5em">veh/h</span></div>
+  <div class="stat-sub">v/c = ${rb_x.toFixed(2)}</div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">تأخیر کنترل / Control delay d</div>
+  <div class="stat-value">${rb_d.toFixed(1)} <span style="font-size:0.5em">s/veh</span></div>
+</div>`
+```
+</div>
+
+```{ojs}
+html`<div class="los-badge los-${rb_LOS.toLowerCase()}"><span class="dot"></span>LOS ${rb_LOS}</div>`
+```
+
+### نمودار حساسیت: ظرفیت ورودی در برابر جریان چرخشی | Sensitivity chart: entry capacity vs. circulating flow
+
+::: {.lang-fa}
+این نمودار افتِ نمایی ظرفیت ورودی را با افزایش جریان چرخشی نشان می‌دهد — دقیقاً همان رفتاری که در معادله‌ی بالا دیدیم.
+:::
+::: {.lang-en}
+This chart shows the exponential drop in entry capacity as circulating flow rises — exactly the behavior we saw in the equation above.
+:::
+
+```{ojs}
+rb_curve = d3.range(0, 1401, 20).map(vc => ({vc, ce: 1380 * Math.exp(-0.00102 * vc)}))
+```
+
+```{ojs}
+Plot.plot({
+  width: Math.min(760, width),
+  height: 340,
+  marginLeft: 60,
+  x: {label: "جریان چرخشی / Circulating flow vc (veh/h) →"},
+  y: {label: "↑ ظرفیت ورودی / Entry capacity ce (veh/h)", grid: true},
+  marks: [
+    Plot.line(rb_curve, {x: "vc", y: "ce", stroke: "var(--series-1)", strokeWidth: 2.5}),
+    Plot.dot([{vc: rb_in.vc, ce: rb_ce}], {x: "vc", y: "ce", r: 6, fill: "var(--series-1)", stroke: "var(--text-primary)"}),
+    Plot.ruleY([rb_in.ve], {stroke: "var(--text-muted)", strokeDasharray: "4,3"}),
+    Plot.text([{vc: 20, ce: rb_in.ve}], {x: "vc", y: "ce", text: ["ve (entry demand)"], dy: -8, textAnchor: "start", fill: "var(--text-muted)", fontSize: 11})
+  ]
+})
+```
+
+::: {.worked-example}
+::: {.lang-fa}
+**مثال حل‌شده** (مطابق مقادیر پیش‌فرض بالا): $v_c=500$ veh/h، $v_e=300$ veh/h.
+
+- $c_e = 1380 \times e^{-0.00102\times500} = 1380\times0.600 \approx 829$ veh/h
+- $x = 300/829 = 0.362$
+- $d = \dfrac{3600}{829}+900\times0.25\left[(0.362-1)+\sqrt{(0.362-1)^2+\dfrac{3600}{829}\times\dfrac{0.362}{112.5}}\right]+5 \approx 11.8$ s/veh → **LOS B**
+:::
+::: {.lang-en}
+**Worked example** (matching the calculator's defaults above): $v_c=500$ veh/h, $v_e=300$ veh/h.
+
+- $c_e = 1380 \times e^{-0.00102\times500} = 1380\times0.600 \approx 829$ veh/h
+- $x = 300/829 = 0.362$
+- $d = \dfrac{3600}{829}+900\times0.25\left[(0.362-1)+\sqrt{(0.362-1)^2+\dfrac{3600}{829}\times\dfrac{0.362}{112.5}}\right]+5 \approx 11.8$ s/veh → **LOS B**
+:::
+:::
+
+::: {.callout-warning}
+::: {.lang-fa}
+**دامنه‌ی اعتبار:** مدل ظرفیت بالا فقط برای ورودیِ تک‌خطه‌ی مقابلِ یک خط چرخشی معتبر است (معادله‌ی ۲۲-۱ HCM7). میدان‌های دوخطه از معادلات متفاوتی (۲۲-۲ تا ۲۲-۵) استفاده می‌کنند که در این خلاصه پیاده‌سازی نشده‌اند.
+:::
+::: {.lang-en}
+**Scope note:** the capacity model above applies only to a single-lane entry against one circulating lane (HCM7 Equation 22-1). Two-lane roundabouts use different equations (22-2 through 22-5) not implemented in this summary.
+:::
+:::
+
+::: {.lang-fa}
+با این سه فصل — TWSC، AWSC، و میدان — خانواده‌ی تقاطع‌های بدون چراغ کامل شد. فصل پایانی (فصل ۹) همه‌ی فرمول‌های این کتاب را در یک مرجع سریع کنار هم می‌گذارد.
+:::
+::: {.lang-en}
+With these three chapters — TWSC, AWSC, and roundabouts — the unsignalized-intersection family is complete. The final chapter (Chapter 9) gathers every formula in this book into one quick-reference sheet.
+:::

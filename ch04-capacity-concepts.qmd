@@ -1,23 +1,23 @@
 ---
-title: "۱. مبانی ظرفیت و سطح سرویس | 1. Capacity & LOS Fundamentals"
+title: "فصل ۴ | Chapter 4 — مفاهیم عملیات ترافیک و ظرفیت | Traffic Operations and Capacity Concepts"
 ---
 
 ::: {.callout-note appearance="minimal"}
 ::: {.lang-fa}
-**متناظر با متن رسمی:** HCM7، جلد ۱ (مفاهیم)، فصل ۴ «مفاهیم عملیات ترافیک و ظرفیت» و فصل ۵ «مفاهیم کیفیت و سطح سرویس».
+**متناظر با متن رسمی:** HCM7، جلد ۱ (مفاهیم)، فصل ۴ «مفاهیم عملیات ترافیک و ظرفیت».
 :::
 ::: {.lang-en}
-**Maps to the official text:** HCM7, Volume 1 (Concepts), Chapter 4 "Traffic Operations and Capacity Concepts" and Chapter 5 "Quality and Level-of-Service Concepts."
+**Maps to the official text:** HCM7, Volume 1 (Concepts), Chapter 4 "Traffic Operations and Capacity Concepts."
 :::
 :::
 
 ## چرا این فصل مهم است | Why this chapter matters
 
 ::: {.lang-fa}
-پیش از آنکه سراغ یک آزادراه، تقاطع چراغ‌دار، یا تقاطع بدون چراغ برویم، باید زبان مشترک HCM را یاد بگیریم. تقریباً هر فصل HCM7 — از فصل ۱۰ تا ۲۴ — روی همین چند مفهوم بنا شده: **تقاضا**، **ظرفیت**، **نسبت حجم به ظرفیت**، و **سطح سرویس (LOS)**. اگر این چهار مفهوم را خوب بفهمید، خواندن هر فصل دیگر این کتاب بسیار ساده‌تر می‌شود.
+پیش از آنکه سراغ یک آزادراه، تقاطع چراغ‌دار، یا تقاطع بدون چراغ برویم، باید زبان مشترک HCM را یاد بگیریم. تقریباً هر فصل روش‌شناسیِ HCM7 — از فصل ۱۰ تا ۲۴ — روی همین چند مفهوم بنا شده: **تقاضا**، **ظرفیت**، و **نسبت حجم به ظرفیت**. اگر این مفاهیم را خوب بفهمید، خواندن هر فصل دیگر این کتاب بسیار ساده‌تر می‌شود. (مفهوم خواهرِ این فصل، سطح سرویس، در [فصل ۵](ch05-los-concepts.qmd) می‌آید.)
 :::
 ::: {.lang-en}
-Before we get to a freeway, a signalized intersection, or an unsignalized one, we need HCM's shared vocabulary. Nearly every methodological chapter in HCM7 — Chapters 10 through 24 — is built on the same handful of concepts: **demand**, **capacity**, the **volume-to-capacity ratio**, and **Level of Service (LOS)**. Get comfortable with these four, and every other chapter in this book gets a lot easier to read.
+Before we get to a freeway, a signalized intersection, or an unsignalized one, we need HCM's shared vocabulary. Nearly every methodological chapter in HCM7 — Chapters 10 through 24 — is built on the same handful of concepts here: **demand**, **capacity**, and the **volume-to-capacity ratio**. Get comfortable with these, and every other chapter in this book gets a lot easier to read. (This chapter's sister concept, level of service, comes next in [Chapter 5](ch05-los-concepts.qmd).)
 :::
 
 ## حجم، تقاضا، نرخ جریان: سه واژه‌ی شبیه به هم | Volume, demand, and flow rate: three similar-sounding terms
@@ -97,25 +97,6 @@ $$X = \frac{v}{c}$$
 When $X < 1$ there's spare capacity; at $X = 1$ the facility runs exactly at its capacity edge; and when $X > 1$ demand exceeds capacity and the queue grows without bound (oversaturation). In later chapters, you'll see X feed directly into nearly every HCM delay equation.
 :::
 
-## مفهوم سطح سرویس (LOS) | The idea of Level of Service (LOS)
-
-::: {.lang-fa}
-**سطح سرویس (Level of Service – LOS)** روشی است برای ترجمه‌ی یک عدد فنی (تأخیر، تراکم، سرعت، یا هر شاخص دیگر) به یک حرف قابل‌فهم از A (بهترین) تا F (بدترین) — دقیقاً مثل نمره دادن به کیفیت سفر از دید کاربر.
-
-نکته‌ی مهمی که تازه‌واردها معمولاً از آن غافل می‌شوند: **معیار LOS برای هر نوع تسهیل فرق می‌کند.** «B بودن» در یک آزادراه به‌معنای چگالی کم است؛ «B بودن» در یک تقاطع چراغ‌دار به‌معنای تأخیر کم است. حتی آستانه‌های عددی هم بین انواع تقاطع فرق دارد — یک تقاطع بدون چراغ با ۳۰ ثانیه تأخیر می‌تواند LOS D بگیرد، در حالی‌که همان ۳۰ ثانیه در یک تقاطع چراغ‌دار فقط LOS C است؛ زیرا کاربران به‌طور طبیعی انتظار متفاوتی از این دو نوع تسهیل دارند. جدول زیر پیش‌نمایشی از فصل‌های بعدی است:
-:::
-::: {.lang-en}
-**Level of Service (LOS)** translates a technical number — delay, density, speed, or some other measure — into a letter grade from A (best) to F (worst) that's easy to communicate, much like grading trip quality from the traveler's point of view.
-
-A point newcomers often miss: **the LOS yardstick changes by facility type.** Being "LOS B" on a freeway means low density; being "LOS B" at a signalized intersection means low delay. Even the numeric thresholds differ between intersection types — an unsignalized intersection with 30 s of delay can be LOS D, while the same 30 s at a signalized intersection is only LOS C, because users naturally hold the two facility types to different expectations. The table below previews what's coming in later chapters:
-:::
-
-| نوع تسهیل / Facility | معیار LOS / LOS measure | فصل / Chapter |
-|---|---|---|
-| آزادراه (پایه) / Basic freeway segment | چگالی (pc/mi/ln) / Density | [۲ / Ch. 2](02-freeway-facilities.qmd) |
-| تقاطع چراغ‌دار / Signalized intersection | تأخیر کنترل (s/veh) / Control delay | [۳ / Ch. 3](03-signalized-intersections.qmd) |
-| تقاطع بدون چراغ / Unsignalized intersection | تأخیر کنترل (s/veh) / Control delay | [۴ / Ch. 4](04-unsignalized-intersections.qmd) |
-
 ## ماشین‌حساب تعاملی: کاوشگر PHF | Interactive calculator: PHF explorer
 
 ::: {.lang-fa}
@@ -125,12 +106,14 @@ A point newcomers often miss: **the LOS yardstick changes by facility type.** Be
 Play with the sliders below to see how a lower PHF (peakier traffic) pushes the true peak flow rate well above the average hourly volume — the number designers actually have to provide capacity for.
 :::
 
+<div class="ojs-inputs">
 ```{ojs}
 viewof phf_in = Inputs.form({
   V: Inputs.range([200, 3000], {value: 1200, step: 20, label: "حجم ساعتی / Hourly volume V (veh/h)"}),
   PHF: Inputs.range([0.70, 1.00], {value: 0.90, step: 0.01, label: "ضریب ساعت اوج / Peak hour factor PHF"})
 })
 ```
+</div>
 
 ```{ojs}
 phf_v = phf_in.V / phf_in.PHF
@@ -217,8 +200,8 @@ So even though the average hourly volume is 1,000 vehicles, the facility needs t
 :::
 
 ::: {.lang-fa}
-پیش به فصل بعدی: از این مفاهیم پایه شروع می‌کنیم و روی اولین تسهیل واقعی — بخش‌های پایه‌ی آزادراه — پیاده می‌کنیم.
+فصل بعدی، فصل ۵، سراغ مفهوم خواهرِ ظرفیت می‌رود: سطح سرویس — همان حرفی که ظرفیت و نسبت v/c را به یک نمره‌ی قابل‌فهم برای انسان تبدیل می‌کند.
 :::
 ::: {.lang-en}
-On to the next chapter: we'll take these foundations and apply them to our first real facility type — basic freeway segments.
+Chapter 5 next turns to capacity's sister concept: level of service — the letter grade that turns capacity and the v/c ratio into something humans can actually communicate.
 :::

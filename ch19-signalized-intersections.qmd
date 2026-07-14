@@ -1,5 +1,5 @@
 ---
-title: "۳. تقاطع‌های چراغ‌دار | 3. Signalized Intersections"
+title: "فصل ۱۹ | Chapter 19 — تقاطع‌های چراغ‌دار | Signalized Intersections"
 ---
 
 ::: {.callout-note appearance="minimal"}
@@ -75,7 +75,7 @@ $$d_2 = 900\,T\left[(X-1) + \sqrt{(X-1)^2 + \frac{8\,k\,I\,X}{cT}}\right]$$
 | $k$ | ضریب تأخیر افزایشی (کنترل‌گر): ۰.۵۰ برای پیش‌زمان‌بندی/هماهنگ، تا ۰.۰۴ برای عملگر بهینه | — | — |
 | $I$ | ضریب فیلترینگ بالادست: ۱.۰۰ برای تقاطع مجزا، پایین‌تر برای تقاطع‌های نزدیک به هم | — | — |
 
-نسبت حجم به ظرفیت (X) دقیقاً همان مفهومی است که در [فصل ۱](01-fundamentals.qmd) دیدیم — اینجا فقط برای یک گروه خط مشخص محاسبه می‌شود.
+نسبت حجم به ظرفیت (X) دقیقاً همان مفهومی است که در [فصل ۴](ch04-capacity-concepts.qmd) دیدیم — اینجا فقط برای یک گروه خط مشخص محاسبه می‌شود.
 :::
 ::: {.lang-en}
 | Symbol | Definition | US units | Metric units |
@@ -90,7 +90,7 @@ $$d_2 = 900\,T\left[(X-1) + \sqrt{(X-1)^2 + \frac{8\,k\,I\,X}{cT}}\right]$$
 | $k$ | Incremental delay factor (controller type): 0.50 for pretimed/coordinated, down to 0.04 for well-optimized actuated | — | — |
 | $I$ | Upstream filtering factor: 1.00 for an isolated intersection, lower for closely spaced signals | — | — |
 
-The volume-to-capacity ratio (X) is exactly the concept from [Chapter 1](01-fundamentals.qmd) — here it's just computed for one specific lane group.
+The volume-to-capacity ratio (X) is exactly the concept from [Chapter 4](ch04-capacity-concepts.qmd) — here it's just computed for one specific lane group.
 :::
 
 ### معیار سطح سرویس | LOS criteria
@@ -255,13 +255,13 @@ Plot.plot({
 **چرا نمودار حتی فراتر از v/c=۱.۰ هم بالا می‌رود؟** بر خلاف فصل آزادراه، فرمول $d_2$ برای تمام مقادیر X — از جمله شرایط کاملاً اشباع — معتبر است (خودِ HCM7 این را تصریح می‌کند). به همین دلیل منحنیِ این فصل، بر خلاف فصل ۲، بعد از v/c=۱.۰ متوقف نمی‌شود.
 :::
 ::: {.lang-en}
-**Why does the curve keep climbing past v/c = 1.0?** Unlike the freeway chapter, the $d_2$ formula is explicitly valid for all values of X — including fully oversaturated conditions (HCM7 states this directly). That's why, unlike Chapter 2's curve, this one doesn't stop at v/c = 1.0.
+**Why does the curve keep climbing past v/c = 1.0?** Unlike the freeway chapter, the $d_2$ formula is explicitly valid for all values of X — including fully oversaturated conditions (HCM7 states this directly). That's why, unlike Chapter 12's curve, this one doesn't stop at v/c = 1.0.
 :::
 :::
 
 ::: {.lang-fa}
-فصل بعد، به تقاطع‌هایی می‌رویم که اصلاً چراغ ندارند — و می‌بینیم چگونه رانندگان با پذیرش شکاف (gap acceptance) بین وسایل نقلیه‌ی خیابان اصلی جا باز می‌کنند.
+فصل بعد (فصل ۲۰)، به تقاطع‌هایی می‌رویم که اصلاً چراغ ندارند — و می‌بینیم چگونه رانندگان با پذیرش شکاف (gap acceptance) بین وسایل نقلیه‌ی خیابان اصلی جا باز می‌کنند.
 :::
 ::: {.lang-en}
-Next chapter, we move to intersections with no signal at all — and see how drivers navigate by accepting gaps in the major-street traffic stream.
+Next chapter (Chapter 20), we move to intersections with no signal at all — and see how drivers navigate by accepting gaps in the major-street traffic stream.
 :::

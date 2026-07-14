@@ -1,13 +1,13 @@
 ---
-title: "۴. تقاطع‌های بدون چراغ | 4. Unsignalized Intersections"
+title: "فصل ۲۰ | Chapter 20 — تقاطع‌های دوطرفه‌ی ایست | Two-Way STOP-Controlled (TWSC) Intersections"
 ---
 
 ::: {.callout-note appearance="minimal"}
 ::: {.lang-fa}
-**متناظر با متن رسمی:** HCM7، جلد ۳، فصل ۲۰ «تقاطع‌های دوطرفه‌ی ایست (TWSC)» — تمرکز اصلی این فصل — به‌همراه مروری بر فصل ۲۱ «تقاطع‌های چهارطرفه‌ی ایست (AWSC)» و فصل ۲۲ «میدان‌های ترافیکی (Roundabouts)».
+**متناظر با متن رسمی:** HCM7، جلد ۳ (جریان با وقفه)، فصل ۲۰ «تقاطع‌های دوطرفه‌ی ایست (TWSC)».
 :::
 ::: {.lang-en}
-**Maps to the official text:** HCM7, Volume 3, Chapter 20 "Two-Way STOP-Controlled (TWSC) Intersections" — the main focus here — plus an overview of Chapter 21 "All-Way STOP-Controlled (AWSC) Intersections" and Chapter 22 "Roundabouts."
+**Maps to the official text:** HCM7, Volume 3 (Interrupted Flow), Chapter 20 "Two-Way STOP-Controlled (TWSC) Intersections."
 :::
 :::
 
@@ -19,7 +19,7 @@ title: "۴. تقاطع‌های بدون چراغ | 4. Unsignalized Intersection
 - **شکاف بحرانی ($t_c$):** کوتاه‌ترین فاصله‌ی زمانی بین دو خودروی متوالیِ خیابان اصلی که یک راننده‌ی معمولیِ خیابان فرعی حاضر است بپذیرد و حرکت کند.
 - **فاصله‌ی پیروی ($t_f$):** حداقل فاصله‌ی زمانی بین حرکت دو خودروی متوالیِ خیابان فرعی که از یک شکاف طولانی استفاده می‌کنند (مشابه نرخ اشباع در تقاطع چراغ‌دار، اما برای صف‌ِ منتظر شکاف).
 
-هرچه جریان خیابان اصلی بیشتر باشد، شکاف‌های قابل‌قبول کمیاب‌تر می‌شوند و ظرفیت حرکت فرعی افت می‌کند.
+هرچه جریان خیابان اصلی بیشتر باشد، شکاف‌های قابل‌قبول کمیاب‌تر می‌شوند و ظرفیت حرکت فرعی افت می‌کند. این تقاطع اولین عضو از «خانواده‌ی تقاطع‌های بدون چراغ» است — دو خویشاوند دیگرش، AWSC و میدان ترافیکی، در [فصل ۲۱](ch21-awsc-intersections.qmd) و [فصل ۲۲](ch22-roundabouts.qmd) می‌آیند.
 :::
 ::: {.lang-en}
 At an unsignalized intersection, no signal takes turns for anyone. Instead, minor-street drivers have to **find and accept a suitable gap** in the major-street stream — much like a pedestrian judging when to cross a busy street. This "gap acceptance" theory rests on completely different math from the last chapter: instead of cycle length and green time, our main inputs are the **conflicting flow rate** and two driver-behavior parameters: **critical headway** and **follow-up headway**.
@@ -27,7 +27,7 @@ At an unsignalized intersection, no signal takes turns for anyone. Instead, mino
 - **Critical headway ($t_c$):** the shortest gap between two consecutive major-street vehicles that a typical minor-street driver is willing to accept and go.
 - **Follow-up headway ($t_f$):** the minimum time between successive minor-street vehicles using the same long gap (similar to saturation flow at a signal, but for the queue waiting on a gap).
 
-The busier the major street, the scarcer acceptable gaps become, and minor-movement capacity drops accordingly.
+The busier the major street, the scarcer acceptable gaps become, and minor-movement capacity drops accordingly. This is the first member of the "unsignalized-intersection family" — its two relatives, AWSC and roundabouts, follow in [Chapter 21](ch21-awsc-intersections.qmd) and [Chapter 22](ch22-roundabouts.qmd).
 :::
 
 ## معادلات کلیدی | Key equations
@@ -87,10 +87,10 @@ The constant "+5" seconds accounts for deceleration to a stop and re-acceleratio
 ### معیار سطح سرویس | LOS criteria
 
 ::: {.lang-fa}
-این جدول با جدول تقاطع چراغ‌دار فرق دارد — چون کاربران به‌طور طبیعی انتظار تأخیر بیشتری از یک تقاطع بدون چراغ ندارند و بی‌قاعدگی آن را دیرتر می‌بخشند:
+این جدول با جدول تقاطع چراغ‌دار فرق دارد — چون کاربران به‌طور طبیعی انتظار تأخیر بیشتری از یک تقاطع بدون چراغ ندارند و بی‌قاعدگی آن را دیرتر می‌بخشند. این جدول در سراسر کل خانواده‌ی تقاطع‌های بدون چراغ (TWSC، AWSC، میدان) یکسان است:
 :::
 ::: {.lang-en}
-This table differs from the signalized one — users don't naturally expect more delay from an unsignalized intersection, so they're less forgiving of it:
+This table differs from the signalized one — users don't naturally expect more delay from an unsignalized intersection, so they're less forgiving of it. This table is the same across the entire unsignalized-intersection family (TWSC, AWSC, roundabouts):
 :::
 
 | LOS | تأخیر کنترل / Control Delay (s/veh) |
@@ -219,92 +219,18 @@ Plot.plot({
 :::
 :::
 
-## خانواده‌ی تقاطع‌های بدون چراغ: AWSC و میدان‌های ترافیکی | The unsignalized-intersection family: AWSC and roundabouts
-
+::: {.callout-tip}
 ::: {.lang-fa}
-TWSC تنها عضو این خانواده نیست. دو خویشاوند نزدیک آن اینجایند:
+**چرا نمودار حتی فراتر از v/c=۱.۰ هم بالا می‌رود؟** فرمول تأخیر بالا برای تمام مقادیر x — از جمله شرایط کاملاً اشباع — معتبر است.
 :::
 ::: {.lang-en}
-TWSC isn't the only member of this family. Two close relatives:
-:::
-
-### تقاطع چهارطرفه‌ی ایست (AWSC، فصل ۲۱) | All-Way STOP-Controlled intersections (AWSC, Chapter 21)
-
-::: {.lang-fa}
-اینجا **همه‌ی** رویکردها تابلوی ایست دارند، پس دیگر «خیابان اصلی/فرعی» بی‌معنی است — نوبت‌دهی از طریق قاعده‌ی نانوشته‌ی «اول کسی که زودتر رسیده» و مذاکره‌ی بصری بین رانندگان انجام می‌شود. روش HCM7 به‌صورت تکراری (iterative) «درجه‌ی بهره‌برداری» هر رویکرد را محاسبه می‌کند، چون ظرفیت هر رویکرد به رفتار همه‌ی رویکردهای دیگر هم وابسته است — به همین دلیل این روش برای یک ماشین‌حساب ساده‌ی اسلایدری مناسب نیست، اما **معیار و جدول LOS آن دقیقاً همان جدول بالا برای TWSC است**.
-:::
-::: {.lang-en}
-Here **every** approach has a STOP sign, so "major/minor street" stops being meaningful — turn-taking happens through the unwritten "first-to-arrive" rule and visual negotiation between drivers. HCM7's method computes each approach's "degree of utilization" iteratively, because each approach's capacity depends on the behavior of every other approach — which is why it doesn't fit a simple slider calculator. But **its LOS measure and thresholds are exactly the TWSC table above**.
-:::
-
-### میدان ترافیکی (Roundabout، فصل ۲۲) | Roundabouts (Chapter 22)
-
-::: {.lang-fa}
-میدان‌ها هم از همان **فرمول تأخیر کنترل TWSC** استفاده می‌کنند (HCM7 این را صراحتاً بیان می‌کند)، اما مدل ظرفیت‌شان متفاوت است: به‌جای شکاف بحرانی/فاصله‌ی پیروی، HCM7 یک مدل رگرسیونی نمایی مستقیم بر پایه‌ی جریان چرخشی (circulating flow) ارائه می‌دهد. برای یک ورودی تک‌خطه با یک خط چرخشی تداخلی:
-:::
-::: {.lang-en}
-Roundabouts also use **TWSC's control-delay formula** (HCM7 states this directly), but their capacity model is different: instead of critical headway/follow-up headway, HCM7 gives a direct exponential regression model based on the circulating flow. For a single-lane entry conflicted by one circulating lane:
-:::
-
-$$c_{e} = 1{,}380\, e^{-0.00102\, v_{c}}$$
-
-::: {.lang-fa}
-که $c_e$ ظرفیت ورودی (veh/h) و $v_c$ جریان چرخشیِ تداخلی (veh/h) است. همان جدول LOS بالا اینجا هم برقرار است. یک محاسبه‌ی سریع:
-:::
-::: {.lang-en}
-where $c_e$ is entry capacity (veh/h) and $v_c$ is the conflicting circulating flow (veh/h). The same LOS table above applies here too. A quick calculation:
-:::
-
-<div class="ojs-inputs">
-```{ojs}
-viewof rb_in = Inputs.form({
-  vc: Inputs.range([0, 1400], {value: 500, step: 10, label: "جریان چرخشی / Circulating flow vc (veh/h)"}),
-  ve: Inputs.range([0, 1000], {value: 300, step: 10, label: "تقاضای ورودی / Entry demand ve (veh/h)"})
-})
-```
-</div>
-
-```{ojs}
-rb_ce = 1380 * Math.exp(-0.00102 * rb_in.vc)
-rb_x = rb_in.ve / rb_ce
-rb_d = tw_delayf(rb_x, rb_ce, tw_T)
-rb_LOS = rb_x > 1.0 ? "F" : tw_losOf(rb_d)
-```
-
-<div class="result-card">
-```{ojs}
-html`<div class="stat-tile">
-  <div class="stat-label">ظرفیت ورودی / Entry capacity c<sub>e</sub></div>
-  <div class="stat-value">${rb_ce.toFixed(0)} <span style="font-size:0.5em">veh/h</span></div>
-  <div class="stat-sub">v/c = ${rb_x.toFixed(2)}</div>
-</div>`
-```
-```{ojs}
-html`<div class="stat-tile">
-  <div class="stat-label">تأخیر کنترل / Control delay d</div>
-  <div class="stat-value">${rb_d.toFixed(1)} <span style="font-size:0.5em">s/veh</span></div>
-</div>`
-```
-```{ojs}
-html`<div class="stat-tile">
-  <div class="stat-label">LOS</div>
-  <div class="stat-value">${rb_LOS}</div>
-</div>`
-```
-</div>
-
-::: {.callout-warning}
-::: {.lang-fa}
-**دامنه‌ی اعتبار:** مدل ظرفیت میدان بالا فقط برای ورودیِ تک‌خطه‌ی مقابلِ یک خط چرخشی معتبر است (معادله‌ی ۲۲-۱ HCM7). میدان‌های دوخطه از معادلات متفاوتی (۲۲-۲ تا ۲۲-۵) استفاده می‌کنند که در این خلاصه پیاده‌سازی نشده‌اند.
-:::
-::: {.lang-en}
-**Scope note:** the roundabout capacity model above applies only to a single-lane entry against one circulating lane (HCM7 Equation 22-1). Two-lane roundabouts use different equations (22-2 through 22-5) not implemented in this summary.
+**Why does the curve keep climbing past v/c = 1.0?** The delay formula above is valid for all values of x — including fully oversaturated conditions.
 :::
 :::
 
 ::: {.lang-fa}
-سه فصل بعدی را با هم گذراندیم — آزادراه، تقاطع چراغ‌دار، و خانواده‌ی تقاطع‌های بدون چراغ. فصل پایانی همه‌ی فرمول‌ها را در یک مرجع سریع کنار هم می‌گذارد.
+فصل بعد (فصل ۲۱) به خویشاوندِ TWSC می‌رود: تقاطعی که در آن *همه* ورودی‌ها تابلوی ایست دارند، نه فقط خیابان فرعی.
 :::
 ::: {.lang-en}
-We've now covered the three core facility types — freeways, signalized intersections, and the unsignalized-intersection family. The final chapter gathers every formula into one quick-reference sheet.
+Next chapter (Chapter 21) turns to TWSC's relative: an intersection where *every* approach has a STOP sign, not just the minor street.
 :::

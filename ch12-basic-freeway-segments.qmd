@@ -1,13 +1,13 @@
 ---
-title: "۲. عملکرد آزادراه | 2. Freeway Facilities"
+title: "فصل ۱۲ | Chapter 12 — بخش‌های پایه‌ی آزادراه و بزرگراه چندخطه | Basic Freeway and Multilane Highway Segments"
 ---
 
 ::: {.callout-note appearance="minimal"}
 ::: {.lang-fa}
-**متناظر با متن رسمی:** HCM7، جلد ۲ (جریان بدون وقفه)، فصل ۱۰ «روش‌شناسی هسته‌ای عملکرد آزادراه» و به‌ویژه فصل ۱۲ «بخش‌های پایه‌ی آزادراه و بزرگراه چندخطه» — که تمرکز اصلی این فصل است.
+**متناظر با متن رسمی:** HCM7، جلد ۲ (جریان بدون وقفه)، فصل ۱۲ «بخش‌های پایه‌ی آزادراه و بزرگراه چندخطه».
 :::
 ::: {.lang-en}
-**Maps to the official text:** HCM7, Volume 2 (Uninterrupted Flow), Chapter 10 "Freeway Facilities Core Methodology" and, as the main focus here, Chapter 12 "Basic Freeway and Multilane Highway Segments."
+**Maps to the official text:** HCM7, Volume 2 (Uninterrupted Flow), Chapter 12 "Basic Freeway and Multilane Highway Segments."
 :::
 :::
 
@@ -16,12 +16,12 @@ title: "۲. عملکرد آزادراه | 2. Freeway Facilities"
 ::: {.lang-fa}
 آزادراه‌ها **جریان بدون وقفه (uninterrupted flow)** دارند: هیچ چراغ راهنما یا تابلوی ایستی جریان را قطع نمی‌کند. تنها عاملی که کیفیت سفر را تعیین می‌کند، خودِ تعامل بین وسایل نقلیه است — هرچه چگالی (تعداد خودرو در واحد طول هر خط) بیشتر شود، رانندگان فضای مانور کمتری دارند و سرعت افت می‌کند. به همین دلیل، بر خلاف تقاطع‌ها (که در فصل‌های بعدی با تأخیر می‌سنجیمشان)، معیار LOS در بخش‌های پایه‌ی آزادراه **چگالی (density)** است، نه تأخیر.
 
-این فصل روی «بخش پایه» تمرکز دارد: قطعه‌ای از آزادراه که دور از تأثیر رمپ‌های ورودی/خروجی و بافت‌های تنیدگی (weaving) است — فصل ۱۰ نحوه‌ی زنجیر کردن این بخش‌ها را برای تحلیل یک تسهیل کامل توضیح می‌دهد.
+فصل ۱۰ نشان داد که چگونه این بخش‌ها در طول زمان و مکان به هم زنجیر می‌شوند تا یک تسهیل کامل را بسازند. این فصل یک قدم به عقب می‌رود و روی یکی از آن بخش‌ها زوم می‌کند: «بخش پایه» — قطعه‌ای از آزادراه که دور از تأثیر رمپ‌های ورودی/خروجی و بافت‌های تنیدگی (weaving) است.
 :::
 ::: {.lang-en}
 Freeways have **uninterrupted flow**: no traffic signal or STOP sign periodically cuts off the traffic stream. The only thing shaping trip quality is vehicle-to-vehicle interaction — the denser the traffic (more vehicles per unit length per lane), the less maneuvering room drivers have, and the more speed drops. That's why, unlike intersections (which later chapters measure with delay), the LOS measure for basic freeway segments is **density**, not delay.
 
-This chapter focuses on the "basic segment": a freeway stretch far enough from on/off-ramps and weaving areas that those effects don't apply — Chapter 10 explains how to chain these segments together to analyze a complete facility.
+Chapter 10 showed how these segments chain together across time and space into a complete facility. This chapter zooms into just one of those segment types: the "basic segment" — a freeway stretch far enough from on/off-ramps and weaving areas that those effects don't apply.
 :::
 
 ## معادلات کلیدی | Key equations
@@ -298,8 +298,8 @@ Plot.plot({
 :::
 
 ::: {.lang-fa}
-فصل بعد به دنیای کاملاً متفاوتِ جریان با وقفه می‌رویم: تقاطع‌های چراغ‌دار، جایی که معیار LOS دیگر چگالی نیست، بلکه تأخیر است.
+فصل بعد (فصل ۱۹) به دنیای کاملاً متفاوتِ جریان با وقفه می‌رویم: تقاطع‌های چراغ‌دار، جایی که معیار LOS دیگر چگالی نیست، بلکه تأخیر است.
 :::
 ::: {.lang-en}
-Next chapter, we cross into the very different world of interrupted flow: signalized intersections, where the LOS measure is no longer density but delay.
+Next chapter (Chapter 19), we cross into the very different world of interrupted flow: signalized intersections, where the LOS measure is no longer density but delay.
 :::

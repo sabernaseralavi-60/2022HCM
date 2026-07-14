@@ -1,0 +1,125 @@
+---
+title: "فصل ۵ | Chapter 5 — مفاهیم کیفیت و سطح سرویس | Quality and Level-of-Service Concepts"
+---
+
+::: {.callout-note appearance="minimal"}
+::: {.lang-fa}
+**متناظر با متن رسمی:** HCM7، جلد ۱ (مفاهیم)، فصل ۵ «مفاهیم کیفیت و سطح سرویس».
+:::
+::: {.lang-en}
+**Maps to the official text:** HCM7, Volume 1 (Concepts), Chapter 5 "Quality and Level-of-Service Concepts."
+:::
+:::
+
+## مفهوم سطح سرویس (LOS) | The idea of Level of Service (LOS)
+
+::: {.lang-fa}
+**سطح سرویس (Level of Service – LOS)** روشی است برای ترجمه‌ی یک عدد فنی پیچیده (تأخیر، تراکم، سرعت، یا هر شاخص دیگر) به یک حرف قابل‌فهم از A (بهترین) تا F (بدترین) — دقیقاً مثل نمره دادن به کیفیت سفر از دید کاربر. این ساده‌سازی دقیقاً همان دلیلی است که LOS در میان مسئولان و تصمیم‌گیران غیرفنی این‌قدر محبوب شده: یک عدد فنی مثل «۴۲ ثانیه تأخیر» برای اکثر مردم چیزی نمی‌گوید، اما «سطح سرویس D» فوراً قابل‌فهم است.
+
+نکته‌ی مهمی که تازه‌واردها معمولاً از آن غافل می‌شوند: **معیار LOS برای هر نوع تسهیل فرق می‌کند.** «B بودن» در یک آزادراه به‌معنای چگالی کم است؛ «B بودن» در یک تقاطع چراغ‌دار به‌معنای تأخیر کم است. حتی آستانه‌های عددی هم بین انواع تقاطع فرق دارد — یک تقاطع بدون چراغ با ۳۰ ثانیه تأخیر می‌تواند LOS D بگیرد، در حالی‌که همان ۳۰ ثانیه در یک تقاطع چراغ‌دار فقط LOS C است؛ زیرا کاربران به‌طور طبیعی انتظار متفاوتی از این دو نوع تسهیل دارند.
+:::
+::: {.lang-en}
+**Level of Service (LOS)** translates a complex technical number — delay, density, speed, or some other measure — into a letter grade from A (best) to F (worst) that's easy to communicate, much like grading trip quality from the traveler's point of view. That simplification is exactly why LOS is so popular with non-technical officials and decision makers: a technical figure like "42 seconds of delay" means little to most people, but "Level of Service D" is instantly legible.
+
+A point newcomers often miss: **the LOS yardstick changes by facility type.** Being "LOS B" on a freeway means low density; being "LOS B" at a signalized intersection means low delay. Even the numeric thresholds differ between intersection types — an unsignalized intersection with 30 s of delay can be LOS D, while the same 30 s at a signalized intersection is only LOS C, because users naturally hold the two facility types to different expectations.
+:::
+
+## LOS از کجا می‌آید؟ پژوهش ادراک کاربر | Where does LOS come from? Traveler-perception research
+
+::: {.lang-fa}
+آستانه‌های LOS اختیاری نیستند — بر پایه‌ی پژوهش‌هایی ساخته شده‌اند که از مسافران واقعی می‌پرسند کیفیت سفرشان را در سطوح مختلف تأخیر، تراکم، یا سرعت چگونه ارزیابی می‌کنند، و سپس این ادراک‌ها را (با روش‌هایی مثل رگرسیون) به یک تابع ریاضی تبدیل می‌کنند. به همین دلیل، مرز بین LOS E و F در یک تسهیل ممکن است به یک ارزش فیزیکی خاص (مثلاً ظرفیت) گره بخورد، در حالی‌که در تسهیل دیگر صرفاً از ادراک کاربران گرفته شده است.
+:::
+::: {.lang-en}
+LOS thresholds aren't arbitrary — they're built from research that asks real travelers how they'd rate their trip quality at various levels of delay, density, or speed, then converts those perceptions (often via regression) into a mathematical function. That's why the boundary between LOS E and F for one facility type might be tied to a specific physical value (like capacity), while for another it comes purely from user perception research.
+:::
+
+## LOS یک تابع پله‌ای است | LOS is a step function
+
+::: {.lang-fa}
+این شاید مهم‌ترین و کم‌توجه‌ترین نکته‌ی این فصل باشد: چون LOS یک طیف پیوسته (مثل تأخیر) را به چند دسته‌ی گسسته تقسیم می‌کند، **یک تغییر کوچک در عدد خام می‌تواند نمره‌ی حرفی را عوض کند یا اصلاً عوض نکند — بسته به اینکه دقیقاً کجای بازه قرار دارید.** افزایش ۱ ثانیه‌ای تأخیر از ۱۹ به ۲۰ ثانیه، سطح سرویس را از B به... همچنان B می‌رساند؛ اما افزایش از ۲۰ به ۲۱ ثانیه، سطح سرویس را از B به C می‌کاهد. با اسلایدر زیر بازی کنید تا این رفتار «پله‌ای» را با چشم خودتان ببینید.
+:::
+::: {.lang-en}
+This might be the most important, most overlooked point in this chapter: because LOS chops up a continuous scale (like delay) into a handful of discrete bins, **a small change in the raw number can flip the letter grade — or not change it at all — purely depending on exactly where you sit in the range.** A 1-second jump in delay from 19 to 20 s keeps LOS at B; but a jump from 20 to 21 s drops it from B to C. Play with the slider below to see this "step" behavior for yourself.
+:::
+
+<div class="ojs-inputs">
+```{ojs}
+viewof los_delay = Inputs.range([0, 100], {value: 20, step: 1, label: "تأخیر کنترل (تقاطع چراغ‌دار) / Control delay, signalized (s/veh)"})
+```
+</div>
+
+```{ojs}
+los_stepOf = d => {
+  if (d <= 10) return "A";
+  if (d <= 20) return "B";
+  if (d <= 35) return "C";
+  if (d <= 55) return "D";
+  if (d <= 80) return "E";
+  return "F";
+}
+los_stepLOS = los_stepOf(los_delay)
+```
+
+```{ojs}
+html`<div class="los-badge los-${los_stepLOS.toLowerCase()}"><span class="dot"></span>${los_delay} s/veh → LOS ${los_stepLOS}</div>`
+```
+
+```{ojs}
+los_stepData = d3.range(0, 101).map(d => ({d, los: los_stepOf(d)}))
+los_stepColor = ({A: "var(--los-a)", B: "var(--los-b)", C: "var(--los-c)", D: "var(--los-d)", E: "var(--los-e)", F: "var(--los-f)"})
+```
+
+```{ojs}
+Plot.plot({
+  width: Math.min(760, width),
+  height: 140,
+  marginLeft: 60,
+  x: {label: "تأخیر کنترل / Control delay (s/veh) →", domain: [0, 100]},
+  y: {axis: null, domain: [0, 1]},
+  marks: [
+    Plot.rectY(los_stepData, {x1: "d", x2: d => d.d + 1, y1: 0, y2: 1, fill: d => los_stepColor[d.los]}),
+    Plot.ruleX([los_delay], {stroke: "var(--text-primary)", strokeWidth: 2})
+  ]
+})
+```
+
+::: {.lang-fa}
+همان‌طور که در نمودار می‌بینید، هرچه به لبه‌ی یک نوار رنگی نزدیک‌تر باشید، یک تغییر کوچک احتمال بیشتری دارد که حرف را عوض کند. این یعنی خودِ حرفِ LOS همیشه اندازه‌ی واقعیِ تغییر عملکرد را به‌درستی نشان نمی‌دهد — همیشه عدد خام (تأخیر، چگالی) را هم گزارش کنید، نه فقط حرف.
+:::
+::: {.lang-en}
+As the chart shows, the closer you sit to the edge of a color band, the more likely a small change is to flip the letter. This means the LOS letter alone doesn't always represent the true magnitude of a performance change — always report the raw number (delay, density) alongside the letter, not just the letter.
+:::
+
+## چندوجهی بودن LOS | LOS is multimodal
+
+::: {.lang-fa}
+از ویرایش ۲۰۱۰ به بعد، HCM دیگر فقط برای خودروهای موتوری سطح سرویس تعریف نمی‌کند؛ بسیاری از فصل‌های جلد ۳ (تقاطع‌ها و خیابان‌های شهری) LOS جداگانه‌ای برای **پیاده، دوچرخه، و گاهی حمل‌ونقل عمومی** هم ارائه می‌دهند — هرکدام با معیار و آستانه‌ی مخصوص به خودشان، چون تجربه‌ی یک پیاده از همان تقاطع، کاملاً متفاوت از تجربه‌ی یک راننده است.
+:::
+::: {.lang-en}
+Since the 2010 edition, the HCM no longer defines LOS only for motorized vehicles; many Volume 3 chapters (intersections and urban streets) also provide separate LOS for **pedestrians, bicycles, and sometimes transit** — each with its own measure and thresholds, because a pedestrian's experience of the same intersection is entirely different from a driver's.
+:::
+
+## سطح سرویس بر اساس نوع تسهیل | LOS measure by facility type
+
+::: {.lang-fa}
+جدول زیر معیار LOS مورد استفاده در هر یک از تسهیلات پوشش‌داده‌شده در این کتاب را نشان می‌دهد:
+:::
+::: {.lang-en}
+The table below shows the LOS measure used for each facility type this book covers:
+:::
+
+| نوع تسهیل / Facility | معیار LOS / LOS measure | فصل HCM7 / HCM7 Ch. |
+|---|---|---|
+| آزادراه (پایه) / Basic freeway segment | چگالی (pc/mi/ln) / Density | [۱۲](ch12-basic-freeway-segments.qmd) |
+| عملکرد کل تسهیل آزادراه / Freeway facility (overall) | چگالی میانگین وزنی / Weighted-average density | [۱۰](ch10-freeway-facilities-core.qmd) |
+| تقاطع چراغ‌دار / Signalized intersection | تأخیر کنترل (s/veh) / Control delay | [۱۹](ch19-signalized-intersections.qmd) |
+| تقاطع دوطرفه‌ی ایست / TWSC intersection | تأخیر کنترل (s/veh) / Control delay | [۲۰](ch20-twsc-intersections.qmd) |
+| تقاطع چهارطرفه‌ی ایست / AWSC intersection | تأخیر کنترل (s/veh) / Control delay | [۲۱](ch21-awsc-intersections.qmd) |
+| میدان ترافیکی / Roundabout | تأخیر کنترل (s/veh) / Control delay | [۲۲](ch22-roundabouts.qmd) |
+
+::: {.lang-fa}
+با مفاهیم پایه‌ی هر دو فصل ۴ و ۵ در دست، حالا وقتش رسیده سراغ اولین تسهیلِ واقعی برویم. اما پیش از تقاطع‌ها، به سراغ خودِ آزادراه می‌رویم — ابتدا نگاهی کلی به «تسهیل» در فصل ۱۰، و سپس یک بخش پایه در فصل ۱۲.
+:::
+::: {.lang-en}
+With the foundations of both Chapters 4 and 5 in hand, it's time to move to real facility types. Before intersections, we turn to the freeway itself — first a high-level look at the "facility" concept in Chapter 10, then a single basic segment in Chapter 12.
+:::

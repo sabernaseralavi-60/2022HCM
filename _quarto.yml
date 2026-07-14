@@ -2,15 +2,16 @@ project:
   type: book
 
 book:
-  title: "راهنمای تعاملی HCM7 | Interactive HCM7 Companion"
-  subtitle: "خلاصه‌ای تعاملی و دوزبانه بر پایه‌ی راهنمای ظرفیت بزرگراه، ویرایش هفتم (۲۰۲۲) | A bilingual, interactive companion to the Highway Capacity Manual, 7th Edition (2022)"
+  title: "🔬 آزمایشگاه HCM | HCM Lab"
+  subtitle: "کتابچه‌ی تعاملی و دوزبانه، فصل‌به‌فصل مطابق راهنمای ظرفیت بزرگراه، ویرایش هفتم (۲۰۲۲) | An interactive, bilingual, chapter-by-chapter companion to the Highway Capacity Manual, 7th Edition (2022)"
   author: "Saber Naseralavi"
   date: last-modified
   date-format: "YYYY-MM-DD"
   description: >
-    Interactive, bilingual (Persian/English) chapter-by-chapter companion to the
-    HCM 7th Edition, with live calculators and sensitivity charts for freeway,
-    signalized-intersection, and unsignalized-intersection analysis.
+    Interactive, bilingual (Persian/English) companion to the HCM 7th Edition,
+    with one chapter per official HCM7 chapter number, live calculators, and
+    sensitivity charts for freeway, signalized-, and unsignalized-intersection
+    analysis.
   page-footer:
     left: "ساخته‌شده با Quarto + Observable JS | Built with Quarto + Observable JS"
     right: "غیررسمی و صرفاً آموزشی — جایگزین متن رسمی HCM نیست | Unofficial, educational use only — not a substitute for the official HCM"
@@ -21,11 +22,15 @@ book:
   page-navigation: true
   chapters:
     - index.qmd
-    - 01-fundamentals.qmd
-    - 02-freeway-facilities.qmd
-    - 03-signalized-intersections.qmd
-    - 04-unsignalized-intersections.qmd
-    - 05-glossary.qmd
+    - ch04-capacity-concepts.qmd
+    - ch05-los-concepts.qmd
+    - ch10-freeway-facilities-core.qmd
+    - ch12-basic-freeway-segments.qmd
+    - ch19-signalized-intersections.qmd
+    - ch20-twsc-intersections.qmd
+    - ch21-awsc-intersections.qmd
+    - ch22-roundabouts.qmd
+    - ch09-glossary.qmd
 
 format:
   html:

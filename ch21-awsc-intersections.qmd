@@ -1,0 +1,194 @@
+---
+title: "فصل ۲۱ | Chapter 21 — تقاطع‌های چهارطرفه‌ی ایست | All-Way STOP-Controlled (AWSC) Intersections"
+---
+
+::: {.callout-note appearance="minimal"}
+::: {.lang-fa}
+**متناظر با متن رسمی:** HCM7، جلد ۳ (جریان با وقفه)، فصل ۲۱ «تقاطع‌های چهارطرفه‌ی ایست (AWSC)».
+:::
+::: {.lang-en}
+**Maps to the official text:** HCM7, Volume 3 (Interrupted Flow), Chapter 21 "All-Way STOP-Controlled (AWSC) Intersections."
+:::
+:::
+
+## وقتی همه باید بایستند | When everyone has to stop
+
+::: {.lang-fa}
+در [فصل ۲۰](ch20-twsc-intersections.qmd)، فقط خیابان فرعی تابلوی ایست داشت و خیابان اصلی آزادانه عبور می‌کرد. اینجا **همه‌ی چهار رویکرد** تابلوی ایست دارند، پس اصلاً «اصلی/فرعی» معنایی ندارد. نوبت‌دهی از طریق یک قاعده‌ی نانوشته اما جهانی انجام می‌شود: **اول کسی که زودتر به خط ایست رسیده**، همراه با مقداری مذاکره‌ی بصری بین رانندگان در تقاطع‌های شلوغ‌تر.
+
+این یعنی ظرفیت هر رویکرد دیگر فقط به جریان تداخلیِ یک خیابان دیگر بستگی ندارد — به **رفتار همه‌ی رویکردهای دیگر** هم وابسته است. به همین دلیل، روش HCM7 برای AWSC (بر خلاف فصل‌های ۱۹ و ۲۰) یک فرمول بسته و مستقیم نیست، بلکه یک فرآیند **تکراری (iterative)** است: با یک حدسِ اولیه شروع می‌کند، «فاصله‌ی حرکت» (headway) هر رویکرد را حساب می‌کند، و آن‌قدر تکرار می‌کند تا مقادیر همگرا شوند.
+:::
+::: {.lang-en}
+In [Chapter 20](ch20-twsc-intersections.qmd), only the minor street had a STOP sign, and the major street flowed freely. Here **all four approaches** have STOP signs, so "major/minor" stops meaning anything. Turn-taking follows an unwritten but universal rule: **first to arrive at the stop line goes first**, with some visual negotiation between drivers at busier intersections.
+
+That means each approach's capacity doesn't just depend on one other street's conflicting flow — it depends on **the behavior of every other approach**. That's why HCM7's AWSC method (unlike Chapters 19 and 20) isn't one closed-form equation but an **iterative process**: it starts with an initial guess, computes each approach's headway, and repeats until the values converge.
+:::
+
+## الگوهای عملیاتی | Operating patterns
+
+::: {.lang-fa}
+HCM7 دو الگوی رفتاری در تقاطع‌های چهارطرفه‌ی ایست تشخیص می‌دهد:
+
+- **الگوی دوفازی:** در تقاطع‌های کم‌حجم، خودروهای دو رویکرد روبه‌رو (مثلاً شمال و جنوب) اغلب هم‌زمان حرکت می‌کنند، چون مسیرشان با هم تداخل مستقیم ندارد.
+- **الگوی چهارفازی:** در تقاطع‌های پرحجم‌تر، چهار رویکرد یکی‌یکی و به‌ترتیب حرکت می‌کنند.
+
+این تفاوت روی نحوه‌ی محاسبه‌ی «درجه‌ی بهره‌برداری» ($x$) هر رویکرد اثر می‌گذارد — احتمال اینکه در لحظه‌ی رسیدن شما، حداقل یک خودرو در آن رویکرد باشد.
+:::
+::: {.lang-en}
+HCM7 recognizes two behavior patterns at AWSC intersections:
+
+- **Two-phase pattern:** at lower-volume intersections, vehicles on two opposing approaches (e.g., north and south) often move simultaneously, since their paths don't directly conflict.
+- **Four-phase pattern:** at busier intersections, all four approaches take turns one at a time.
+
+This distinction affects how each approach's "degree of utilization" ($x$) — the probability that at least one vehicle is present on that approach when you arrive — gets computed.
+:::
+
+## معادلات کلیدی | Key equations
+
+::: {.lang-fa}
+### فاصله‌ی حرکت (departure headway)
+
+قلب روش AWSC، **فاصله‌ی حرکت** ($h_d$) است: میانگین زمانی که بین حرکت دو خودروی متوالی از یک رویکرد می‌گذرد. این مقدار با یک «فاصله‌ی حرکت پایه» (بر اساس گروه هندسی تقاطع) شروع می‌شود و با ضرایبی برای حجم رویکردهای رقیب تعدیل می‌شود. برای اولین تکرار محاسبات، HCM7 یک فاصله‌ی حرکتِ اولیه‌ی ۳.۲ ثانیه را پیشنهاد می‌دهد.
+:::
+::: {.lang-en}
+### Departure headway
+
+The heart of the AWSC method is the **departure headway** ($h_d$): the average time between successive vehicles departing from one approach. It starts from a "base departure headway" (based on the intersection's geometry group) and gets adjusted by factors for competing approach volumes. For the first iteration, HCM7 suggests an initial departure headway of 3.2 s.
+:::
+
+$$x = \frac{v \, h_d}{3600}$$
+
+$$d = t_s + 900\,T\left[(x-1) + \sqrt{(x-1)^2 + \frac{h_d \, x}{450\,T}}\right] + 5, \qquad t_s = h_d - m$$
+
+::: {.lang-fa}
+| نماد | تعریف | واحد |
+|---|---|---|
+| $x$ | درجه‌ی بهره‌برداری رویکرد | — |
+| $v$ | نرخ جریان رویکرد | veh/h |
+| $h_d$ | فاصله‌ی حرکت (پس از همگرایی تکرارها) | s |
+| $t_s$ | زمان خدمت | s |
+| $m$ | زمان جابه‌جایی صف (move-up time): ۲.۰ s برای اغلب هندسه‌ها، ۲.۳ s برای برخی حالات خاص | s |
+| $d$ | تأخیر کنترل | s/veh |
+| $T$ | مدت دوره‌ی تحلیل (معمولاً ۰.۲۵) | h |
+
+این فرمول همان خانواده‌ی ریاضیِ فرمول تأخیر [فصل ۲۰](ch20-twsc-intersections.qmd) است — فقط به‌جای ظرفیت، مستقیماً از فاصله‌ی حرکت استفاده می‌کند.
+:::
+::: {.lang-en}
+| Symbol | Definition | Units |
+|---|---|---|
+| $x$ | Approach degree of utilization | — |
+| $v$ | Approach flow rate | veh/h |
+| $h_d$ | Departure headway (after iterations converge) | s |
+| $t_s$ | Service time | s |
+| $m$ | Move-up time: 2.0 s for most geometries, 2.3 s for some special cases | s |
+| $d$ | Control delay | s/veh |
+| $T$ | Analysis period duration (typically 0.25) | h |
+
+This is the same mathematical family as the [Chapter 20](ch20-twsc-intersections.qmd) delay formula — it just uses departure headway directly in place of capacity.
+:::
+
+### معیار سطح سرویس | LOS criteria
+
+::: {.lang-fa}
+دقیقاً همان جدول [فصل ۲۰](ch20-twsc-intersections.qmd) — با این تفاوت که در سطح رویکرد و کل تقاطع هم قابل‌گزارش است (بر خلاف TWSC که فقط برای حرکات فرعی تعریف می‌شد، چون اینجا هیچ حرکتی «رایگان» عبور نمی‌کند):
+:::
+::: {.lang-en}
+Exactly the [Chapter 20](ch20-twsc-intersections.qmd) table — except it's also reportable at the approach and whole-intersection level (unlike TWSC, which was only defined for minor movements, because here no movement passes "for free"):
+:::
+
+| LOS | تأخیر کنترل / Control Delay (s/veh) |
+|:---:|:---|
+| A | 0 – 10 |
+| B | > 10 – 15 |
+| C | > 15 – 25 |
+| D | > 25 – 35 |
+| E | > 35 – 50 |
+| F | > 50، یا v/c > 1.0 / or v/c > 1.0 |
+
+## ماشین‌حساب تعاملی: تأخیر یک رویکرد (با فاصله‌ی حرکتِ فرض‌شده) | Interactive calculator: single-approach delay (given an assumed departure headway)
+
+::: {.lang-fa}
+چون خودِ $h_d$ نیازمند حل تکراریِ همه‌ی رویکردهای تقاطع است، این ماشین‌حساب به شما اجازه می‌دهد یک فاصله‌ی حرکتِ نهایی (فرضی یا برآوردشده) را مستقیماً وارد کنید و ببینید تأخیر و LOS آن رویکرد چه می‌شود.
+:::
+::: {.lang-en}
+Since $h_d$ itself requires an iterative solution across every approach, this calculator lets you enter an assumed (or already-estimated) final departure headway directly and see that approach's resulting delay and LOS.
+:::
+
+<div class="ojs-inputs">
+```{ojs}
+viewof aw_in = Inputs.form({
+  hd: Inputs.range([3.0, 7.0], {value: 4.5, step: 0.1, label: "فاصله‌ی حرکت / Departure headway hd (s)"}),
+  v: Inputs.range([0, 700], {value: 400, step: 10, label: "نرخ جریان رویکرد / Approach flow v (veh/h)"}),
+  m: Inputs.radio([2.0, 2.3], {value: 2.0, label: "زمان جابه‌جایی صف / Move-up time m (s)"})
+})
+```
+</div>
+
+```{ojs}
+aw_T = 0.25
+aw_x = (aw_in.v * aw_in.hd) / 3600
+aw_ts = aw_in.hd - aw_in.m
+aw_delayf = (x, hd, ts, T) => ts + 900 * T * ((x - 1) + Math.sqrt(Math.pow(x - 1, 2) + (hd * x) / (450 * T))) + 5
+aw_d = aw_delayf(aw_x, aw_in.hd, aw_ts, aw_T)
+aw_losOf = d => {
+  if (d <= 10) return "A";
+  if (d <= 15) return "B";
+  if (d <= 25) return "C";
+  if (d <= 35) return "D";
+  if (d <= 50) return "E";
+  return "F";
+}
+aw_LOS = aw_x > 1.0 ? "F" : aw_losOf(aw_d)
+```
+
+<div class="result-card">
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">درجه‌ی بهره‌برداری / Degree of utilization x</div>
+  <div class="stat-value">${aw_x.toFixed(2)}</div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">تأخیر کنترل / Control delay d</div>
+  <div class="stat-value">${aw_d.toFixed(1)} <span style="font-size:0.5em">s/veh</span></div>
+</div>`
+```
+</div>
+
+```{ojs}
+html`<div class="los-badge los-${aw_LOS.toLowerCase()}"><span class="dot"></span>LOS ${aw_LOS}</div>`
+```
+
+::: {.worked-example}
+::: {.lang-fa}
+**مثال حل‌شده** (مطابق مقادیر پیش‌فرض بالا): $h_d=4.5$ s، $v=400$ veh/h، $m=2.0$ s.
+
+- $x = 400 \times 4.5 / 3600 = 0.5$
+- $t_s = 4.5 - 2.0 = 2.5$ s
+- $d = 2.5 + 900\times0.25\left[(0.5-1)+\sqrt{(0.5-1)^2+\dfrac{4.5\times0.5}{450\times0.25}}\right]+5 \approx 11.9$ s/veh → **LOS B**
+:::
+::: {.lang-en}
+**Worked example** (matching the calculator's defaults above): $h_d=4.5$ s, $v=400$ veh/h, $m=2.0$ s.
+
+- $x = 400 \times 4.5 / 3600 = 0.5$
+- $t_s = 4.5 - 2.0 = 2.5$ s
+- $d = 2.5 + 900\times0.25\left[(0.5-1)+\sqrt{(0.5-1)^2+\dfrac{4.5\times0.5}{450\times0.25}}\right]+5 \approx 11.9$ s/veh → **LOS B**
+:::
+:::
+
+::: {.callout-warning}
+::: {.lang-fa}
+**ساده‌سازی آموزشی:** این ماشین‌حساب یک رویکردِ منفرد را با یک فاصله‌ی حرکتِ *فرض‌شده* بررسی می‌کند. تحلیل واقعی HCM7 این فاصله‌ی حرکت را از یک فرآیند تکراری که هر چهار رویکرد را هم‌زمان در نظر می‌گیرد به دست می‌آورد — چیزی که این ابزارِ تک‌اسلایدر نمی‌تواند جایگزین آن شود.
+:::
+::: {.lang-en}
+**Teaching simplification:** this calculator examines a single approach with an *assumed* departure headway. HCM7's real analysis derives that headway from an iterative process that considers all four approaches simultaneously — something this single-slider tool cannot replace.
+:::
+:::
+
+::: {.lang-fa}
+فصل بعد (فصل ۲۲) به عضو سومِ خانواده می‌رود: میدان‌های ترافیکی، جایی که به‌جای تابلوی ایست، رانندگان به ترافیکِ در حالِ چرخش تسلیم می‌شوند.
+:::
+::: {.lang-en}
+Next chapter (Chapter 22) turns to the family's third member: roundabouts, where drivers yield to circulating traffic instead of stopping at a sign.
+:::
