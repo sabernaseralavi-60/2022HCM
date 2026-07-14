@@ -1,0 +1,56 @@
+project:
+  type: book
+
+book:
+  title: "راهنمای تعاملی HCM7 | Interactive HCM7 Companion"
+  subtitle: "خلاصه‌ای تعاملی و دوزبانه بر پایه‌ی راهنمای ظرفیت بزرگراه، ویرایش هفتم (۲۰۲۲) | A bilingual, interactive companion to the Highway Capacity Manual, 7th Edition (2022)"
+  author: "Saber Naseralavi"
+  date: last-modified
+  date-format: "YYYY-MM-DD"
+  description: >
+    Interactive, bilingual (Persian/English) chapter-by-chapter companion to the
+    HCM 7th Edition, with live calculators and sensitivity charts for freeway,
+    signalized-intersection, and unsignalized-intersection analysis.
+  page-footer:
+    left: "ساخته‌شده با Quarto + Observable JS | Built with Quarto + Observable JS"
+    right: "غیررسمی و صرفاً آموزشی — جایگزین متن رسمی HCM نیست | Unofficial, educational use only — not a substitute for the official HCM"
+  sidebar:
+    style: docked
+    collapse-level: 1
+    search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - 01-fundamentals.qmd
+    - 02-freeway-facilities.qmd
+    - 03-signalized-intersections.qmd
+    - 04-unsignalized-intersections.qmd
+    - 05-glossary.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: assets/style.css
+    include-after-body: assets/lang-toggle.html
+    toc: true
+    toc-depth: 3
+    toc-title: "این صفحه | On this page"
+    number-sections: true
+    smooth-scroll: true
+    code-fold: true
+    code-tools: true
+    grid:
+      sidebar-width: 300px
+      body-width: 850px
+      margin-width: 275px
+    mainfont: "Vazirmatn, Segoe UI, system-ui, sans-serif"
+
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+
+ojs:
+  echo: false

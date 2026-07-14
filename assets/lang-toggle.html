@@ -1,0 +1,29 @@
+<button id="lang-toggle-btn" type="button" aria-label="Toggle language / تغییر زبان">
+  <span class="lt-fa">🌐 فارسی</span>
+  <span aria-hidden="true">/</span>
+  <span class="lt-en">EN</span>
+</button>
+<script>
+(function(){
+  var KEY = "hcm7_lang";
+  function apply(lang){
+    document.body.classList.remove("lang-mode-fa", "lang-mode-en");
+    document.body.classList.add(lang === "en" ? "lang-mode-en" : "lang-mode-fa");
+    var btn = document.getElementById("lang-toggle-btn");
+    if (btn) btn.setAttribute("data-active", lang);
+  }
+  var saved = localStorage.getItem(KEY) || "fa";
+  apply(saved);
+  document.addEventListener("DOMContentLoaded", function(){
+    apply(localStorage.getItem(KEY) || "fa");
+    var btn = document.getElementById("lang-toggle-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function(){
+      var current = localStorage.getItem(KEY) || "fa";
+      var next = current === "fa" ? "en" : "fa";
+      localStorage.setItem(KEY, next);
+      apply(next);
+    });
+  });
+})();
+</script>

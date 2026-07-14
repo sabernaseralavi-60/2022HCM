@@ -1,0 +1,267 @@
+---
+title: "۳. تقاطع‌های چراغ‌دار | 3. Signalized Intersections"
+---
+
+::: {.callout-note appearance="minimal"}
+::: {.lang-fa}
+**متناظر با متن رسمی:** HCM7، جلد ۳ (جریان با وقفه)، فصل ۱۹ «تقاطع‌های چراغ‌دار» — روش‌شناسی هسته‌ای وسایل نقلیه موتوری (گام‌های ۷ و ۸). جزئیات محاسباتی تکمیلی در فصل ۳۱ (جلد ۴) آمده است.
+:::
+::: {.lang-en}
+**Maps to the official text:** HCM7, Volume 3 (Interrupted Flow), Chapter 19 "Signalized Intersections" — motorized-vehicle core methodology (Steps 7–8). Supplemental computational detail lives in Chapter 31 (Volume 4).
+:::
+:::
+
+## چرا تقاطع چراغ‌دار متفاوت است | Why signalized intersections are different
+
+::: {.lang-fa}
+بر خلاف آزادراه، در تقاطع چراغ‌دار جریان **با وقفه** است — چراغ راهنما به‌طور دوره‌ای همه یا بخشی از حرکات را متوقف می‌کند. کیفیت سرویس دیگر به چگالی ربطی ندارد؛ آنچه واقعاً برای راننده اهمیت دارد این است که *چقدر پشت چراغ معطل می‌ماند*. به همین دلیل، معیار LOS در این فصل **تأخیر کنترل (control delay)** است: مجموع زمانی که به‌خاطر کاهش سرعت، توقف، و شتاب‌گیری دوباره از دست می‌رود، نسبت به عبور بدون هیچ مانعی.
+:::
+::: {.lang-en}
+Unlike a freeway, a signalized intersection has **interrupted flow** — the signal periodically stops some or all movements. Quality of service no longer has anything to do with density; what actually matters to a driver is *how long they sit waiting*. That's why the LOS measure in this chapter is **control delay**: the total time lost to slowing, stopping, and re-accelerating, relative to an unimpeded pass through the intersection.
+:::
+
+## معادلات کلیدی | Key equations
+
+::: {.lang-fa}
+تأخیر کنترل هر گروه خط از سه جزء تشکیل می‌شود:
+:::
+::: {.lang-en}
+Control delay for a lane group has three components:
+:::
+
+$$d = d_1 \cdot PF + d_2 + d_3$$
+
+::: {.lang-fa}
+| نماد | تعریف | واحد |
+|---|---|---|
+| $d$ | تأخیر کنترل | s/veh |
+| $d_1$ | تأخیر یکنواخت (فرض ورود یکنواخت خودروها) | s/veh |
+| $PF$ | ضریب تعدیل پیشروی (هماهنگی سیگنال‌های بالادست) | بدون بُعد |
+| $d_2$ | تأخیر افزایشی (نوسان تصادفی و اشباع) | s/veh |
+| $d_3$ | تأخیر صفِ اولیه (وقتی صفِ باقیمانده از دوره‌ی قبل وجود دارد) | s/veh |
+
+در این ماشین‌حساب، $d_3 = 0$ فرض شده (بدون صف اولیه) — رایج‌ترین حالت تحلیل.
+:::
+::: {.lang-en}
+| Symbol | Definition | Units |
+|---|---|---|
+| $d$ | Control delay | s/veh |
+| $d_1$ | Uniform delay (assumes uniform vehicle arrivals) | s/veh |
+| $PF$ | Progression adjustment factor (upstream signal coordination) | dimensionless |
+| $d_2$ | Incremental delay (random fluctuation and saturation) | s/veh |
+| $d_3$ | Initial-queue delay (when a residual queue carries over) | s/veh |
+
+This calculator assumes $d_3 = 0$ (no initial queue) — the most common analysis case.
+:::
+
+### تأخیر یکنواخت | Uniform delay
+
+$$d_1 = \frac{0.50\,C\left(1 - \dfrac{g}{C}\right)^{2}}{1 - \left[\min(1,X)\right]\dfrac{g}{C}}$$
+
+### تأخیر افزایشی | Incremental delay
+
+$$d_2 = 900\,T\left[(X-1) + \sqrt{(X-1)^2 + \frac{8\,k\,I\,X}{cT}}\right]$$
+
+::: {.lang-fa}
+| نماد | تعریف | واحد آمریکایی | واحد متریک |
+|---|---|---|---|
+| $C$ | طول سیکل | s | s |
+| $g$ | زمان سبز مؤثر | s | s |
+| $X = v/c$ | نسبت حجم به ظرفیت گروه خط | — | — |
+| $v$ | نرخ جریان تقاضای گروه خط | veh/h | veh/h |
+| $c$ | ظرفیت گروه خط $= s \times N \times (g/C)$ | veh/h | veh/h |
+| $s$ | نرخ اشباع هر خط | veh/h/ln | veh/h/ln |
+| $T$ | مدت دوره‌ی تحلیل (معمولاً ۰.۲۵ برای ۱۵ دقیقه) | h | h |
+| $k$ | ضریب تأخیر افزایشی (کنترل‌گر): ۰.۵۰ برای پیش‌زمان‌بندی/هماهنگ، تا ۰.۰۴ برای عملگر بهینه | — | — |
+| $I$ | ضریب فیلترینگ بالادست: ۱.۰۰ برای تقاطع مجزا، پایین‌تر برای تقاطع‌های نزدیک به هم | — | — |
+
+نسبت حجم به ظرفیت (X) دقیقاً همان مفهومی است که در [فصل ۱](01-fundamentals.qmd) دیدیم — اینجا فقط برای یک گروه خط مشخص محاسبه می‌شود.
+:::
+::: {.lang-en}
+| Symbol | Definition | US units | Metric units |
+|---|---|---|---|
+| $C$ | Cycle length | s | s |
+| $g$ | Effective green time | s | s |
+| $X = v/c$ | Lane-group volume-to-capacity ratio | — | — |
+| $v$ | Lane-group demand flow rate | veh/h | veh/h |
+| $c$ | Lane-group capacity $= s \times N \times (g/C)$ | veh/h | veh/h |
+| $s$ | Saturation flow rate per lane | veh/h/ln | veh/h/ln |
+| $T$ | Analysis period duration (typically 0.25 for 15 min) | h | h |
+| $k$ | Incremental delay factor (controller type): 0.50 for pretimed/coordinated, down to 0.04 for well-optimized actuated | — | — |
+| $I$ | Upstream filtering factor: 1.00 for an isolated intersection, lower for closely spaced signals | — | — |
+
+The volume-to-capacity ratio (X) is exactly the concept from [Chapter 1](01-fundamentals.qmd) — here it's just computed for one specific lane group.
+:::
+
+### معیار سطح سرویس | LOS criteria
+
+| LOS | تأخیر کنترل / Control Delay (s/veh) |
+|:---:|:---|
+| A | ≤ 10 |
+| B | > 10 – 20 |
+| C | > 20 – 35 |
+| D | > 35 – 55 |
+| E | > 55 – 80 |
+| F | > 80، یا هر گروه خط با v/c > 1.0 / or any lane group with v/c > 1.0 |
+
+## ماشین‌حساب تعاملی: تأخیر کنترل | Interactive calculator: control delay
+
+::: {.lang-fa}
+مقادیر پیش‌فرض یک گروه خط معمولی با پیشروی تصادفی (PF=1.0) و کنترل پیش‌زمان‌بندی‌شده (k=0.50) را نشان می‌دهد.
+:::
+::: {.lang-en}
+Defaults represent a typical lane group with random arrivals (PF = 1.0) under pretimed control (k = 0.50).
+:::
+
+<div class="ojs-inputs">
+```{ojs}
+viewof sig_in = Inputs.form({
+  V: Inputs.range([50, 2000], {value: 900, step: 10, label: "حجم گروه خط / Lane-group volume V (veh/h)"}),
+  C: Inputs.range([40, 180], {value: 90, step: 1, label: "طول سیکل / Cycle length C (s)"}),
+  g: Inputs.range([10, 120], {value: 30, step: 1, label: "زمان سبز مؤثر / Effective green g (s)"}),
+  s: Inputs.range([1500, 2000], {value: 1800, step: 10, label: "نرخ اشباع هر خط / Saturation flow s (veh/h/ln)"}),
+  N: Inputs.range([1, 4], {value: 2, step: 1, label: "تعداد خط / Lanes N"}),
+  PF: Inputs.range([0.50, 1.50], {value: 1.00, step: 0.01, label: "ضریب پیشروی / Progression factor PF"}),
+  k: Inputs.range([0.04, 0.50], {value: 0.50, step: 0.01, label: "ضریب تأخیر افزایشی / Incremental delay factor k"})
+})
+```
+</div>
+
+```{ojs}
+sig_T = 0.25
+sig_I = 1.0
+sig_gC = sig_in.g / sig_in.C
+sig_c = sig_in.s * sig_in.N * sig_gC
+sig_X = sig_in.V / sig_c
+
+sig_d1f = (X, C, g) => {
+  const gC = g / C;
+  return (0.5 * C * Math.pow(1 - gC, 2)) / (1 - Math.min(1, X) * gC);
+}
+sig_d2f = (X, c, k, I, T) => {
+  const term = (8 * k * I * X) / (c * T);
+  return 900 * T * ((X - 1) + Math.sqrt(Math.pow(X - 1, 2) + term));
+}
+
+sig_d1 = sig_d1f(sig_X, sig_in.C, sig_in.g)
+sig_d2 = sig_d2f(sig_X, sig_c, sig_in.k, sig_I, sig_T)
+sig_d = sig_d1 * sig_in.PF + sig_d2
+
+sig_losOf = d => {
+  if (d <= 10) return "A";
+  if (d <= 20) return "B";
+  if (d <= 35) return "C";
+  if (d <= 55) return "D";
+  if (d <= 80) return "E";
+  return "F";
+}
+sig_LOS = sig_X > 1.0 ? "F" : sig_losOf(sig_d)
+```
+
+<div class="result-card">
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">ظرفیت / Capacity c</div>
+  <div class="stat-value">${sig_c.toFixed(0)} <span style="font-size:0.5em">veh/h</span></div>
+  <div class="stat-sub">v/c = ${sig_X.toFixed(2)}</div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">تأخیر یکنواخت / Uniform delay d₁</div>
+  <div class="stat-value">${sig_d1.toFixed(1)} <span style="font-size:0.5em">s/veh</span></div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">تأخیر افزایشی / Incremental delay d₂</div>
+  <div class="stat-value">${sig_d2.toFixed(1)} <span style="font-size:0.5em">s/veh</span></div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">تأخیر کنترل / Control delay d</div>
+  <div class="stat-value">${sig_d.toFixed(1)} <span style="font-size:0.5em">s/veh</span></div>
+</div>`
+```
+</div>
+
+```{ojs}
+html`<div class="los-badge los-${sig_LOS.toLowerCase()}"><span class="dot"></span>LOS ${sig_LOS}</div>`
+```
+
+### نمودار حساسیت: تأخیر در برابر نسبت حجم به ظرفیت | Sensitivity chart: delay vs. volume-to-capacity ratio
+
+::: {.lang-fa}
+طول سیکل، زمان سبز، نرخ اشباع، تعداد خط، PF و k را همان مقادیر اسلایدر بالا نگه می‌داریم و فقط X (که در عمل با تغییر V ایجاد می‌شود) را از ۰.۱ تا ۱.۲ می‌رانیم. منحنی بلافاصله با تغییر هر اسلایدر بازترسیم می‌شود.
+:::
+::: {.lang-en}
+Cycle length, green time, saturation flow, lane count, PF, and k stay at your slider values; only X (which in practice comes from varying V) sweeps from 0.1 to 1.2. The curve redraws instantly whenever you move any slider.
+:::
+
+```{ojs}
+sig_curve = d3.range(10, 121).map(i => {
+  const X = i / 100;
+  const d1 = sig_d1f(X, sig_in.C, sig_in.g);
+  const d2 = sig_d2f(X, sig_c, sig_in.k, sig_I, sig_T);
+  return {x: X, d: d1 * sig_in.PF + d2};
+})
+sig_yMax = Math.max(100, d3.max(sig_curve, d => d.d) * 1.08)
+sig_losBands = [
+  {y0: 0, y1: 10, los: "A"}, {y0: 10, y1: 20, los: "B"}, {y0: 20, y1: 35, los: "C"},
+  {y0: 35, y1: 55, los: "D"}, {y0: 55, y1: 80, los: "E"}, {y0: 80, y1: sig_yMax, los: "F"}
+]
+sig_losColor = ({A: "var(--los-a)", B: "var(--los-b)", C: "var(--los-c)", D: "var(--los-d)", E: "var(--los-e)", F: "var(--los-f)"})
+```
+
+```{ojs}
+Plot.plot({
+  width: Math.min(760, width),
+  height: 380,
+  marginLeft: 60,
+  x: {label: "v/c →", domain: [0.1, 1.2]},
+  y: {label: "↑ تأخیر کنترل / Control delay d (s/veh)", domain: [0, sig_yMax], grid: true},
+  marks: [
+    Plot.rectY(sig_losBands, {x1: 0.1, x2: 1.2, y1: "y0", y2: "y1", fill: d => sig_losColor[d.los], fillOpacity: 0.16}),
+    Plot.text(sig_losBands.filter(d => d.y1 - d.y0 > sig_yMax * 0.04), {x: 1.16, y: d => (d.y0 + d.y1) / 2, text: d => d.los, fontWeight: 700, fill: d => sig_losColor[d.los]}),
+    Plot.line(sig_curve, {x: "x", y: "d", stroke: "var(--text-primary)", strokeWidth: 2.5}),
+    Plot.dot([{x: Math.min(sig_X, 1.2), d: sig_d}], {x: "x", y: "d", r: 6, fill: "var(--text-primary)"}),
+    Plot.ruleX([1.0], {stroke: "var(--axis)", strokeDasharray: "3,3"})
+  ]
+})
+```
+
+::: {.worked-example}
+::: {.lang-fa}
+**مثال حل‌شده** (مطابق مقادیر پیش‌فرض بالا): $C=90$ s، $g=30$ s ($g/C=0.333$)، $s=1{,}800$ veh/h/ln، $N=2$، $V=900$ veh/h، $PF=1.0$، $k=0.50$، $I=1.0$، $T=0.25$ h.
+
+- $c = 1800 \times 2 \times 0.333 = 1{,}200$ veh/h، پس $X = 900/1200 = 0.75$
+- $d_1 = \dfrac{0.5 \times 90 \times (1-0.333)^2}{1 - 0.75\times0.333} = \dfrac{20.0}{0.75} \approx 26.7$ s/veh
+- $d_2 = 900\times0.25\left[(0.75-1)+\sqrt{(0.75-1)^2+\dfrac{8\times0.5\times1\times0.75}{1200\times0.25}}\right] \approx 4.3$ s/veh
+- $d = 26.7\times1.0 + 4.3 \approx 31.0$ s/veh → **LOS C**
+:::
+::: {.lang-en}
+**Worked example** (matching the calculator's defaults above): $C=90$ s, $g=30$ s ($g/C=0.333$), $s=1{,}800$ veh/h/ln, $N=2$, $V=900$ veh/h, $PF=1.0$, $k=0.50$, $I=1.0$, $T=0.25$ h.
+
+- $c = 1800 \times 2 \times 0.333 = 1{,}200$ veh/h, so $X = 900/1200 = 0.75$
+- $d_1 = \dfrac{0.5 \times 90 \times (1-0.333)^2}{1 - 0.75\times0.333} = \dfrac{20.0}{0.75} \approx 26.7$ s/veh
+- $d_2 = 900\times0.25\left[(0.75-1)+\sqrt{(0.75-1)^2+\dfrac{8\times0.5\times1\times0.75}{1200\times0.25}}\right] \approx 4.3$ s/veh
+- $d = 26.7\times1.0 + 4.3 \approx 31.0$ s/veh → **LOS C**
+:::
+:::
+
+::: {.callout-tip}
+::: {.lang-fa}
+**چرا نمودار حتی فراتر از v/c=۱.۰ هم بالا می‌رود؟** بر خلاف فصل آزادراه، فرمول $d_2$ برای تمام مقادیر X — از جمله شرایط کاملاً اشباع — معتبر است (خودِ HCM7 این را تصریح می‌کند). به همین دلیل منحنیِ این فصل، بر خلاف فصل ۲، بعد از v/c=۱.۰ متوقف نمی‌شود.
+:::
+::: {.lang-en}
+**Why does the curve keep climbing past v/c = 1.0?** Unlike the freeway chapter, the $d_2$ formula is explicitly valid for all values of X — including fully oversaturated conditions (HCM7 states this directly). That's why, unlike Chapter 2's curve, this one doesn't stop at v/c = 1.0.
+:::
+:::
+
+::: {.lang-fa}
+فصل بعد، به تقاطع‌هایی می‌رویم که اصلاً چراغ ندارند — و می‌بینیم چگونه رانندگان با پذیرش شکاف (gap acceptance) بین وسایل نقلیه‌ی خیابان اصلی جا باز می‌کنند.
+:::
+::: {.lang-en}
+Next chapter, we move to intersections with no signal at all — and see how drivers navigate by accepting gaps in the major-street traffic stream.
+:::

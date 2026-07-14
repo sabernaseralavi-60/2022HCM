@@ -1,0 +1,305 @@
+---
+title: "۲. عملکرد آزادراه | 2. Freeway Facilities"
+---
+
+::: {.callout-note appearance="minimal"}
+::: {.lang-fa}
+**متناظر با متن رسمی:** HCM7، جلد ۲ (جریان بدون وقفه)، فصل ۱۰ «روش‌شناسی هسته‌ای عملکرد آزادراه» و به‌ویژه فصل ۱۲ «بخش‌های پایه‌ی آزادراه و بزرگراه چندخطه» — که تمرکز اصلی این فصل است.
+:::
+::: {.lang-en}
+**Maps to the official text:** HCM7, Volume 2 (Uninterrupted Flow), Chapter 10 "Freeway Facilities Core Methodology" and, as the main focus here, Chapter 12 "Basic Freeway and Multilane Highway Segments."
+:::
+:::
+
+## چرا آزادراه‌ها متفاوت‌اند | Why freeways are different
+
+::: {.lang-fa}
+آزادراه‌ها **جریان بدون وقفه (uninterrupted flow)** دارند: هیچ چراغ راهنما یا تابلوی ایستی جریان را قطع نمی‌کند. تنها عاملی که کیفیت سفر را تعیین می‌کند، خودِ تعامل بین وسایل نقلیه است — هرچه چگالی (تعداد خودرو در واحد طول هر خط) بیشتر شود، رانندگان فضای مانور کمتری دارند و سرعت افت می‌کند. به همین دلیل، بر خلاف تقاطع‌ها (که در فصل‌های بعدی با تأخیر می‌سنجیمشان)، معیار LOS در بخش‌های پایه‌ی آزادراه **چگالی (density)** است، نه تأخیر.
+
+این فصل روی «بخش پایه» تمرکز دارد: قطعه‌ای از آزادراه که دور از تأثیر رمپ‌های ورودی/خروجی و بافت‌های تنیدگی (weaving) است — فصل ۱۰ نحوه‌ی زنجیر کردن این بخش‌ها را برای تحلیل یک تسهیل کامل توضیح می‌دهد.
+:::
+::: {.lang-en}
+Freeways have **uninterrupted flow**: no traffic signal or STOP sign periodically cuts off the traffic stream. The only thing shaping trip quality is vehicle-to-vehicle interaction — the denser the traffic (more vehicles per unit length per lane), the less maneuvering room drivers have, and the more speed drops. That's why, unlike intersections (which later chapters measure with delay), the LOS measure for basic freeway segments is **density**, not delay.
+
+This chapter focuses on the "basic segment": a freeway stretch far enough from on/off-ramps and weaving areas that those effects don't apply — Chapter 10 explains how to chain these segments together to analyze a complete facility.
+:::
+
+## معادلات کلیدی | Key equations
+
+### سرعت آزاد جریان (FFS) | Free-Flow Speed (FFS)
+
+::: {.lang-fa}
+سرعت آزاد جریان (Free-Flow Speed) میانگین سرعت خودروهای سواری در جریان کم تا متوسط (کمتر از ۵۰۰ pc/h/ln) است. اگر امکان اندازه‌گیری میدانی نباشد، HCM7 آن را از روی مشخصات هندسی تخمین می‌زند:
+:::
+::: {.lang-en}
+Free-Flow Speed is the mean speed of passenger cars under low-to-moderate flow (under 500 pc/h/ln). When field measurement isn't possible, HCM7 estimates it from geometric characteristics:
+:::
+
+$$FFS = BFFS - f_{LW} - f_{RLC} - 3.22 \times TRD^{0.84}$$
+
+::: {.lang-fa}
+| نماد | تعریف | واحد |
+|---|---|---|
+| $FFS$ | سرعت آزاد جریان | mi/h (km/h) |
+| $BFFS$ | سرعت آزاد پایه (معمولاً نزدیک سرعت طرح یا مجاز) | mi/h (km/h) |
+| $f_{LW}$ | تعدیل عرض خط | mi/h |
+| $f_{RLC}$ | تعدیل فاصله‌ی جانبی سمت راست | mi/h |
+| $TRD$ | چگالی کل رمپ‌ها (تعداد رمپ در یک مایل، دو طرف) | ramps/mi |
+
+**تعدیل عرض خط ($f_{LW}$):** ۱۲ فوت → ۰.۰ | ۱۱ تا ۱۲ فوت → ۱.۹ | ۱۰ تا ۱۱ فوت → ۶.۶ (mi/h)
+
+**تعدیل فاصله‌ی جانبی راست ($f_{RLC}$، برای آزادراه ۳خطه):** به ازای هر فوت کاهش فاصله (پایه ۶ فوت)، ۰.۴ mi/h کم می‌شود — یعنی $f_{RLC} = 0.4 \times (6 - LC)$، حداقل صفر.
+:::
+::: {.lang-en}
+| Symbol | Definition | Units |
+|---|---|---|
+| $FFS$ | Free-flow speed | mi/h (km/h) |
+| $BFFS$ | Base free-flow speed (roughly the design or posted speed) | mi/h (km/h) |
+| $f_{LW}$ | Lane-width adjustment | mi/h |
+| $f_{RLC}$ | Right-side lateral clearance adjustment | mi/h |
+| $TRD$ | Total ramp density (ramps per mile, both sides) | ramps/mi |
+
+**Lane-width adjustment ($f_{LW}$):** 12 ft → 0.0 \| 11–12 ft → 1.9 \| 10–11 ft → 6.6 (mi/h)
+
+**Right-side lateral clearance ($f_{RLC}$, 3-lane freeway):** for every foot less than the 6-ft base clearance, subtract 0.4 mi/h — i.e. $f_{RLC} = 0.4 \times (6 - LC)$, floored at zero.
+:::
+
+### ظرفیت، نقطه‌ی شکست و منحنی سرعت–جریان | Capacity, breakpoint, and the speed–flow curve
+
+::: {.lang-fa}
+ظرفیت هر خط به‌طور مستقیم به FFS وابسته است:
+:::
+::: {.lang-en}
+Per-lane capacity is directly tied to FFS:
+:::
+
+$$c = \min\!\big(2{,}400,\ 2{,}200 + 10\,(FFS - 50)\big) \quad \text{pc/h/ln}, \qquad 55 \le FFS \le 75 \text{ mi/h}$$
+
+$$BP = 1{,}000 + 40\,(75 - FFS) \quad \text{pc/h/ln}$$
+
+::: {.lang-fa}
+که $BP$ («نقطه‌ی شکست») نرخ جریانی است که پس از آن سرعت شروع به افت می‌کند؛ پیش از آن، سرعت برابر FFS و ثابت است. رابطه‌ی کامل سرعت–جریان (معادله‌ی ۱۲-۱ HCM7):
+:::
+::: {.lang-en}
+where $BP$ (the "breakpoint") is the flow rate beyond which speed starts to drop; below it, speed stays flat at FFS. The full speed–flow relationship (HCM7 Equation 12-1):
+:::
+
+$$
+S =
+\begin{cases}
+FFS & v_p \le BP \\[4pt]
+FFS - \left(FFS - \dfrac{c}{45}\right)\left(\dfrac{v_p - BP}{c - BP}\right)^{2} & BP < v_p \le c
+\end{cases}
+$$
+
+$$D = \frac{v_p}{S}$$
+
+::: {.lang-fa}
+| نماد | تعریف | واحد |
+|---|---|---|
+| $S$ | سرعت میانگین جریان | mi/h |
+| $v_p$ | نرخ جریان تقاضا (سواری‌معادل) در هر خط | pc/h/ln |
+| $c$ | ظرفیت هر خط | pc/h/ln |
+| $D$ | چگالی | pc/mi/ln |
+| $45$ | چگالی در نقطه‌ی ظرفیت (ثابت تجربی HCM7) | pc/mi/ln |
+
+نرخ جریان تقاضا از حجم مشاهده‌شده با تعدیل PHF، تعداد خط، و درصد خودروهای سنگین به دست می‌آید:
+:::
+::: {.lang-en}
+| Symbol | Definition | Units |
+|---|---|---|
+| $S$ | Mean flow speed | mi/h |
+| $v_p$ | Demand flow rate (passenger-car equivalent) per lane | pc/h/ln |
+| $c$ | Per-lane capacity | pc/h/ln |
+| $D$ | Density | pc/mi/ln |
+| $45$ | Density at capacity (HCM7's calibrated constant) | pc/mi/ln |
+
+The demand flow rate is derived from observed volume with PHF, lane-count, and heavy-vehicle adjustments:
+:::
+
+$$v_p = \frac{V}{PHF \times N \times f_{HV}}, \qquad f_{HV} = \frac{1}{1 + P_T(E_T - 1)}$$
+
+::: {.lang-fa}
+که $V$ حجم ساعتی کل (veh/h)، $N$ تعداد خط در یک جهت، $P_T$ سهم خودروهای سنگین (کسری)، و $E_T$ سواری‌معادل هر خودروی سنگین (پیش‌فرض HCM حدود ۲.۰ برای زمین تخت) است.
+:::
+::: {.lang-en}
+where $V$ is the total hourly volume (veh/h), $N$ the number of lanes in one direction, $P_T$ the heavy-vehicle proportion (decimal), and $E_T$ the passenger-car equivalent per heavy vehicle (HCM default ≈ 2.0 on level terrain).
+:::
+
+### معیار سطح سرویس | LOS criteria
+
+::: {.lang-fa}
+سطح سرویس بخش پایه‌ی آزادراه فقط بر اساس چگالی تعیین می‌شود:
+:::
+::: {.lang-en}
+Basic freeway segment LOS is determined by density alone:
+:::
+
+| LOS | چگالی / Density (pc/mi/ln) |
+|:---:|:---|
+| A | ≤ 11 |
+| B | > 11 – 18 |
+| C | > 18 – 26 |
+| D | > 26 – 35 |
+| E | > 35 – 45 |
+| F | > 45، یا تقاضا > ظرفیت / or demand > capacity |
+
+## ماشین‌حساب تعاملی: بخش پایه‌ی آزادراه | Interactive calculator: basic freeway segment
+
+::: {.lang-fa}
+مقادیر پیش‌فرض، مثال کلاسیک یک آزادراه ۳خطه با FFS برابر ۷۰ مایل بر ساعت است.
+:::
+::: {.lang-en}
+Defaults are a classic 3-lane freeway example with a 70 mi/h FFS.
+:::
+
+<div class="ojs-inputs">
+```{ojs}
+viewof fwy_in = Inputs.form({
+  FFS: Inputs.range([55, 75], {value: 70, step: 1, label: "سرعت آزاد جریان / Free-flow speed FFS (mi/h)"}),
+  N: Inputs.range([2, 5], {value: 3, step: 1, label: "تعداد خط (یک جهت) / Lanes per direction N"}),
+  V: Inputs.range([500, 10000], {value: 5000, step: 100, label: "حجم ساعتی کل / Total hourly volume V (veh/h)"}),
+  PHF: Inputs.range([0.80, 1.00], {value: 0.92, step: 0.01, label: "ضریب ساعت اوج / PHF"}),
+  PT: Inputs.range([0, 20], {value: 5, step: 1, label: "درصد خودروی سنگین / Heavy vehicles (%)"})
+})
+```
+</div>
+
+```{ojs}
+fwy_fHV = 1 / (1 + (fwy_in.PT / 100) * (2.0 - 1))
+fwy_vp = fwy_in.V / (fwy_in.PHF * fwy_in.N * fwy_fHV)
+fwy_c = Math.min(2400, 2200 + 10 * (fwy_in.FFS - 50))
+fwy_BP = 1000 + 40 * (75 - fwy_in.FFS)
+fwy_speed = function(vp, ffs, c, bp) {
+  if (vp <= 0) return ffs;
+  if (vp <= bp) return ffs;
+  if (vp >= c) return c / 45;
+  const frac = (vp - bp) / (c - bp);
+  return ffs - (ffs - c / 45) * frac * frac;
+}
+fwy_S = fwy_speed(Math.min(fwy_vp, fwy_c), fwy_in.FFS, fwy_c, fwy_BP)
+fwy_D = fwy_vp / fwy_S
+fwy_oversat = fwy_vp > fwy_c
+fwy_los = function(d, oversat) {
+  if (oversat) return "F";
+  if (d <= 11) return "A";
+  if (d <= 18) return "B";
+  if (d <= 26) return "C";
+  if (d <= 35) return "D";
+  if (d <= 45) return "E";
+  return "F";
+}
+fwy_LOS = fwy_los(fwy_D, fwy_oversat)
+fwy_X = fwy_vp / fwy_c
+```
+
+<div class="result-card">
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">نرخ جریان / Demand flow rate v<sub>p</sub></div>
+  <div class="stat-value">${fwy_vp.toFixed(0)} <span style="font-size:0.5em">pc/h/ln</span></div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">ظرفیت هر خط / Per-lane capacity c</div>
+  <div class="stat-value">${fwy_c.toFixed(0)} <span style="font-size:0.5em">pc/h/ln</span></div>
+  <div class="stat-sub">v/c = ${fwy_X.toFixed(2)}</div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">سرعت / Speed S</div>
+  <div class="stat-value">${fwy_S.toFixed(1)} <span style="font-size:0.5em">mi/h</span></div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">چگالی / Density D</div>
+  <div class="stat-value">${fwy_D.toFixed(1)} <span style="font-size:0.5em">pc/mi/ln</span></div>
+</div>`
+```
+</div>
+
+```{ojs}
+html`<div class="los-badge los-${fwy_LOS.toLowerCase()}"><span class="dot"></span>LOS ${fwy_LOS}</div>`
+```
+
+### نمودار حساسیت: چگالی در برابر نسبت حجم به ظرفیت | Sensitivity chart: density vs. volume-to-capacity ratio
+
+::: {.lang-fa}
+نوار‌های رنگی، آستانه‌های سطح سرویس (Exhibit 12-15) را نشان می‌دهند. منحنی، چگالی را برای v/c از ۰.۱ تا ۱.۰ با استفاده از مدل سرعت–جریان بالا محاسبه می‌کند؛ فراتر از v/c=۱.۰ آزادراه اشباع می‌شود و تحلیل دقیق آن نیازمند روش‌شناسی فصل ۱۰ (زنجیره‌ی بخش‌ها در طول زمان) است، نه این مدل ساده‌ی بخش پایه.
+:::
+::: {.lang-en}
+The colored bands are the LOS density thresholds (Exhibit 12-15). The curve computes density for v/c from 0.1 to 1.0 using the speed–flow model above; beyond v/c = 1.0 the freeway is oversaturated, and a proper analysis needs Chapter 10's time-stepped facility methodology rather than this basic-segment model.
+:::
+
+```{ojs}
+fwy_losBands = [
+  {y0: 0, y1: 11, los: "A"}, {y0: 11, y1: 18, los: "B"}, {y0: 18, y1: 26, los: "C"},
+  {y0: 26, y1: 35, los: "D"}, {y0: 35, y1: 45, los: "E"}, {y0: 45, y1: 52, los: "F"}
+]
+fwy_losColor = ({A: "var(--los-a)", B: "var(--los-b)", C: "var(--los-c)", D: "var(--los-d)", E: "var(--los-e)", F: "var(--los-f)"})
+fwy_curve = d3.range(10, 101).map(i => {
+  const x = i / 100;
+  const vp = x * fwy_c;
+  const s = fwy_speed(vp, fwy_in.FFS, fwy_c, fwy_BP);
+  return {x, d: vp / s};
+})
+```
+
+```{ojs}
+Plot.plot({
+  width: Math.min(760, width),
+  height: 380,
+  marginLeft: 60,
+  x: {label: "v/c →", domain: [0.1, 1.2]},
+  y: {label: "↑ چگالی / Density D (pc/mi/ln)", domain: [0, 52], grid: true},
+  marks: [
+    Plot.rectY(fwy_losBands, {x1: 0.1, x2: 1.2, y1: "y0", y2: "y1", fill: d => fwy_losColor[d.los], fillOpacity: 0.16}),
+    Plot.text(fwy_losBands, {x: 1.16, y: d => (d.y0 + d.y1) / 2, text: d => d.los, fontWeight: 700, fill: d => fwy_losColor[d.los]}),
+    Plot.line(fwy_curve, {x: "x", y: "d", stroke: "var(--text-primary)", strokeWidth: 2.5}),
+    Plot.dot([{x: Math.min(fwy_X, 1.2), d: fwy_D}], {x: "x", y: "d", r: 6, fill: "var(--text-primary)"}),
+    Plot.ruleX([1.0], {stroke: "var(--axis)", strokeDasharray: "3,3"})
+  ]
+})
+```
+
+::: {.worked-example}
+::: {.lang-fa}
+**مثال حل‌شده** (مطابق مقادیر پیش‌فرض بالا): آزادراه ۳خطه، $FFS = 70$ mi/h، $V = 5{,}000$ veh/h، $PHF = 0.92$، ۵٪ خودروی سنگین ($E_T=2.0$).
+
+- $f_{HV} = \dfrac{1}{1 + 0.05(2.0-1)} = 0.952$
+- $v_p = \dfrac{5000}{0.92 \times 3 \times 0.952} \approx 1{,}904$ pc/h/ln
+- $c = \min(2400,\ 2200+10(70-50)) = 2{,}400$ pc/h/ln → از Exhibit 12-4 نیز تأیید می‌شود
+- $BP = 1000+40(75-70) = 1{,}200$ pc/h/ln — چون $v_p > BP$، از شاخه‌ی افتان استفاده می‌کنیم
+- $S = 70 - (70 - 2400/45)\left(\dfrac{1904-1200}{2400-1200}\right)^2 \approx 64.3$ mi/h
+- $D = 1904 / 64.3 \approx 29.6$ pc/mi/ln → **LOS D**
+:::
+::: {.lang-en}
+**Worked example** (matching the calculator's defaults above): a 3-lane freeway, $FFS = 70$ mi/h, $V = 5{,}000$ veh/h, $PHF = 0.92$, 5% heavy vehicles ($E_T=2.0$).
+
+- $f_{HV} = \dfrac{1}{1 + 0.05(2.0-1)} = 0.952$
+- $v_p = \dfrac{5000}{0.92 \times 3 \times 0.952} \approx 1{,}904$ pc/h/ln
+- $c = \min(2400,\ 2200+10(70-50)) = 2{,}400$ pc/h/ln — matches Exhibit 12-4 directly
+- $BP = 1000+40(75-70) = 1{,}200$ pc/h/ln — since $v_p > BP$, we use the declining branch
+- $S = 70 - (70 - 2400/45)\left(\dfrac{1904-1200}{2400-1200}\right)^2 \approx 64.3$ mi/h
+- $D = 1904 / 64.3 \approx 29.6$ pc/mi/ln → **LOS D**
+:::
+:::
+
+::: {.callout-warning}
+::: {.lang-fa}
+**ساده‌سازی آموزشی:** ضریب سواری‌معادل خودروی سنگین ($E_T$) در این ماشین‌حساب ثابت (۲.۰، زمین تخت) در نظر گرفته شده. HCM7 مقادیر دقیق‌تری بسته به درصد شیب و طول آن ارائه می‌دهد (Exhibit 12-25 و بعد). همچنین عامل توزیع جمعیت راننده ($f_p$) در اینجا برابر ۱.۰ فرض شده است.
+:::
+::: {.lang-en}
+**Teaching simplification:** the heavy-vehicle passenger-car equivalent ($E_T$) is held fixed here at 2.0 (level terrain). HCM7 provides more precise values based on grade percentage and length (Exhibit 12-25 onward). The driver-population factor ($f_p$) is also assumed to be 1.0 here.
+:::
+:::
+
+::: {.lang-fa}
+فصل بعد به دنیای کاملاً متفاوتِ جریان با وقفه می‌رویم: تقاطع‌های چراغ‌دار، جایی که معیار LOS دیگر چگالی نیست، بلکه تأخیر است.
+:::
+::: {.lang-en}
+Next chapter, we cross into the very different world of interrupted flow: signalized intersections, where the LOS measure is no longer density but delay.
+:::

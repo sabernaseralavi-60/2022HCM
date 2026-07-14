@@ -1,0 +1,137 @@
+---
+title: "خوش آمدید | Welcome"
+---
+
+## راهنمای ظرفیت بزرگراه، اما این‌بار زنده و تعاملی | The Highway Capacity Manual — now live and interactive
+
+::: {.lang-fa}
+**راهنمای ظرفیت بزرگراه (Highway Capacity Manual – HCM)** برای بیش از هفتاد سال، مرجع اصلی مهندسان ترافیک در سراسر دنیا برای پاسخ به یک سؤال ساده بوده است: *«این راه، این تقاطع، یا این آزادراه، چقدر خوب به کاربرانش سرویس می‌دهد؟»* ویرایش هفتم آن (۲۰۲۲) بیش از ۳٬۰۰۰ صفحه در چهار جلد است — دقیق، جامع، و به همان اندازه سنگین برای شروع یادگیری.
+
+این کتاب تلاشی است برای باز کردن گره‌های آن دنیای فشرده: خلاصه‌ای **تعاملی**، **دوزبانه** و **فصل‌به‌فصل** که مفاهیم اصلی را با زبان ساده توضیح می‌دهد، فرمول‌های کلیدی را با واحدهای متریک و آمریکایی کنار هم می‌گذارد، و مهم‌تر از همه — به شما اجازه می‌دهد به‌جای فقط *خواندن* فرمول‌ها، با تغییر دادن حجم ترافیک، طول سیکل، یا سرعت آزاد، **آن‌ها را زنده ببینید**.
+:::
+::: {.lang-en}
+For more than seventy years, the **Highway Capacity Manual (HCM)** has been the reference traffic engineers reach for to answer one deceptively simple question: *"How well does this road, intersection, or freeway actually serve its users?"* Its Seventh Edition (2022) runs over 3,000 pages across four volumes — precise, comprehensive, and just as heavy to start learning from.
+
+This book is an attempt to unpack that density: an **interactive**, **bilingual**, **chapter-by-chapter** companion that explains the core concepts in plain language, lines up the key equations with both metric and US customary units, and — most importantly — lets you *see* the formulas move by changing volume, cycle length, or free-flow speed instead of just reading them.
+:::
+
+::: {.callout-tip}
+::: {.lang-fa}
+**نکته:** دکمه شناور «🌐 فارسی / EN» گوشه‌ی بالای صفحه را امتحان کنید — کل متن توضیحی کتاب بین فارسی و انگلیسی جابه‌جا می‌شود (فرمول‌ها، جدول‌ها و ماشین‌حساب‌ها همیشه به هر دو زبان قابل‌استفاده‌اند). انتخاب شما در مرورگرتان ذخیره می‌شود.
+:::
+::: {.lang-en}
+**Tip:** try the floating "🌐 فارسی / EN" button in the top corner — it switches the book's narrative text between Persian and English (formulas, tables, and calculators stay usable in both languages regardless). Your choice is remembered in your browser.
+:::
+:::
+
+## این کتاب برای چه کسی نوشته شده؟ | Who is this for?
+
+::: {.lang-fa}
+- **دانشجویان و تازه‌واردان**: اگر اولین‌بار است با LOS، ظرفیت، یا نسبت حجم به ظرفیت روبه‌رو می‌شوید، هر فصل با یک توضیح مفهومی و مثالی ساده شروع می‌شود — بدون فرض دانش قبلی.
+- **مهندسان حرفه‌ای**: اگر سال‌هاست با HCM کار می‌کنید، جدول تطبیق فصل‌ها (پایین همین صفحه) مستقیماً شما را به فصل و معادله‌ی متناظر در متن رسمی HCM7 ارجاع می‌دهد، و ماشین‌حساب‌ها برای بررسی سریع سناریوها یا کنترل محاسبات دستی مفیدند.
+:::
+::: {.lang-en}
+- **Students and newcomers**: if this is your first encounter with LOS, capacity, or the volume-to-capacity ratio, every chapter opens with a plain-language concept explanation and a worked example — no prior HCM knowledge assumed.
+- **Practicing engineers**: if you already work with the HCM, the chapter-correspondence table below points you straight to the matching chapter and equation numbers in the official HCM7 text, and the calculators are handy for quick scenario checks or sanity-checking hand calculations.
+:::
+
+## چطور از این کتاب استفاده کنیم؟ | How to use this book
+
+::: {.lang-fa}
+هر فصل سه بخش دارد:
+
+1. **خلاصه مفهومی** — چیستی و چرایی، به زبان ساده.
+2. **معادلات کلیدی** — فرمول‌ها به‌صورت LaTeX، با تعریف کامل متغیرها در هر دو واحد متریک و آمریکایی.
+3. **ماشین‌حساب تعاملی + نمودار حساسیت** — پنل ورودی با اسلایدر، که خروجی و نمودار را در لحظه به‌روزرسانی می‌کند؛ نیازی به سرور یا نصب چیزی نیست، همه‌چیز در همین صفحه در مرورگر شما اجرا می‌شود.
+
+سطح سرویس (LOS) در سراسر کتاب با یک رنگ ثابت به همراه حرف آن نمایش داده می‌شود (هرگز فقط با رنگ) تا برای همه — از جمله افراد دارای کوررنگی — قابل‌خواندن باشد:
+:::
+::: {.lang-en}
+Every chapter has three parts:
+
+1. **Concept summary** — the what and why, in plain language.
+2. **Key equations** — formulas in LaTeX, with every variable defined in both metric and US customary units.
+3. **Interactive calculator + sensitivity chart** — a slider-driven input panel that updates results and charts instantly; nothing to install or run — it all executes in your browser on this page.
+
+Level of Service (LOS) is shown throughout the book as a fixed color *plus* its letter (never color alone), so it stays legible for everyone, including colorblind readers:
+:::
+
+<div class="result-card">
+<span class="los-badge los-a"><span class="dot"></span>A</span>
+<span class="los-badge los-b"><span class="dot"></span>B</span>
+<span class="los-badge los-c"><span class="dot"></span>C</span>
+<span class="los-badge los-d"><span class="dot"></span>D</span>
+<span class="los-badge los-e"><span class="dot"></span>E</span>
+<span class="los-badge los-f"><span class="dot"></span>F</span>
+</div>
+
+::: {.callout-warning}
+::: {.lang-fa}
+**این کتاب جایگزین متن رسمی HCM یا نرم‌افزارهای معتبر (مانند HCS7) نیست.** فرمول‌های اصلی از متن رسمی استخراج شده‌اند، اما برخی روابط (به‌ویژه منحنی‌های سرعت-جریان در فصل آزادراه) برای اهداف آموزشی ساده‌سازی شده‌اند و در متن هر فصل مشخص شده‌اند. برای طراحی نهایی، تحلیل رسمی، یا ارسال به کارفرما/مرجع قانونی، همیشه به نسخه‌ی کامل HCM7 و ابزارهای معتبر رجوع کنید.
+:::
+::: {.lang-en}
+**This book is not a substitute for the official HCM text or certified software (e.g., HCS7).** Core formulas are drawn directly from the official chapters, but a few relationships (notably the freeway speed–flow curves) are simplified for teaching purposes and flagged where they appear. For final design, formal analysis, or regulatory submittal, always consult the complete HCM7 and validated tools.
+:::
+:::
+
+## نقشه‌ی فصل‌های HCM7 و تطابق آن‌ها با این کتاب | The HCM7 chapter map — and where this book fits
+
+::: {.lang-fa}
+راهنمای ظرفیت بزرگراه، ویرایش هفتم، در ۴ جلد و ۳۸ فصل سازمان‌دهی شده است. جدول زیر ساختار کامل آن را نشان می‌دهد؛ ردیف‌های سبزرنگ همان فصل‌هایی هستند که این کتاب تعاملی مستقیماً پوشش می‌دهد — با همان شماره فصل و معادله‌ی متن رسمی، تا هر وقت خواستید بین این خلاصه و کتاب اصلی جابه‌جا شوید، گم نشوید.
+:::
+::: {.lang-en}
+The Highway Capacity Manual, 7th Edition, is organized into 4 volumes and 38 chapters. The table below shows the full structure; the highlighted rows are the chapters this interactive book covers directly — keeping the same chapter and equation numbers as the official text, so you can move between this summary and the full manual without losing your place.
+:::
+
+::: {.chapter-map}
+| Vol. | # | Chapter (HCM7) | این کتاب / In this book |
+|:---:|:---:|---|---|
+| 1 | 1 | HCM User's Guide | — |
+| 1 | 2 | Applications | — |
+| 1 | 3 | Modal Characteristics | — |
+| 1 | **4** | **Traffic Operations and Capacity Concepts** | [**فصل ۱ / Ch. 1** — Fundamentals](01-fundamentals.qmd){.covered} |
+| 1 | **5** | **Quality and Level-of-Service Concepts** | [**فصل ۱ / Ch. 1** — Fundamentals](01-fundamentals.qmd){.covered} |
+| 1 | 6 | HCM and Alternative Analysis Tools | — |
+| 1 | 7 | Interpreting HCM and Alternative Tool Results | — |
+| 1 | 8 | HCM Primer | — |
+| 1 | **9** | **Glossary and Symbols** | [**فصل ۵ / Ch. 5** — Glossary](05-glossary.qmd){.covered} |
+| 2 | 10 | Freeway Facilities Core Methodology | mentioned in [Ch. 2](02-freeway-facilities.qmd) |
+| 2 | 11 | Freeway Reliability Analysis | — |
+| 2 | **12** | **Basic Freeway and Multilane Highway Segments** | [**فصل ۲ / Ch. 2** — Freeway Facilities](02-freeway-facilities.qmd){.covered} |
+| 2 | 13 | Freeway Weaving Segments | — |
+| 2 | 14 | Freeway Merge and Diverge Segments | — |
+| 2 | 15 | Two-Lane Highways | — |
+| 3 | 16 | Urban Street Facilities | — |
+| 3 | 17 | Urban Street Reliability and ATDM | — |
+| 3 | 18 | Urban Street Segments | — |
+| 3 | **19** | **Signalized Intersections** | [**فصل ۳ / Ch. 3** — Signalized Intersections](03-signalized-intersections.qmd){.covered} |
+| 3 | **20** | **TWSC Intersections** | [**فصل ۴ / Ch. 4** — Unsignalized Intersections](04-unsignalized-intersections.qmd){.covered} |
+| 3 | **21** | **AWSC Intersections** | [**فصل ۴ / Ch. 4** — Unsignalized Intersections](04-unsignalized-intersections.qmd){.covered} |
+| 3 | **22** | **Roundabouts** | [**فصل ۴ / Ch. 4** — Unsignalized Intersections](04-unsignalized-intersections.qmd){.covered} |
+| 3 | 23 | Ramp Terminals and Alternative Intersections | — |
+| 3 | 24 | Off-Street Pedestrian and Bicycle Facilities | — |
+| 4 | 25–28 | Applications Guide: Freeway supplements | — |
+| 4 | 29–31 | Applications Guide: Urban street & signal supplements | — |
+| 4 | 32–34 | Applications Guide: STOP-control, roundabout & ramp-terminal supplements | — |
+| 4 | 35–38 | Applications Guide: Pedestrians/bicycles, concepts, ATDM, network analysis | — |
+:::
+
+::: {.lang-fa}
+*جلد چهارم («راهنمای کاربردها») به‌صورت آنلاین و رایگان (با ثبت‌نام) در [hcmvolume4.org](https://www.hcmvolume4.org) در دسترس است و شامل مثال‌های عددی گام‌به‌گام برای هر روش است.*
+:::
+::: {.lang-en}
+*Volume 4 ("Applications Guide") is available online free of charge (registration required) at [hcmvolume4.org](https://www.hcmvolume4.org) and contains fully worked numeric examples for each method.*
+:::
+
+## پیش‌نیازها | Prerequisites
+
+::: {.lang-fa}
+چیز خاصی لازم نیست — فقط یک مرورگر وب. جاوااسکریپت باید فعال باشد (برای بخش‌های تعاملی)؛ در غیر این‌صورت باز هم خلاصه‌ها، فرمول‌ها و جدول‌ها به‌طور کامل قابل‌خواندن‌اند.
+
+خب، وقت شروع است. فصل ۱ را با مبانی ظرفیت و سطح سرویس آغاز می‌کنیم.
+:::
+::: {.lang-en}
+Nothing special — just a web browser. JavaScript should be enabled (for the interactive parts); everything else — summaries, formulas, tables — reads fine without it.
+
+Let's get started. Chapter 1 opens with the fundamentals of capacity and level of service.
+:::

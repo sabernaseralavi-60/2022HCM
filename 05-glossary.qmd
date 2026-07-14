@@ -1,0 +1,214 @@
+---
+title: "۵. مرجع سریع | 5. Quick Reference"
+---
+
+::: {.callout-note appearance="minimal"}
+::: {.lang-fa}
+**متناظر با متن رسمی:** HCM7، جلد ۱، فصل ۹ «واژه‌نامه و نمادها».
+:::
+::: {.lang-en}
+**Maps to the official text:** HCM7, Volume 1, Chapter 9 "Glossary and Symbols."
+:::
+:::
+
+::: {.lang-fa}
+این فصل چکیده‌ی کل کتاب است — همه‌ی فرمول‌ها، آستانه‌های LOS، و واژه‌ها در یک صفحه، برای مرور سریع یا کنترل محاسبات دستی.
+:::
+::: {.lang-en}
+This chapter distills the whole book — every formula, every LOS threshold, and every term on one page, for a fast review or to sanity-check a hand calculation.
+:::
+
+## ۱. مرجع فرمول‌ها | 1. Formula reference
+
+### مبانی (فصل ۱) | Fundamentals (Ch. 1)
+
+$$PHF = \frac{V}{4 V_{15}} \qquad v = \frac{V}{PHF} \qquad X = \frac{v}{c}$$
+
+### آزادراه — بخش پایه (فصل ۲) | Freeway — basic segment (Ch. 2)
+
+$$FFS = BFFS - f_{LW} - f_{RLC} - 3.22\,TRD^{0.84} \qquad c = \min(2400,\ 2200+10(FFS-50))$$
+$$BP = 1000+40(75-FFS) \qquad D = \frac{v_p}{S}, \quad v_p = \frac{V}{PHF \cdot N \cdot f_{HV}}$$
+
+### تقاطع چراغ‌دار (فصل ۳) | Signalized intersection (Ch. 3)
+
+$$d = d_1 PF + d_2 + d_3 \qquad d_1 = \frac{0.50C(1-g/C)^2}{1-[\min(1,X)]g/C} \qquad d_2 = 900T\left[(X-1)+\sqrt{(X-1)^2+\frac{8kIX}{cT}}\right]$$
+
+### تقاطع بدون چراغ (فصل ۴) | Unsignalized intersection (Ch. 4)
+
+$$c_{p} = v_c\frac{e^{-v_c t_c/3600}}{1-e^{-v_c t_f/3600}} \qquad d = \frac{3600}{c_m}+900T\left[(x-1)+\sqrt{(x-1)^2+\frac{3600}{c_m}\cdot\frac{x}{450T}}\right]+5$$
+
+$$c_{e,\text{roundabout, single-lane}} = 1380\,e^{-0.00102\,v_c}$$
+
+## ۲. مقایسه‌ی آستانه‌های سطح سرویس | 2. LOS threshold comparison
+
+::: {.lang-fa}
+نکته کلیدی: **معیار و آستانه‌ی هر ردیف فرق دارد** — هرگز عدد یک ستون را با ستون دیگر مقایسه نکنید.
+:::
+::: {.lang-en}
+Key point: **the measure and thresholds differ by row** — never compare a number in one column against another.
+:::
+
+::: {.chapter-map}
+| LOS | آزادراه (پایه) — چگالی (pc/mi/ln) / Freeway (basic) — Density | تقاطع چراغ‌دار — تأخیر (s/veh) / Signalized — Delay | TWSC / AWSC / میدان — تأخیر (s/veh) / TWSC / AWSC / Roundabout — Delay |
+|:---:|---|---|---|
+| A | ≤ 11 | ≤ 10 | 0 – 10 |
+| B | > 11–18 | > 10–20 | > 10–15 |
+| C | > 18–26 | > 20–35 | > 15–25 |
+| D | > 26–35 | > 35–55 | > 25–35 |
+| E | > 35–45 | > 55–80 | > 35–50 |
+| F | > 45 or demand > capacity | > 80 or v/c > 1.0 | > 50 or v/c > 1.0 |
+:::
+
+## ۳. مبدّل واحد تعاملی | 3. Interactive unit converter
+
+::: {.lang-fa}
+فرمول‌های این کتاب با واحد آمریکایی (mi/h، ft) نوشته شده‌اند، چون HCM7 آن‌ها را این‌طور تعریف کرده — اما اگر با واحد متریک کار می‌کنید، این ابزار کوچک را امتحان کنید:
+:::
+::: {.lang-en}
+This book's formulas use US customary units (mi/h, ft) because that's how HCM7 defines them — but if you work in metric, try this small tool:
+:::
+
+<div class="ojs-inputs">
+```{ojs}
+viewof uc_in = Inputs.form({
+  kind: Inputs.select(["سرعت / Speed", "طول / Length", "چگالی / Density"], {label: "نوع تبدیل / Conversion type"}),
+  value: Inputs.number([0, 1000], {value: 60, step: 1, label: "مقدار (واحد آمریکایی) / Value (US units)"})
+})
+```
+</div>
+
+```{ojs}
+uc_result = {
+  if (uc_in.kind.startsWith("سرعت")) return {out: uc_in.value * 1.60934, unitIn: "mi/h", unitOut: "km/h"};
+  if (uc_in.kind.startsWith("طول")) return {out: uc_in.value * 0.3048, unitIn: "ft", unitOut: "m"};
+  return {out: uc_in.value * 0.62137, unitIn: "pc/mi/ln", unitOut: "pc/km/ln"};
+}
+```
+
+<div class="result-card">
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">${uc_in.value} ${uc_result.unitIn} =</div>
+  <div class="stat-value">${uc_result.out.toFixed(2)} <span style="font-size:0.5em">${uc_result.unitOut}</span></div>
+</div>`
+```
+</div>
+
+::: {.lang-fa}
+| کمیت | ضریب تبدیل | مثال |
+|---|---|---|
+| سرعت | ۱ mi/h = ۱.۶۰۹۳۴ km/h | ۶۰ mi/h ≈ ۹۶.۶ km/h |
+| طول | ۱ ft = ۰.۳۰۴۸ m | ۱۲ ft ≈ ۳.۶۶ m |
+| چگالی | ۱ pc/mi/ln = ۰.۶۲۱۳۷ pc/km/ln | ۴۵ pc/mi/ln ≈ ۲۸.۰ pc/km/ln |
+| حجم/نرخ جریان | بدون تبدیل — veh/h همیشه veh/h می‌ماند | — |
+:::
+::: {.lang-en}
+| Quantity | Conversion factor | Example |
+|---|---|---|
+| Speed | 1 mi/h = 1.60934 km/h | 60 mi/h ≈ 96.6 km/h |
+| Length | 1 ft = 0.3048 m | 12 ft ≈ 3.66 m |
+| Density | 1 pc/mi/ln = 0.62137 pc/km/ln | 45 pc/mi/ln ≈ 28.0 pc/km/ln |
+| Volume / flow rate | No conversion — veh/h stays veh/h | — |
+:::
+
+## ۴. راهنمای نمادها | 4. Symbol guide
+
+::: {.lang-fa}
+| نماد | معنی | معرفی‌شده در |
+|---|---|---|
+| $V$ | حجم ساعتی (veh/h) | فصل ۱ |
+| $v$ | نرخ جریان (veh/h) | فصل ۱ |
+| $c$ | ظرفیت (veh/h) | فصل ۱ |
+| $X$ (یا v/c) | نسبت حجم به ظرفیت | فصل ۱ |
+| $PHF$ | ضریب ساعت اوج | فصل ۱ |
+| $FFS$ | سرعت آزاد جریان (mi/h) | فصل ۲ |
+| $BFFS$ | سرعت آزاد پایه (mi/h) | فصل ۲ |
+| $TRD$ | چگالی کل رمپ (ramps/mi) | فصل ۲ |
+| $BP$ | نقطه‌ی شکست منحنی سرعت–جریان (pc/h/ln) | فصل ۲ |
+| $D$ | چگالی (pc/mi/ln) | فصل ۲ |
+| $v_p$ | نرخ جریان سواری‌معادل هر خط (pc/h/ln) | فصل ۲ |
+| $d, d_1, d_2, d_3$ | تأخیر کنترل، یکنواخت، افزایشی، صف اولیه (s/veh) | فصل ۳ |
+| $C$ | طول سیکل (s) | فصل ۳ |
+| $g$ | زمان سبز مؤثر (s) | فصل ۳ |
+| $s$ | نرخ اشباع (veh/h/ln) | فصل ۳ |
+| $PF$ | ضریب پیشروی | فصل ۳ |
+| $k$ | ضریب تأخیر افزایشی (کنترل‌گر) | فصل ۳ |
+| $I$ | ضریب فیلترینگ بالادست | فصل ۳ |
+| $t_c$ | شکاف بحرانی (s) | فصل ۴ |
+| $t_f$ | فاصله‌ی پیروی (s) | فصل ۴ |
+| $v_c$ | جریان تداخلی/چرخشی (veh/h) | فصل ۴ |
+| $c_p, c_m, c_e$ | ظرفیت بالقوه، ظرفیت حرکت، ظرفیت ورودی میدان (veh/h) | فصل ۴ |
+:::
+::: {.lang-en}
+| Symbol | Meaning | Introduced in |
+|---|---|---|
+| $V$ | Hourly volume (veh/h) | Ch. 1 |
+| $v$ | Flow rate (veh/h) | Ch. 1 |
+| $c$ | Capacity (veh/h) | Ch. 1 |
+| $X$ (or v/c) | Volume-to-capacity ratio | Ch. 1 |
+| $PHF$ | Peak hour factor | Ch. 1 |
+| $FFS$ | Free-flow speed (mi/h) | Ch. 2 |
+| $BFFS$ | Base free-flow speed (mi/h) | Ch. 2 |
+| $TRD$ | Total ramp density (ramps/mi) | Ch. 2 |
+| $BP$ | Speed–flow curve breakpoint (pc/h/ln) | Ch. 2 |
+| $D$ | Density (pc/mi/ln) | Ch. 2 |
+| $v_p$ | Per-lane passenger-car-equivalent flow rate (pc/h/ln) | Ch. 2 |
+| $d, d_1, d_2, d_3$ | Control, uniform, incremental, initial-queue delay (s/veh) | Ch. 3 |
+| $C$ | Cycle length (s) | Ch. 3 |
+| $g$ | Effective green time (s) | Ch. 3 |
+| $s$ | Saturation flow rate (veh/h/ln) | Ch. 3 |
+| $PF$ | Progression factor | Ch. 3 |
+| $k$ | Incremental delay factor (controller type) | Ch. 3 |
+| $I$ | Upstream filtering factor | Ch. 3 |
+| $t_c$ | Critical headway (s) | Ch. 4 |
+| $t_f$ | Follow-up headway (s) | Ch. 4 |
+| $v_c$ | Conflicting / circulating flow (veh/h) | Ch. 4 |
+| $c_p, c_m, c_e$ | Potential, movement, roundabout-entry capacity (veh/h) | Ch. 4 |
+:::
+
+## ۵. واژه‌نامه‌ی فارسی–انگلیسی | 5. Persian–English glossary
+
+::: {.lang-fa}
+اصطلاحات این واژه‌نامه با ترجمه‌ی فارسیِ کاملِ HCM7 (نسخه‌ی نویسنده) هماهنگ نگه داشته شده‌اند.
+:::
+::: {.lang-en}
+Terms in this glossary are kept consistent with the author's full Persian translation of HCM7.
+:::
+
+| فارسی | English |
+|---|---|
+| ظرفیت | Capacity |
+| تقاضا | Demand |
+| حجم | Volume |
+| نرخ جریان | Flow rate |
+| نسبت حجم به ظرفیت | Volume-to-capacity ratio |
+| ضریب ساعت اوج | Peak hour factor (PHF) |
+| سطح سرویس | Level of service (LOS) |
+| تأخیر کنترل | Control delay |
+| تقاطع چراغ‌دار | Signalized intersection |
+| تقاطع بدون چراغ | Unsignalized intersection |
+| تقاطع دوطرفه‌ی ایست | Two-way STOP-controlled (TWSC) intersection |
+| تقاطع چهارطرفه‌ی ایست | All-way STOP-controlled (AWSC) intersection |
+| میدان ترافیکی | Roundabout |
+| چرخه (طول سیکل) | Cycle (length) |
+| زمان سبز مؤثر | Effective green time |
+| نرخ اشباع | Saturation flow rate |
+| ضریب پیشروی | Progression factor |
+| سرعت آزاد جریان | Free-flow speed |
+| چگالی | Density |
+| شکاف بحرانی | Critical headway |
+| فاصله‌ی پیروی | Follow-up headway |
+| جریان تداخلی | Conflicting flow |
+| جریان چرخشی | Circulating flow |
+| جریان بدون وقفه | Uninterrupted flow |
+| جریان با وقفه | Interrupted flow |
+| اشباع | Saturation |
+
+::: {.callout-tip}
+::: {.lang-fa}
+**همین‌جا تمام نشد.** این کتاب فقط ۵ فصل از ۳۸ فصلِ HCM7 را پوشش می‌دهد — جدول تطبیق کامل را در [صفحه‌ی نخست](index.qmd) ببینید، و برای هر چیز فراتر از اینجا، به خودِ کتاب یا جلد ۴ آنلاین (مثال‌های عددی کامل) مراجعه کنید.
+:::
+::: {.lang-en}
+**This isn't the end of the story.** This book covers only 5 of HCM7's 38 chapters — see the full correspondence table on the [front page](index.qmd), and for anything beyond what's here, go to the manual itself or the online Volume 4 (fully worked numeric examples).
+:::
+:::

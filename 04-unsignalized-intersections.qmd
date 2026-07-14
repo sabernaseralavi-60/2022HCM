@@ -1,0 +1,310 @@
+---
+title: "۴. تقاطع‌های بدون چراغ | 4. Unsignalized Intersections"
+---
+
+::: {.callout-note appearance="minimal"}
+::: {.lang-fa}
+**متناظر با متن رسمی:** HCM7، جلد ۳، فصل ۲۰ «تقاطع‌های دوطرفه‌ی ایست (TWSC)» — تمرکز اصلی این فصل — به‌همراه مروری بر فصل ۲۱ «تقاطع‌های چهارطرفه‌ی ایست (AWSC)» و فصل ۲۲ «میدان‌های ترافیکی (Roundabouts)».
+:::
+::: {.lang-en}
+**Maps to the official text:** HCM7, Volume 3, Chapter 20 "Two-Way STOP-Controlled (TWSC) Intersections" — the main focus here — plus an overview of Chapter 21 "All-Way STOP-Controlled (AWSC) Intersections" and Chapter 22 "Roundabouts."
+:::
+:::
+
+## چرا اینجا هیچ فرمول «چرخه» نمی‌بینید | Why there's no "cycle length" in this chapter
+
+::: {.lang-fa}
+در تقاطع بدون چراغ، هیچ سیگنالی نوبت‌دهی نمی‌کند. در عوض، رانندگانِ خیابان فرعی باید در جریان خیابان اصلی **شکاف مناسب پیدا کنند و آن را بپذیرند** — دقیقاً مثل عبور پیاده از یک خیابان شلوغ. این نظریه‌ی «پذیرش شکاف (gap acceptance)» پایه‌ی ریاضی کاملاً متفاوتی نسبت به فصل قبل دارد: به‌جای طول سیکل و سبز، ورودی‌های اصلی ما **جریان تداخلی (conflicting flow)** و دو پارامتر رفتاری راننده‌اند: **شکاف بحرانی (critical headway)** و **فاصله‌ی پیروی (follow-up headway)**.
+
+- **شکاف بحرانی ($t_c$):** کوتاه‌ترین فاصله‌ی زمانی بین دو خودروی متوالیِ خیابان اصلی که یک راننده‌ی معمولیِ خیابان فرعی حاضر است بپذیرد و حرکت کند.
+- **فاصله‌ی پیروی ($t_f$):** حداقل فاصله‌ی زمانی بین حرکت دو خودروی متوالیِ خیابان فرعی که از یک شکاف طولانی استفاده می‌کنند (مشابه نرخ اشباع در تقاطع چراغ‌دار، اما برای صف‌ِ منتظر شکاف).
+
+هرچه جریان خیابان اصلی بیشتر باشد، شکاف‌های قابل‌قبول کمیاب‌تر می‌شوند و ظرفیت حرکت فرعی افت می‌کند.
+:::
+::: {.lang-en}
+At an unsignalized intersection, no signal takes turns for anyone. Instead, minor-street drivers have to **find and accept a suitable gap** in the major-street stream — much like a pedestrian judging when to cross a busy street. This "gap acceptance" theory rests on completely different math from the last chapter: instead of cycle length and green time, our main inputs are the **conflicting flow rate** and two driver-behavior parameters: **critical headway** and **follow-up headway**.
+
+- **Critical headway ($t_c$):** the shortest gap between two consecutive major-street vehicles that a typical minor-street driver is willing to accept and go.
+- **Follow-up headway ($t_f$):** the minimum time between successive minor-street vehicles using the same long gap (similar to saturation flow at a signal, but for the queue waiting on a gap).
+
+The busier the major street, the scarcer acceptable gaps become, and minor-movement capacity drops accordingly.
+:::
+
+## معادلات کلیدی | Key equations
+
+### ظرفیت بالقوه (مدل پذیرش شکاف) | Potential capacity (the gap-acceptance model)
+
+$$c_{p,x} = v_{c,x} \cdot \frac{e^{-v_{c,x} \, t_{c,x} / 3600}}{1 - e^{-v_{c,x} \, t_{f,x} / 3600}}$$
+
+::: {.lang-fa}
+| نماد | تعریف | واحد |
+|---|---|---|
+| $c_{p,x}$ | ظرفیت بالقوه‌ی حرکت $x$ | veh/h |
+| $v_{c,x}$ | جریان تداخلی برای حرکت $x$ | veh/h |
+| $t_{c,x}$ | شکاف بحرانی حرکت $x$ | s |
+| $t_{f,x}$ | فاصله‌ی پیروی حرکت $x$ | s |
+
+مقادیر پایه‌ی HCM7 (Exhibit 20-17 و 20-18) برای گردش چپ از خیابان فرعی با خیابان اصلیِ دوخطه: $t_c \approx 7.1$ s و $t_f \approx 3.5$ s — همان مقادیر پیش‌فرض ماشین‌حساب زیر.
+:::
+::: {.lang-en}
+| Symbol | Definition | Units |
+|---|---|---|
+| $c_{p,x}$ | Potential capacity of movement $x$ | veh/h |
+| $v_{c,x}$ | Conflicting flow rate for movement $x$ | veh/h |
+| $t_{c,x}$ | Critical headway for movement $x$ | s |
+| $t_{f,x}$ | Follow-up headway for movement $x$ | s |
+
+HCM7's base values (Exhibits 20-17 and 20-18) for a minor-street left turn against a two-lane major street: $t_c \approx 7.1$ s and $t_f \approx 3.5$ s — the calculator's defaults below.
+:::
+
+### تأخیر کنترل | Control delay
+
+$$d_x = \frac{3600}{c_{m,x}} + 900\,T\left[(x-1) + \sqrt{(x-1)^2 + \frac{3600}{c_{m,x}} \cdot \dfrac{x}{450\,T}}\right] + 5$$
+
+::: {.lang-fa}
+| نماد | تعریف | واحد |
+|---|---|---|
+| $d_x$ | تأخیر کنترل حرکت $x$ | s/veh |
+| $v_x$ | نرخ جریان حرکت $x$ | veh/h |
+| $c_{m,x}$ | ظرفیت حرکت $x$ (پس از هرگونه تعدیل رتبه‌ی تداخل) | veh/h |
+| $x = v_x/c_{m,x}$ | نسبت حجم به ظرفیت | — |
+| $T$ | مدت دوره‌ی تحلیل (معمولاً ۰.۲۵) | h |
+
+عدد ثابت «$+5$» ثانیه، کاهش‌سرعت تا توقف و شتاب‌گیری دوباره را جبران می‌کند — جزئی که در فرمول تقاطع چراغ‌دار وجود نداشت، چون آنجا این اثر در $d_1$ نهفته است.
+:::
+::: {.lang-en}
+| Symbol | Definition | Units |
+|---|---|---|
+| $d_x$ | Control delay for movement $x$ | s/veh |
+| $v_x$ | Flow rate for movement $x$ | veh/h |
+| $c_{m,x}$ | Capacity of movement $x$ (after any rank-based adjustment) | veh/h |
+| $x = v_x/c_{m,x}$ | Volume-to-capacity ratio | — |
+| $T$ | Analysis period duration (typically 0.25) | h |
+
+The constant "+5" seconds accounts for deceleration to a stop and re-acceleration — a term that didn't appear explicitly at the signalized intersection, because there it's folded into $d_1$.
+:::
+
+### معیار سطح سرویس | LOS criteria
+
+::: {.lang-fa}
+این جدول با جدول تقاطع چراغ‌دار فرق دارد — چون کاربران به‌طور طبیعی انتظار تأخیر بیشتری از یک تقاطع بدون چراغ ندارند و بی‌قاعدگی آن را دیرتر می‌بخشند:
+:::
+::: {.lang-en}
+This table differs from the signalized one — users don't naturally expect more delay from an unsignalized intersection, so they're less forgiving of it:
+:::
+
+| LOS | تأخیر کنترل / Control Delay (s/veh) |
+|:---:|:---|
+| A | 0 – 10 |
+| B | > 10 – 15 |
+| C | > 15 – 25 |
+| D | > 25 – 35 |
+| E | > 35 – 50 |
+| F | > 50، یا v/c > 1.0 / or v/c > 1.0 |
+
+::: {.callout-tip}
+::: {.lang-fa}
+**نکته:** LOS در TWSC فقط برای حرکات فرعی (و گردش چپ خیابان اصلی) تعریف می‌شود — نه برای کل تقاطع یا رویکرد خیابان اصلی — چون خودروهای مستقیمِ خیابان اصلی اساساً تأخیر صفر دارند و میانگین‌گیری با آن‌ها، مشکلاتِ واقعی حرکات فرعی را پنهان می‌کند.
+:::
+::: {.lang-en}
+**Note:** TWSC LOS is only defined for minor movements (and major-street left turns) — not for the whole intersection or the major-street approach — because major-street through vehicles experience essentially zero delay, and averaging them in would mask real problems on the minor movements.
+:::
+:::
+
+## ماشین‌حساب تعاملی: حرکت گردش چپ از خیابان فرعی (TWSC) | Interactive calculator: minor-street left turn (TWSC)
+
+<div class="ojs-inputs">
+```{ojs}
+viewof tw_in = Inputs.form({
+  vc: Inputs.range([0, 1500], {value: 600, step: 10, label: "جریان تداخلی / Conflicting flow vc (veh/h)"}),
+  tc: Inputs.range([4.0, 8.0], {value: 7.1, step: 0.1, label: "شکاف بحرانی / Critical headway tc (s)"}),
+  tf: Inputs.range([2.0, 5.0], {value: 3.5, step: 0.1, label: "فاصله‌ی پیروی / Follow-up headway tf (s)"}),
+  vx: Inputs.range([0, 500], {value: 150, step: 10, label: "تقاضای حرکت فرعی / Minor movement demand vx (veh/h)"})
+})
+```
+</div>
+
+```{ojs}
+tw_T = 0.25
+tw_capf = (vc, tc, tf) => vc <= 0 ? 3600 / tf : vc * Math.exp(-vc * tc / 3600) / (1 - Math.exp(-vc * tf / 3600))
+tw_delayf = (x, cm, T) => 3600 / cm + 900 * T * ((x - 1) + Math.sqrt(Math.pow(x - 1, 2) + (3600 / cm) * (x / (450 * T)))) + 5
+tw_losOf = d => {
+  if (d <= 10) return "A";
+  if (d <= 15) return "B";
+  if (d <= 25) return "C";
+  if (d <= 35) return "D";
+  if (d <= 50) return "E";
+  return "F";
+}
+
+tw_cp = tw_capf(tw_in.vc, tw_in.tc, tw_in.tf)
+tw_x = tw_in.vx / tw_cp
+tw_d = tw_delayf(tw_x, tw_cp, tw_T)
+tw_LOS = tw_x > 1.0 ? "F" : tw_losOf(tw_d)
+```
+
+<div class="result-card">
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">ظرفیت بالقوه / Potential capacity c<sub>p</sub></div>
+  <div class="stat-value">${tw_cp.toFixed(0)} <span style="font-size:0.5em">veh/h</span></div>
+  <div class="stat-sub">v/c = ${tw_x.toFixed(2)}</div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">تأخیر کنترل / Control delay d</div>
+  <div class="stat-value">${tw_d.toFixed(1)} <span style="font-size:0.5em">s/veh</span></div>
+</div>`
+```
+</div>
+
+```{ojs}
+html`<div class="los-badge los-${tw_LOS.toLowerCase()}"><span class="dot"></span>LOS ${tw_LOS}</div>`
+```
+
+### نمودار حساسیت: تأخیر در برابر نسبت حجم به ظرفیت | Sensitivity chart: delay vs. volume-to-capacity ratio
+
+::: {.lang-fa}
+جریان تداخلی، شکاف بحرانی، و فاصله‌ی پیروی را در مقدار اسلایدر بالا ثابت نگه می‌داریم (یعنی ظرفیت $c_p$ ثابت است) و فقط x را از ۰.۱ تا ۱.۲ می‌رانیم.
+:::
+::: {.lang-en}
+Conflicting flow, critical headway, and follow-up headway stay at your slider values (so capacity $c_p$ is fixed), and only x sweeps from 0.1 to 1.2.
+:::
+
+```{ojs}
+tw_curve = d3.range(10, 121).map(i => {
+  const x = i / 100;
+  return {x, d: tw_delayf(x, tw_cp, tw_T)};
+})
+tw_yMax = Math.max(60, d3.max(tw_curve, d => d.d) * 1.08)
+tw_losBands = [
+  {y0: 0, y1: 10, los: "A"}, {y0: 10, y1: 15, los: "B"}, {y0: 15, y1: 25, los: "C"},
+  {y0: 25, y1: 35, los: "D"}, {y0: 35, y1: 50, los: "E"}, {y0: 50, y1: tw_yMax, los: "F"}
+]
+tw_losColor = ({A: "var(--los-a)", B: "var(--los-b)", C: "var(--los-c)", D: "var(--los-d)", E: "var(--los-e)", F: "var(--los-f)"})
+```
+
+```{ojs}
+Plot.plot({
+  width: Math.min(760, width),
+  height: 380,
+  marginLeft: 60,
+  x: {label: "v/c →", domain: [0.1, 1.2]},
+  y: {label: "↑ تأخیر کنترل / Control delay d (s/veh)", domain: [0, tw_yMax], grid: true},
+  marks: [
+    Plot.rectY(tw_losBands, {x1: 0.1, x2: 1.2, y1: "y0", y2: "y1", fill: d => tw_losColor[d.los], fillOpacity: 0.16}),
+    Plot.text(tw_losBands.filter(d => d.y1 - d.y0 > tw_yMax * 0.04), {x: 1.16, y: d => (d.y0 + d.y1) / 2, text: d => d.los, fontWeight: 700, fill: d => tw_losColor[d.los]}),
+    Plot.line(tw_curve, {x: "x", y: "d", stroke: "var(--text-primary)", strokeWidth: 2.5}),
+    Plot.dot([{x: Math.min(tw_x, 1.2), d: tw_d}], {x: "x", y: "d", r: 6, fill: "var(--text-primary)"}),
+    Plot.ruleX([1.0], {stroke: "var(--axis)", strokeDasharray: "3,3"})
+  ]
+})
+```
+
+::: {.worked-example}
+::: {.lang-fa}
+**مثال حل‌شده** (مطابق مقادیر پیش‌فرض بالا): $v_c=600$ veh/h، $t_c=7.1$ s، $t_f=3.5$ s، $v_x=150$ veh/h.
+
+- $c_p = 600 \times \dfrac{e^{-600\times7.1/3600}}{1-e^{-600\times3.5/3600}} = 600\times\dfrac{0.306}{0.442} \approx 416$ veh/h
+- $x = 150/416 = 0.361$
+- $d = \dfrac{3600}{416} + 900\times0.25\left[(0.361-1)+\sqrt{(0.361-1)^2+\dfrac{3600}{416}\times\dfrac{0.361}{112.5}}\right]+5 \approx 18.5$ s/veh → **LOS C**
+:::
+::: {.lang-en}
+**Worked example** (matching the calculator's defaults above): $v_c=600$ veh/h, $t_c=7.1$ s, $t_f=3.5$ s, $v_x=150$ veh/h.
+
+- $c_p = 600 \times \dfrac{e^{-600\times7.1/3600}}{1-e^{-600\times3.5/3600}} = 600\times\dfrac{0.306}{0.442} \approx 416$ veh/h
+- $x = 150/416 = 0.361$
+- $d = \dfrac{3600}{416} + 900\times0.25\left[(0.361-1)+\sqrt{(0.361-1)^2+\dfrac{3600}{416}\times\dfrac{0.361}{112.5}}\right]+5 \approx 18.5$ s/veh → **LOS C**
+:::
+:::
+
+## خانواده‌ی تقاطع‌های بدون چراغ: AWSC و میدان‌های ترافیکی | The unsignalized-intersection family: AWSC and roundabouts
+
+::: {.lang-fa}
+TWSC تنها عضو این خانواده نیست. دو خویشاوند نزدیک آن اینجایند:
+:::
+::: {.lang-en}
+TWSC isn't the only member of this family. Two close relatives:
+:::
+
+### تقاطع چهارطرفه‌ی ایست (AWSC، فصل ۲۱) | All-Way STOP-Controlled intersections (AWSC, Chapter 21)
+
+::: {.lang-fa}
+اینجا **همه‌ی** رویکردها تابلوی ایست دارند، پس دیگر «خیابان اصلی/فرعی» بی‌معنی است — نوبت‌دهی از طریق قاعده‌ی نانوشته‌ی «اول کسی که زودتر رسیده» و مذاکره‌ی بصری بین رانندگان انجام می‌شود. روش HCM7 به‌صورت تکراری (iterative) «درجه‌ی بهره‌برداری» هر رویکرد را محاسبه می‌کند، چون ظرفیت هر رویکرد به رفتار همه‌ی رویکردهای دیگر هم وابسته است — به همین دلیل این روش برای یک ماشین‌حساب ساده‌ی اسلایدری مناسب نیست، اما **معیار و جدول LOS آن دقیقاً همان جدول بالا برای TWSC است**.
+:::
+::: {.lang-en}
+Here **every** approach has a STOP sign, so "major/minor street" stops being meaningful — turn-taking happens through the unwritten "first-to-arrive" rule and visual negotiation between drivers. HCM7's method computes each approach's "degree of utilization" iteratively, because each approach's capacity depends on the behavior of every other approach — which is why it doesn't fit a simple slider calculator. But **its LOS measure and thresholds are exactly the TWSC table above**.
+:::
+
+### میدان ترافیکی (Roundabout، فصل ۲۲) | Roundabouts (Chapter 22)
+
+::: {.lang-fa}
+میدان‌ها هم از همان **فرمول تأخیر کنترل TWSC** استفاده می‌کنند (HCM7 این را صراحتاً بیان می‌کند)، اما مدل ظرفیت‌شان متفاوت است: به‌جای شکاف بحرانی/فاصله‌ی پیروی، HCM7 یک مدل رگرسیونی نمایی مستقیم بر پایه‌ی جریان چرخشی (circulating flow) ارائه می‌دهد. برای یک ورودی تک‌خطه با یک خط چرخشی تداخلی:
+:::
+::: {.lang-en}
+Roundabouts also use **TWSC's control-delay formula** (HCM7 states this directly), but their capacity model is different: instead of critical headway/follow-up headway, HCM7 gives a direct exponential regression model based on the circulating flow. For a single-lane entry conflicted by one circulating lane:
+:::
+
+$$c_{e} = 1{,}380\, e^{-0.00102\, v_{c}}$$
+
+::: {.lang-fa}
+که $c_e$ ظرفیت ورودی (veh/h) و $v_c$ جریان چرخشیِ تداخلی (veh/h) است. همان جدول LOS بالا اینجا هم برقرار است. یک محاسبه‌ی سریع:
+:::
+::: {.lang-en}
+where $c_e$ is entry capacity (veh/h) and $v_c$ is the conflicting circulating flow (veh/h). The same LOS table above applies here too. A quick calculation:
+:::
+
+<div class="ojs-inputs">
+```{ojs}
+viewof rb_in = Inputs.form({
+  vc: Inputs.range([0, 1400], {value: 500, step: 10, label: "جریان چرخشی / Circulating flow vc (veh/h)"}),
+  ve: Inputs.range([0, 1000], {value: 300, step: 10, label: "تقاضای ورودی / Entry demand ve (veh/h)"})
+})
+```
+</div>
+
+```{ojs}
+rb_ce = 1380 * Math.exp(-0.00102 * rb_in.vc)
+rb_x = rb_in.ve / rb_ce
+rb_d = tw_delayf(rb_x, rb_ce, tw_T)
+rb_LOS = rb_x > 1.0 ? "F" : tw_losOf(rb_d)
+```
+
+<div class="result-card">
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">ظرفیت ورودی / Entry capacity c<sub>e</sub></div>
+  <div class="stat-value">${rb_ce.toFixed(0)} <span style="font-size:0.5em">veh/h</span></div>
+  <div class="stat-sub">v/c = ${rb_x.toFixed(2)}</div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">تأخیر کنترل / Control delay d</div>
+  <div class="stat-value">${rb_d.toFixed(1)} <span style="font-size:0.5em">s/veh</span></div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">LOS</div>
+  <div class="stat-value">${rb_LOS}</div>
+</div>`
+```
+</div>
+
+::: {.callout-warning}
+::: {.lang-fa}
+**دامنه‌ی اعتبار:** مدل ظرفیت میدان بالا فقط برای ورودیِ تک‌خطه‌ی مقابلِ یک خط چرخشی معتبر است (معادله‌ی ۲۲-۱ HCM7). میدان‌های دوخطه از معادلات متفاوتی (۲۲-۲ تا ۲۲-۵) استفاده می‌کنند که در این خلاصه پیاده‌سازی نشده‌اند.
+:::
+::: {.lang-en}
+**Scope note:** the roundabout capacity model above applies only to a single-lane entry against one circulating lane (HCM7 Equation 22-1). Two-lane roundabouts use different equations (22-2 through 22-5) not implemented in this summary.
+:::
+:::
+
+::: {.lang-fa}
+سه فصل بعدی را با هم گذراندیم — آزادراه، تقاطع چراغ‌دار، و خانواده‌ی تقاطع‌های بدون چراغ. فصل پایانی همه‌ی فرمول‌ها را در یک مرجع سریع کنار هم می‌گذارد.
+:::
+::: {.lang-en}
+We've now covered the three core facility types — freeways, signalized intersections, and the unsignalized-intersection family. The final chapter gathers every formula into one quick-reference sheet.
+:::

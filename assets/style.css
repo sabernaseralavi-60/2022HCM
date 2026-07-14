@@ -1,0 +1,208 @@
+/* =========================================================================
+   HCM7 Interactive Manual — shared visual system
+   Chart/UI tokens follow the project's data-viz skill: light/dark surfaces,
+   a fixed LOS status ramp (A..F), and a single categorical accent for
+   non-status series. LOS color is never used alone — always paired with the
+   bold letter label (see .los-badge).
+   ========================================================================= */
+
+:root{
+  --surface-1:      #fcfcfb;
+  --page-plane:     #f9f9f7;
+  --text-primary:   #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted:     #898781;
+  --gridline:       #e1e0d9;
+  --axis:           #c3c2b7;
+  --border-hairline: rgba(11,11,11,0.10);
+  --series-1:       #2a78d6; /* neutral accent for non-LOS series/lines */
+
+  --los-a: #00806a;
+  --los-b: #7a9a1e;
+  --los-c: #c9a015;
+  --los-d: #e0782b;
+  --los-e: #c94a2f;
+  --los-f: #a12138;
+}
+
+/* Dark tokens apply (a) when the OS prefers dark and Quarto hasn't set an
+   explicit mode yet, and (b) whenever Quarto's own light/dark toggle
+   (Bootstrap 5.3 color modes, data-bs-theme on <html>) is set to "dark" —
+   the toggle must win over the OS preference in both directions. */
+:root, html[data-bs-theme="dark"]{
+  --dark-surface-1:      #1a1a19;
+  --dark-page-plane:     #0d0d0d;
+  --dark-text-primary:   #ffffff;
+  --dark-text-secondary: #c3c2b7;
+  --dark-text-muted:     #898781;
+  --dark-gridline:       #2c2c2a;
+  --dark-axis:           #383835;
+  --dark-border-hairline: rgba(255,255,255,0.10);
+  --dark-series-1:       #3987e5;
+  --dark-los-a: #1fa887; --dark-los-b: #77962a; --dark-los-c: #c08417;
+  --dark-los-d: #d17537; --dark-los-e: #c65838; --dark-los-f: #b53858;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-bs-theme]){
+    --surface-1: var(--dark-surface-1);
+    --page-plane: var(--dark-page-plane);
+    --text-primary: var(--dark-text-primary);
+    --text-secondary: var(--dark-text-secondary);
+    --text-muted: var(--dark-text-muted);
+    --gridline: var(--dark-gridline);
+    --axis: var(--dark-axis);
+    --border-hairline: var(--dark-border-hairline);
+    --series-1: var(--dark-series-1);
+    --los-a: var(--dark-los-a); --los-b: var(--dark-los-b); --los-c: var(--dark-los-c);
+    --los-d: var(--dark-los-d); --los-e: var(--dark-los-e); --los-f: var(--dark-los-f);
+  }
+}
+html[data-bs-theme="dark"]{
+  --surface-1: var(--dark-surface-1);
+  --page-plane: var(--dark-page-plane);
+  --text-primary: var(--dark-text-primary);
+  --text-secondary: var(--dark-text-secondary);
+  --text-muted: var(--dark-text-muted);
+  --gridline: var(--dark-gridline);
+  --axis: var(--dark-axis);
+  --border-hairline: var(--dark-border-hairline);
+  --series-1: var(--dark-series-1);
+  --los-a: var(--dark-los-a); --los-b: var(--dark-los-b); --los-c: var(--dark-los-c);
+  --los-d: var(--dark-los-d); --los-e: var(--dark-los-e); --los-f: var(--dark-los-f);
+}
+
+/* ---------- Persian text blocks (RTL) ---------- */
+.lang-fa{
+  direction: rtl;
+  text-align: right;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
+  line-height: 2;
+  unicode-bidi: isolate;
+}
+.lang-en{
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+/* Numbers, formulas, and code always stay LTR even inside a Farsi block */
+.lang-fa .math, .lang-fa code, .lang-fa pre, .lang-fa .ojs-inputs, .lang-fa table{
+  direction: ltr;
+}
+.lang-fa table{ text-align: right; }
+.lang-fa th, .lang-fa td{ text-align: right; }
+
+body.lang-mode-en .lang-fa{ display: none; }
+body.lang-mode-fa .lang-en{ display: none; }
+body:not(.lang-mode-en):not(.lang-mode-fa) .lang-en{ display: none; } /* default = Farsi */
+
+/* ---------- Language toggle button ---------- */
+#lang-toggle-btn{
+  position: fixed;
+  top: 0.6rem;
+  inset-inline-end: 0.6rem;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.45em 0.9em;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+#lang-toggle-btn:hover{ filter: brightness(0.96); }
+
+/* ---------- LOS badge: color dot + bold letter, never color alone ---------- */
+.los-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-1);
+  font-weight: 700;
+  font-size: 1.05em;
+}
+.los-badge .dot{
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 1px var(--border-hairline) inset;
+}
+.los-badge.los-a .dot{ background: var(--los-a); }
+.los-badge.los-b .dot{ background: var(--los-b); }
+.los-badge.los-c .dot{ background: var(--los-c); }
+.los-badge.los-d .dot{ background: var(--los-d); }
+.los-badge.los-e .dot{ background: var(--los-e); }
+.los-badge.los-f .dot{ background: var(--los-f); }
+
+/* ---------- Calculator input panel ---------- */
+.ojs-inputs{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem 1.75rem;
+  padding: 1.1rem 1.3rem;
+  margin: 1rem 0;
+  background: var(--page-plane);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+}
+.ojs-inputs label{
+  display:block;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.15rem;
+}
+
+.result-card{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+.stat-tile{
+  padding: 0.85rem 1rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+}
+.stat-tile .stat-label{
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+.stat-tile .stat-value{
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.stat-tile .stat-sub{
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Worked example callout ---------- */
+.worked-example{
+  border-inline-start: 4px solid var(--series-1);
+  background: var(--page-plane);
+  padding: 0.9rem 1.2rem;
+  border-radius: 6px;
+  margin: 1.2rem 0;
+}
+
+/* ---------- Chapter map table on index ---------- */
+.chapter-map td, .chapter-map th{ vertical-align: top; }
+.chapter-map .covered{ color: var(--los-a); font-weight: 700; }
+
+/* Keep OJS plot SVGs from overflowing on narrow screens */
+.observablehq--plot, figure.observable-plot, .ojs-chart{
+  max-width: 100%;
+  overflow-x: auto;
+}

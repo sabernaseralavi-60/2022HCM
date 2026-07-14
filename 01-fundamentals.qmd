@@ -1,0 +1,224 @@
+---
+title: "۱. مبانی ظرفیت و سطح سرویس | 1. Capacity & LOS Fundamentals"
+---
+
+::: {.callout-note appearance="minimal"}
+::: {.lang-fa}
+**متناظر با متن رسمی:** HCM7، جلد ۱ (مفاهیم)، فصل ۴ «مفاهیم عملیات ترافیک و ظرفیت» و فصل ۵ «مفاهیم کیفیت و سطح سرویس».
+:::
+::: {.lang-en}
+**Maps to the official text:** HCM7, Volume 1 (Concepts), Chapter 4 "Traffic Operations and Capacity Concepts" and Chapter 5 "Quality and Level-of-Service Concepts."
+:::
+:::
+
+## چرا این فصل مهم است | Why this chapter matters
+
+::: {.lang-fa}
+پیش از آنکه سراغ یک آزادراه، تقاطع چراغ‌دار، یا تقاطع بدون چراغ برویم، باید زبان مشترک HCM را یاد بگیریم. تقریباً هر فصل HCM7 — از فصل ۱۰ تا ۲۴ — روی همین چند مفهوم بنا شده: **تقاضا**، **ظرفیت**، **نسبت حجم به ظرفیت**، و **سطح سرویس (LOS)**. اگر این چهار مفهوم را خوب بفهمید، خواندن هر فصل دیگر این کتاب بسیار ساده‌تر می‌شود.
+:::
+::: {.lang-en}
+Before we get to a freeway, a signalized intersection, or an unsignalized one, we need HCM's shared vocabulary. Nearly every methodological chapter in HCM7 — Chapters 10 through 24 — is built on the same handful of concepts: **demand**, **capacity**, the **volume-to-capacity ratio**, and **Level of Service (LOS)**. Get comfortable with these four, and every other chapter in this book gets a lot easier to read.
+:::
+
+## حجم، تقاضا، نرخ جریان: سه واژه‌ی شبیه به هم | Volume, demand, and flow rate: three similar-sounding terms
+
+::: {.lang-fa}
+- **حجم (Volume, V)** — تعداد واقعی وسایل نقلیه‌ای که در یک بازه‌ی زمانی مشخص (معمولاً یک ساعت) از یک نقطه عبور می‌کنند؛ چیزی که با شمارش ترافیک اندازه می‌گیرید. واحد: veh/h.
+- **تقاضا (Demand)** — حجمی که *می‌خواهد* از تسهیلات عبور کند، حتی اگر ظرفیت اجازه ندهد (در شرایط اشباع، تقاضای واقعی از حجم مشاهده‌شده بیشتر است چون برخی وسایل نقلیه در صف می‌مانند).
+- **نرخ جریان (Flow Rate, v)** — معادل ساعتی حجمِ یک بازه‌ی کوتاه‌تر (معمولاً ۱۵ دقیقه)، وقتی آن بازه را به یک ساعت کامل تعمیم می‌دهیم. چون ترافیک در داخل یک ساعت یکنواخت نیست، HCM تحلیل را بر پایه‌ی نرخ جریانِ ۱۵ دقیقه‌ی اوج انجام می‌دهد، نه حجم کل ساعت.
+
+**ظرفیت (Capacity, c)** حداکثر نرخ جریانی است که یک تسهیل می‌تواند در شرایط غالب (هندسه، ترافیک، کنترل) به‌طور معقول از خود عبور دهد — واحد آن هم veh/h است.
+:::
+::: {.lang-en}
+- **Volume (V)** — the actual number of vehicles passing a point in a given period (usually one hour); what you get from a traffic count. Units: veh/h.
+- **Demand** — the volume that *wants* to use a facility, even if capacity won't allow it (under saturation, true demand exceeds observed volume because some vehicles are stuck in queue).
+- **Flow rate (v)** — the hourly equivalent of a shorter period (usually 15 minutes), projected up to a full hour. Because traffic isn't uniform within an hour, HCM analyses are based on the peak 15-minute flow rate, not the total hourly volume.
+
+**Capacity (c)** is the maximum flow rate a facility can reasonably sustain under prevailing conditions (geometry, traffic, and control) — also in veh/h.
+:::
+
+## معادلات کلیدی | Key equations
+
+### ضریب ساعت اوج (PHF) | Peak Hour Factor (PHF)
+
+::: {.lang-fa}
+ترافیک در داخل یک ساعت هرگز کاملاً یکنواخت نیست — همیشه یک بازه‌ی ۱۵ دقیقه‌ای «اوج‌تر» از بقیه وجود دارد. **ضریب ساعت اوج (Peak Hour Factor)** این ناهمواری را اندازه می‌گیرد: نسبت حجم کل ساعت به نرخ جریانِ ساعتیِ معادلِ ۱۵ دقیقه‌ی اوج.
+:::
+::: {.lang-en}
+Traffic is never perfectly uniform within an hour — there's always a "peakiest" 15-minute window. The **Peak Hour Factor** measures that unevenness: the ratio of the total hourly volume to the hourly-equivalent flow rate of the peak 15 minutes.
+:::
+
+$$PHF = \frac{V}{4 \times V_{15}}$$
+
+::: {.lang-fa}
+که در آن:
+
+| نماد | تعریف | واحد آمریکایی | واحد متریک |
+|---|---|---|---|
+| $PHF$ | ضریب ساعت اوج (بدون بُعد، معمولاً ۰.۷۰ تا ۱.۰۰) | — | — |
+| $V$ | حجم ساعتی | veh/h | veh/h |
+| $V_{15}$ | حجم در ۱۵ دقیقه‌ی اوج ساعت تحلیل | veh/15min | veh/15min |
+
+هرچه PHF به ۱.۰۰ نزدیک‌تر باشد، ترافیک یکنواخت‌تر است. مقادیر معمول در شهرهای بزرگ بین ۰.۸۵ تا ۰.۹۵ است.
+
+با داشتن PHF، می‌توان جهت معادله را برعکس کرد و نرخ جریان اوج معادل را از حجم ساعتی به دست آورد:
+:::
+::: {.lang-en}
+where:
+
+| Symbol | Definition | US units | Metric units |
+|---|---|---|---|
+| $PHF$ | Peak hour factor (dimensionless, typically 0.70–1.00) | — | — |
+| $V$ | Hourly volume | veh/h | veh/h |
+| $V_{15}$ | Volume during the peak 15 min of the analysis hour | veh/15min | veh/15min |
+
+The closer PHF is to 1.00, the more uniform traffic is. Typical big-city values run 0.85–0.95.
+
+Once PHF is known, the equation can be flipped to get the peak-equivalent flow rate from the hourly volume:
+:::
+
+$$v = \frac{V}{PHF}$$
+
+### نسبت حجم به ظرفیت (v/c) | Volume-to-capacity ratio (v/c)
+
+::: {.lang-fa}
+مهم‌ترین شاخصِ فشارِ ترافیکی در HCM، نسبت نرخ جریان تقاضا به ظرفیت است:
+:::
+::: {.lang-en}
+The single most important stress indicator in the HCM is the ratio of demand flow rate to capacity:
+:::
+
+$$X = \frac{v}{c}$$
+
+::: {.lang-fa}
+وقتی $X < 1$ ظرفیت کافی است؛ وقتی $X = 1$ تسهیل دقیقاً روی مرز ظرفیت کار می‌کند؛ و وقتی $X > 1$ تقاضا از ظرفیت پیشی گرفته و صف به‌طور پیوسته رشد می‌کند (اشباع). در فصل‌های بعدی خواهید دید که X ورودی اصلیِ تقریباً هر فرمول تأخیر در HCM است.
+:::
+::: {.lang-en}
+When $X < 1$ there's spare capacity; at $X = 1$ the facility runs exactly at its capacity edge; and when $X > 1$ demand exceeds capacity and the queue grows without bound (oversaturation). In later chapters, you'll see X feed directly into nearly every HCM delay equation.
+:::
+
+## مفهوم سطح سرویس (LOS) | The idea of Level of Service (LOS)
+
+::: {.lang-fa}
+**سطح سرویس (Level of Service – LOS)** روشی است برای ترجمه‌ی یک عدد فنی (تأخیر، تراکم، سرعت، یا هر شاخص دیگر) به یک حرف قابل‌فهم از A (بهترین) تا F (بدترین) — دقیقاً مثل نمره دادن به کیفیت سفر از دید کاربر.
+
+نکته‌ی مهمی که تازه‌واردها معمولاً از آن غافل می‌شوند: **معیار LOS برای هر نوع تسهیل فرق می‌کند.** «B بودن» در یک آزادراه به‌معنای چگالی کم است؛ «B بودن» در یک تقاطع چراغ‌دار به‌معنای تأخیر کم است. حتی آستانه‌های عددی هم بین انواع تقاطع فرق دارد — یک تقاطع بدون چراغ با ۳۰ ثانیه تأخیر می‌تواند LOS D بگیرد، در حالی‌که همان ۳۰ ثانیه در یک تقاطع چراغ‌دار فقط LOS C است؛ زیرا کاربران به‌طور طبیعی انتظار متفاوتی از این دو نوع تسهیل دارند. جدول زیر پیش‌نمایشی از فصل‌های بعدی است:
+:::
+::: {.lang-en}
+**Level of Service (LOS)** translates a technical number — delay, density, speed, or some other measure — into a letter grade from A (best) to F (worst) that's easy to communicate, much like grading trip quality from the traveler's point of view.
+
+A point newcomers often miss: **the LOS yardstick changes by facility type.** Being "LOS B" on a freeway means low density; being "LOS B" at a signalized intersection means low delay. Even the numeric thresholds differ between intersection types — an unsignalized intersection with 30 s of delay can be LOS D, while the same 30 s at a signalized intersection is only LOS C, because users naturally hold the two facility types to different expectations. The table below previews what's coming in later chapters:
+:::
+
+| نوع تسهیل / Facility | معیار LOS / LOS measure | فصل / Chapter |
+|---|---|---|
+| آزادراه (پایه) / Basic freeway segment | چگالی (pc/mi/ln) / Density | [۲ / Ch. 2](02-freeway-facilities.qmd) |
+| تقاطع چراغ‌دار / Signalized intersection | تأخیر کنترل (s/veh) / Control delay | [۳ / Ch. 3](03-signalized-intersections.qmd) |
+| تقاطع بدون چراغ / Unsignalized intersection | تأخیر کنترل (s/veh) / Control delay | [۴ / Ch. 4](04-unsignalized-intersections.qmd) |
+
+## ماشین‌حساب تعاملی: کاوشگر PHF | Interactive calculator: PHF explorer
+
+::: {.lang-fa}
+با اسلایدرهای زیر بازی کنید تا ببینید چطور یک PHF پایین‌تر (ترافیک ناهموارتر) باعث می‌شود نرخ جریان اوجِ واقعی، به‌طرز چشمگیری از حجم متوسط ساعتی بیشتر شود — همان چیزی که طراحان باید برای آن ظرفیت در نظر بگیرند.
+:::
+::: {.lang-en}
+Play with the sliders below to see how a lower PHF (peakier traffic) pushes the true peak flow rate well above the average hourly volume — the number designers actually have to provide capacity for.
+:::
+
+```{ojs}
+viewof phf_in = Inputs.form({
+  V: Inputs.range([200, 3000], {value: 1200, step: 20, label: "حجم ساعتی / Hourly volume V (veh/h)"}),
+  PHF: Inputs.range([0.70, 1.00], {value: 0.90, step: 0.01, label: "ضریب ساعت اوج / Peak hour factor PHF"})
+})
+```
+
+```{ojs}
+phf_v = phf_in.V / phf_in.PHF
+phf_v15 = phf_v / 4
+```
+
+<div class="result-card">
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">نرخ جریان اوج / Peak flow rate v</div>
+  <div class="stat-value">${phf_v.toFixed(0)} <span style="font-size:0.55em">veh/h</span></div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">معادل حجم ۱۵ دقیقه / Equivalent V₁₅</div>
+  <div class="stat-value">${phf_v15.toFixed(0)} <span style="font-size:0.55em">veh/15min</span></div>
+</div>`
+```
+```{ojs}
+html`<div class="stat-tile">
+  <div class="stat-label">مازاد بر میانگین / Surge above average</div>
+  <div class="stat-value">+${((phf_v/phf_in.V - 1) * 100).toFixed(0)}%</div>
+  <div class="stat-sub">نسبت به نرخ یکنواخت / vs. a perfectly uniform hour</div>
+</div>`
+```
+</div>
+
+### نمودار حساسیت: نرخ جریان اوج در برابر PHF | Sensitivity chart: peak flow rate vs. PHF
+
+::: {.lang-fa}
+خط زیر نشان می‌دهد که با ثابت نگه‌داشتن حجم ساعتی (مقدار اسلایدر V)، نرخ جریان اوج معادل چطور با تغییر PHF از ۰.۷۰ تا ۱.۰۰ تغییر می‌کند. نقطه‌ی برجسته، مقدار فعلیِ اسلایدرهاست.
+:::
+::: {.lang-en}
+The line below holds the hourly volume fixed (your V slider) and shows how the equivalent peak flow rate changes as PHF sweeps from 0.70 to 1.00. The highlighted point is your current slider setting.
+:::
+
+```{ojs}
+phf_curve = d3.range(70, 101).map(p => ({phf: p / 100, v: phf_in.V / (p / 100)}))
+```
+
+```{ojs}
+Plot.plot({
+  width: Math.min(760, width),
+  height: 340,
+  marginLeft: 60,
+  x: {label: "PHF →", domain: [0.70, 1.00]},
+  y: {label: "↑ نرخ جریان اوج / Peak flow rate v (veh/h)", grid: true},
+  marks: [
+    Plot.line(phf_curve, {x: "phf", y: "v", stroke: "var(--series-1)", strokeWidth: 2.5}),
+    Plot.dot([{phf: phf_in.PHF, v: phf_v}], {x: "phf", y: "v", r: 6, fill: "var(--series-1)", stroke: "var(--text-primary)"}),
+    Plot.ruleY([phf_in.V], {stroke: "var(--text-muted)", strokeDasharray: "4,3"}),
+    Plot.text([{phf: 0.705, v: phf_in.V}], {x: "phf", y: "v", text: ["V (uniform, PHF=1.0)"], dy: -8, textAnchor: "start", fill: "var(--text-muted)", fontSize: 11})
+  ]
+})
+```
+
+::: {.worked-example}
+::: {.lang-fa}
+**مثال حل‌شده.** شمارش میدانی یک راه شریانی نشان می‌دهد حجم ساعتیِ $V = 1{,}000$ veh/h و بیشترین حجم ۱۵ دقیقه‌ای درون آن ساعت $V_{15} = 290$ veh است.
+
+- گام ۱: $PHF = \dfrac{1000}{4 \times 290} = 0.862$
+- گام ۲: $v = \dfrac{1000}{0.862} \approx 1160$ veh/h
+
+یعنی اگرچه حجم متوسط ساعتی ۱۰۰۰ خودرو در ساعت است، تسهیل باید برای نرخ جریان معادل ۱۱۶۰ خودرو در ساعت ظرفیت داشته باشد — حدود ۱۶٪ بیشتر از میانگین ساده.
+:::
+::: {.lang-en}
+**Worked example.** A field count on an arterial shows an hourly volume of $V = 1{,}000$ veh/h, with the busiest 15 minutes of that hour carrying $V_{15} = 290$ veh.
+
+- Step 1: $PHF = \dfrac{1000}{4 \times 290} = 0.862$
+- Step 2: $v = \dfrac{1000}{0.862} \approx 1160$ veh/h
+
+So even though the average hourly volume is 1,000 vehicles, the facility needs to provide capacity for an equivalent flow rate of about 1,160 vehicles per hour — roughly 16% above the simple average.
+:::
+:::
+
+::: {.callout-tip}
+::: {.lang-fa}
+**برداشت کلیدی:** هر وقت در فصل‌های بعدی به یک ورودیِ «نرخ جریان» یا «v» برخوردید، به‌خاطر داشته باشید که این عدد از قبل شامل تعدیل PHF است — نه حجم خام ساعتی.
+:::
+::: {.lang-en}
+**Key takeaway:** whenever a later chapter asks for a "flow rate" or "v" input, remember it already has the PHF adjustment baked in — it's not the raw hourly volume.
+:::
+:::
+
+::: {.lang-fa}
+پیش به فصل بعدی: از این مفاهیم پایه شروع می‌کنیم و روی اولین تسهیل واقعی — بخش‌های پایه‌ی آزادراه — پیاده می‌کنیم.
+:::
+::: {.lang-en}
+On to the next chapter: we'll take these foundations and apply them to our first real facility type — basic freeway segments.
+:::

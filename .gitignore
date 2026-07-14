@@ -1,0 +1,6 @@
+/.quarto/
+/_book/
+/_freeze/
+.DS_Store
+
+**/*.quarto_ipynb
