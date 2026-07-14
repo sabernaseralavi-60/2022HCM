@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Interactive, bilingual (Persian/English) companion to the HCM 7th Edition, with one chapter per official HCM7 chapter number, live calculators, and sensitivity charts for freeway, signalized-, and unsignalized-intersection analysis.">
+
+<title>7&nbsp; فصل ۲۰ | Chapter 20 — تقاطع‌های دوطرفه‌ی ایست | Two-Way STOP-Controlled (TWSC) Intersections – 🔬 آزمایشگاه HCM | HCM Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch21-awsc-intersections.html" rel="next">
+<link href="./ch19-signalized-intersections.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-e7de840f4b1d91ebdfeff5ef92e494a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-43395fad9baac447b39f717f20eb8fd1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e7de840f4b1d91ebdfeff5ef92e494a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch20-twsc-intersections.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">فصل ۲۰ | Chapter 20 — تقاطع‌های دوطرفه‌ی ایست | Two-Way STOP-Controlled (TWSC) Intersections</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">🔬 آزمایشگاه HCM | HCM Lab</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">خوش آمدید به آزمایشگاه HCM | Welcome to HCM Lab</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-capacity-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">فصل ۴ | Chapter 4 — مفاهیم عملیات ترافیک و ظرفیت | Traffic Operations and Capacity Concepts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-los-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">فصل ۵ | Chapter 5 — مفاهیم کیفیت و سطح سرویس | Quality and Level-of-Service Concepts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-freeway-facilities-core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">فصل ۱۰ | Chapter 10 — روش‌شناسی هسته‌ای عملکرد آزادراه | Freeway Facilities Core Methodology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-basic-freeway-segments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">فصل ۱۲ | Chapter 12 — بخش‌های پایه‌ی آزادراه و بزرگراه چندخطه | Basic Freeway and Multilane Highway Segments</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19-signalized-intersections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">فصل ۱۹ | Chapter 19 — تقاطع‌های چراغ‌دار | Signalized Intersections</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20-twsc-intersections.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">فصل ۲۰ | Chapter 20 — تقاطع‌های دوطرفه‌ی ایست | Two-Way STOP-Controlled (TWSC) Intersections</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21-awsc-intersections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">فصل ۲۱ | Chapter 21 — تقاطع‌های چهارطرفه‌ی ایست | All-Way STOP-Controlled (AWSC) Intersections</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22-roundabouts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">فصل ۲۲ | Chapter 22 — میدان‌های ترافیکی | Roundabouts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">فصل ۹ | Chapter 9 — مرجع سریع (واژه‌نامه و نمادها) | Quick Reference (Glossary and Symbols)</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">این صفحه | On this page</h2>
+   
+  <ul>
+  <li><a href="#چرا-اینجا-هیچ-فرمول-چرخه-نمیبینید-why-theres-no-cycle-length-in-this-chapter" id="toc-چرا-اینجا-هیچ-فرمول-چرخه-نمیبینید-why-theres-no-cycle-length-in-this-chapter" class="nav-link active" data-scroll-target="#چرا-اینجا-هیچ-فرمول-چرخه-نمیبینید-why-theres-no-cycle-length-in-this-chapter"><span class="header-section-number">7.1</span> چرا اینجا هیچ فرمول «چرخه» نمی‌بینید | Why there’s no “cycle length” in this chapter</a></li>
+  <li><a href="#معادلات-کلیدی-key-equations" id="toc-معادلات-کلیدی-key-equations" class="nav-link" data-scroll-target="#معادلات-کلیدی-key-equations"><span class="header-section-number">7.2</span> معادلات کلیدی | Key equations</a>
+  <ul class="collapse">
+  <li><a href="#ظرفیت-بالقوه-مدل-پذیرش-شکاف-potential-capacity-the-gap-acceptance-model" id="toc-ظرفیت-بالقوه-مدل-پذیرش-شکاف-potential-capacity-the-gap-acceptance-model" class="nav-link" data-scroll-target="#ظرفیت-بالقوه-مدل-پذیرش-شکاف-potential-capacity-the-gap-acceptance-model"><span class="header-section-number">7.2.1</span> ظرفیت بالقوه (مدل پذیرش شکاف) | Potential capacity (the gap-acceptance model)</a></li>
+  <li><a href="#تأخیر-کنترل-control-delay" id="toc-تأخیر-کنترل-control-delay" class="nav-link" data-scroll-target="#تأخیر-کنترل-control-delay"><span class="header-section-number">7.2.2</span> تأخیر کنترل | Control delay</a></li>
+  <li><a href="#معیار-سطح-سرویس-los-criteria" id="toc-معیار-سطح-سرویس-los-criteria" class="nav-link" data-scroll-target="#معیار-سطح-سرویس-los-criteria"><span class="header-section-number">7.2.3</span> معیار سطح سرویس | LOS criteria</a></li>
+  </ul></li>
+  <li><a href="#ماشینحساب-تعاملی-حرکت-گردش-چپ-از-خیابان-فرعی-twsc-interactive-calculator-minor-street-left-turn-twsc" id="toc-ماشینحساب-تعاملی-حرکت-گردش-چپ-از-خیابان-فرعی-twsc-interactive-calculator-minor-street-left-turn-twsc" class="nav-link" data-scroll-target="#ماشینحساب-تعاملی-حرکت-گردش-چپ-از-خیابان-فرعی-twsc-interactive-calculator-minor-street-left-turn-twsc"><span class="header-section-number">7.3</span> ماشین‌حساب تعاملی: حرکت گردش چپ از خیابان فرعی (TWSC) | Interactive calculator: minor-street left turn (TWSC)</a>
+  <ul class="collapse">
+  <li><a href="#نمودار-حساسیت-تأخیر-در-برابر-نسبت-حجم-به-ظرفیت-sensitivity-chart-delay-vs.-volume-to-capacity-ratio" id="toc-نمودار-حساسیت-تأخیر-در-برابر-نسبت-حجم-به-ظرفیت-sensitivity-chart-delay-vs.-volume-to-capacity-ratio" class="nav-link" data-scroll-target="#نمودار-حساسیت-تأخیر-در-برابر-نسبت-حجم-به-ظرفیت-sensitivity-chart-delay-vs.-volume-to-capacity-ratio"><span class="header-section-number">7.3.1</span> نمودار حساسیت: تأخیر در برابر نسبت حجم به ظرفیت | Sensitivity chart: delay vs.&nbsp;volume-to-capacity ratio</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">فصل ۲۰ | Chapter 20 — تقاطع‌های دوطرفه‌ی ایست | Two-Way STOP-Controlled (TWSC) Intersections</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div class="lang-fa">
+<p><strong>متناظر با متن رسمی:</strong> HCM7، جلد ۳ (جریان با وقفه)، فصل ۲۰ «تقاطع‌های دوطرفه‌ی ایست (TWSC)».</p>
+</div>
+<div class="lang-en">
+<p><strong>Maps to the official text:</strong> HCM7, Volume 3 (Interrupted Flow), Chapter 20 “Two-Way STOP-Controlled (TWSC) Intersections.”</p>
+</div>
+</div>
+</div>
+</div>
+<section id="چرا-اینجا-هیچ-فرمول-چرخه-نمیبینید-why-theres-no-cycle-length-in-this-chapter" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="چرا-اینجا-هیچ-فرمول-چرخه-نمیبینید-why-theres-no-cycle-length-in-this-chapter"><span class="header-section-number">7.1</span> چرا اینجا هیچ فرمول «چرخه» نمی‌بینید | Why there’s no “cycle length” in this chapter</h2>
+<div class="lang-fa">
+<p>در تقاطع بدون چراغ، هیچ سیگنالی نوبت‌دهی نمی‌کند. در عوض، رانندگانِ خیابان فرعی باید در جریان خیابان اصلی <strong>شکاف مناسب پیدا کنند و آن را بپذیرند</strong> — دقیقاً مثل عبور پیاده از یک خیابان شلوغ. این نظریه‌ی «پذیرش شکاف (gap acceptance)» پایه‌ی ریاضی کاملاً متفاوتی نسبت به فصل قبل دارد: به‌جای طول سیکل و سبز، ورودی‌های اصلی ما <strong>جریان تداخلی (conflicting flow)</strong> و دو پارامتر رفتاری راننده‌اند: <strong>شکاف بحرانی (critical headway)</strong> و <strong>فاصله‌ی پیروی (follow-up headway)</strong>.</p>
+<ul>
+<li><strong>شکاف بحرانی (<span class="math inline">\(t_c\)</span>):</strong> کوتاه‌ترین فاصله‌ی زمانی بین دو خودروی متوالیِ خیابان اصلی که یک راننده‌ی معمولیِ خیابان فرعی حاضر است بپذیرد و حرکت کند.</li>
+<li><strong>فاصله‌ی پیروی (<span class="math inline">\(t_f\)</span>):</strong> حداقل فاصله‌ی زمانی بین حرکت دو خودروی متوالیِ خیابان فرعی که از یک شکاف طولانی استفاده می‌کنند (مشابه نرخ اشباع در تقاطع چراغ‌دار، اما برای صف‌ِ منتظر شکاف).</li>
+</ul>
+<p>هرچه جریان خیابان اصلی بیشتر باشد، شکاف‌های قابل‌قبول کمیاب‌تر می‌شوند و ظرفیت حرکت فرعی افت می‌کند. این تقاطع اولین عضو از «خانواده‌ی تقاطع‌های بدون چراغ» است — دو خویشاوند دیگرش، AWSC و میدان ترافیکی، در <a href="./ch21-awsc-intersections.html">فصل ۲۱</a> و <a href="./ch22-roundabouts.html">فصل ۲۲</a> می‌آیند.</p>
+</div>
+<div class="lang-en">
+<p>At an unsignalized intersection, no signal takes turns for anyone. Instead, minor-street drivers have to <strong>find and accept a suitable gap</strong> in the major-street stream — much like a pedestrian judging when to cross a busy street. This “gap acceptance” theory rests on completely different math from the last chapter: instead of cycle length and green time, our main inputs are the <strong>conflicting flow rate</strong> and two driver-behavior parameters: <strong>critical headway</strong> and <strong>follow-up headway</strong>.</p>
+<ul>
+<li><strong>Critical headway (<span class="math inline">\(t_c\)</span>):</strong> the shortest gap between two consecutive major-street vehicles that a typical minor-street driver is willing to accept and go.</li>
+<li><strong>Follow-up headway (<span class="math inline">\(t_f\)</span>):</strong> the minimum time between successive minor-street vehicles using the same long gap (similar to saturation flow at a signal, but for the queue waiting on a gap).</li>
+</ul>
+<p>The busier the major street, the scarcer acceptable gaps become, and minor-movement capacity drops accordingly. This is the first member of the “unsignalized-intersection family” — its two relatives, AWSC and roundabouts, follow in <a href="./ch21-awsc-intersections.html">Chapter 21</a> and <a href="./ch22-roundabouts.html">Chapter 22</a>.</p>
+</div>
+</section>
+<section id="معادلات-کلیدی-key-equations" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="معادلات-کلیدی-key-equations"><span class="header-section-number">7.2</span> معادلات کلیدی | Key equations</h2>
+<section id="ظرفیت-بالقوه-مدل-پذیرش-شکاف-potential-capacity-the-gap-acceptance-model" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="ظرفیت-بالقوه-مدل-پذیرش-شکاف-potential-capacity-the-gap-acceptance-model"><span class="header-section-number">7.2.1</span> ظرفیت بالقوه (مدل پذیرش شکاف) | Potential capacity (the gap-acceptance model)</h3>
+<p><span class="math display">\[c_{p,x} = v_{c,x} \cdot \frac{e^{-v_{c,x} \, t_{c,x} / 3600}}{1 - e^{-v_{c,x} \, t_{f,x} / 3600}}\]</span></p>
+<div class="lang-fa">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>نماد</th>
+<th>تعریف</th>
+<th>واحد</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(c_{p,x}\)</span></td>
+<td>ظرفیت بالقوه‌ی حرکت <span class="math inline">\(x\)</span></td>
+<td>veh/h</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(v_{c,x}\)</span></td>
+<td>جریان تداخلی برای حرکت <span class="math inline">\(x\)</span></td>
+<td>veh/h</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t_{c,x}\)</span></td>
+<td>شکاف بحرانی حرکت <span class="math inline">\(x\)</span></td>
+<td>s</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t_{f,x}\)</span></td>
+<td>فاصله‌ی پیروی حرکت <span class="math inline">\(x\)</span></td>
+<td>s</td>
+</tr>
+</tbody>
+</table>
+<p>مقادیر پایه‌ی HCM7 (Exhibit 20-17 و 20-18) برای گردش چپ از خیابان فرعی با خیابان اصلیِ دوخطه: <span class="math inline">\(t_c \approx 7.1\)</span> s و <span class="math inline">\(t_f \approx 3.5\)</span> s — همان مقادیر پیش‌فرض ماشین‌حساب زیر.</p>
+</div>
+<div class="lang-en">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Definition</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(c_{p,x}\)</span></td>
+<td>Potential capacity of movement <span class="math inline">\(x\)</span></td>
+<td>veh/h</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(v_{c,x}\)</span></td>
+<td>Conflicting flow rate for movement <span class="math inline">\(x\)</span></td>
+<td>veh/h</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t_{c,x}\)</span></td>
+<td>Critical headway for movement <span class="math inline">\(x\)</span></td>
+<td>s</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t_{f,x}\)</span></td>
+<td>Follow-up headway for movement <span class="math inline">\(x\)</span></td>
+<td>s</td>
+</tr>
+</tbody>
+</table>
+<p>HCM7’s base values (Exhibits 20-17 and 20-18) for a minor-street left turn against a two-lane major street: <span class="math inline">\(t_c \approx 7.1\)</span> s and <span class="math inline">\(t_f \approx 3.5\)</span> s — the calculator’s defaults below.</p>
+</div>
+</section>
+<section id="تأخیر-کنترل-control-delay" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="تأخیر-کنترل-control-delay"><span class="header-section-number">7.2.2</span> تأخیر کنترل | Control delay</h3>
+<p><span class="math display">\[d_x = \frac{3600}{c_{m,x}} + 900\,T\left[(x-1) + \sqrt{(x-1)^2 + \frac{3600}{c_{m,x}} \cdot \dfrac{x}{450\,T}}\right] + 5\]</span></p>
+<div class="lang-fa">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>نماد</th>
+<th>تعریف</th>
+<th>واحد</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(d_x\)</span></td>
+<td>تأخیر کنترل حرکت <span class="math inline">\(x\)</span></td>
+<td>s/veh</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(v_x\)</span></td>
+<td>نرخ جریان حرکت <span class="math inline">\(x\)</span></td>
+<td>veh/h</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(c_{m,x}\)</span></td>
+<td>ظرفیت حرکت <span class="math inline">\(x\)</span> (پس از هرگونه تعدیل رتبه‌ی تداخل)</td>
+<td>veh/h</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x = v_x/c_{m,x}\)</span></td>
+<td>نسبت حجم به ظرفیت</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(T\)</span></td>
+<td>مدت دوره‌ی تحلیل (معمولاً ۰.۲۵)</td>
+<td>h</td>
+</tr>
+</tbody>
+</table>
+<p>عدد ثابت «<span class="math inline">\(+5\)</span>» ثانیه، کاهش‌سرعت تا توقف و شتاب‌گیری دوباره را جبران می‌کند — جزئی که در فرمول تقاطع چراغ‌دار وجود نداشت، چون آنجا این اثر در <span class="math inline">\(d_1\)</span> نهفته است.</p>
+</div>
+<div class="lang-en">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Definition</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(d_x\)</span></td>
+<td>Control delay for movement <span class="math inline">\(x\)</span></td>
+<td>s/veh</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(v_x\)</span></td>
+<td>Flow rate for movement <span class="math inline">\(x\)</span></td>
+<td>veh/h</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(c_{m,x}\)</span></td>
+<td>Capacity of movement <span class="math inline">\(x\)</span> (after any rank-based adjustment)</td>
+<td>veh/h</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x = v_x/c_{m,x}\)</span></td>
+<td>Volume-to-capacity ratio</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(T\)</span></td>
+<td>Analysis period duration (typically 0.25)</td>
+<td>h</td>
+</tr>
+</tbody>
+</table>
+<p>The constant “+5” seconds accounts for deceleration to a stop and re-acceleration — a term that didn’t appear explicitly at the signalized intersection, because there it’s folded into <span class="math inline">\(d_1\)</span>.</p>
+</div>
+</section>
+<section id="معیار-سطح-سرویس-los-criteria" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="معیار-سطح-سرویس-los-criteria"><span class="header-section-number">7.2.3</span> معیار سطح سرویس | LOS criteria</h3>
+<div class="lang-fa">
+<p>این جدول با جدول تقاطع چراغ‌دار فرق دارد — چون کاربران به‌طور طبیعی انتظار تأخیر بیشتری از یک تقاطع بدون چراغ ندارند و بی‌قاعدگی آن را دیرتر می‌بخشند. این جدول در سراسر کل خانواده‌ی تقاطع‌های بدون چراغ (TWSC، AWSC، میدان) یکسان است:</p>
+</div>
+<div class="lang-en">
+<p>This table differs from the signalized one — users don’t naturally expect more delay from an unsignalized intersection, so they’re less forgiving of it. This table is the same across the entire unsignalized-intersection family (TWSC, AWSC, roundabouts):</p>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">LOS</th>
+<th style="text-align: left;">تأخیر کنترل / Control Delay (s/veh)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: left;">0 – 10</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">&gt; 10 – 15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: left;">&gt; 15 – 25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: left;">&gt; 25 – 35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">E</td>
+<td style="text-align: left;">&gt; 35 – 50</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: left;">&gt; 50، یا v/c &gt; 1.0 / or v/c &gt; 1.0</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="lang-fa">
+<p><strong>نکته:</strong> LOS در TWSC فقط برای حرکات فرعی (و گردش چپ خیابان اصلی) تعریف می‌شود — نه برای کل تقاطع یا رویکرد خیابان اصلی — چون خودروهای مستقیمِ خیابان اصلی اساساً تأخیر صفر دارند و میانگین‌گیری با آن‌ها، مشکلاتِ واقعی حرکات فرعی را پنهان می‌کند.</p>
+</div>
+<div class="lang-en">
+<p><strong>Note:</strong> TWSC LOS is only defined for minor movements (and major-street left turns) — not for the whole intersection or the major-street approach — because major-street through vehicles experience essentially zero delay, and averaging them in would mask real problems on the minor movements.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ماشینحساب-تعاملی-حرکت-گردش-چپ-از-خیابان-فرعی-twsc-interactive-calculator-minor-street-left-turn-twsc" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="ماشینحساب-تعاملی-حرکت-گردش-چپ-از-خیابان-فرعی-twsc-interactive-calculator-minor-street-left-turn-twsc"><span class="header-section-number">7.3</span> ماشین‌حساب تعاملی: حرکت گردش چپ از خیابان فرعی (TWSC) | Interactive calculator: minor-street left turn (TWSC)</h2>
+<div class="ojs-inputs">
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="117" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 116;"><span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>viewof tw_in <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vc</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">1500</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">600</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"جریان تداخلی / Conflicting flow vc (veh/h)"</span>})<span class="op">,</span></span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tc</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">4.0</span><span class="op">,</span> <span class="fl">8.0</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">7.1</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"شکاف بحرانی / Critical headway tc (s)"</span>})<span class="op">,</span></span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tf</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">2.0</span><span class="op">,</span> <span class="fl">5.0</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">3.5</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"فاصله‌ی پیروی / Follow-up headway tf (s)"</span>})<span class="op">,</span></span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vx</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">500</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">150</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"تقاضای حرکت فرعی / Minor movement demand vx (veh/h)"</span>})</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="128" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 127;"><span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>tw_T <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>tw_capf <span class="op">=</span> (vc<span class="op">,</span> tc<span class="op">,</span> tf) <span class="kw">=&gt;</span> vc <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">?</span> <span class="dv">3600</span> <span class="op">/</span> tf <span class="op">:</span> vc <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="op">-</span>vc <span class="op">*</span> tc <span class="op">/</span> <span class="dv">3600</span>) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="op">-</span>vc <span class="op">*</span> tf <span class="op">/</span> <span class="dv">3600</span>))</span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>tw_delayf <span class="op">=</span> (x<span class="op">,</span> cm<span class="op">,</span> T) <span class="kw">=&gt;</span> <span class="dv">3600</span> <span class="op">/</span> cm <span class="op">+</span> <span class="dv">900</span> <span class="op">*</span> T <span class="op">*</span> ((x <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">pow</span>(x <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span>) <span class="op">+</span> (<span class="dv">3600</span> <span class="op">/</span> cm) <span class="op">*</span> (x <span class="op">/</span> (<span class="dv">450</span> <span class="op">*</span> T)))) <span class="op">+</span> <span class="dv">5</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>tw_losOf <span class="op">=</span> d <span class="kw">=&gt;</span> {</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">10</span>) <span class="cf">return</span> <span class="st">"A"</span><span class="op">;</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">15</span>) <span class="cf">return</span> <span class="st">"B"</span><span class="op">;</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">25</span>) <span class="cf">return</span> <span class="st">"C"</span><span class="op">;</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">35</span>) <span class="cf">return</span> <span class="st">"D"</span><span class="op">;</span></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">50</span>) <span class="cf">return</span> <span class="st">"E"</span><span class="op">;</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">"F"</span><span class="op">;</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>tw_cp <span class="op">=</span> <span class="fu">tw_capf</span>(tw_in<span class="op">.</span><span class="at">vc</span><span class="op">,</span> tw_in<span class="op">.</span><span class="at">tc</span><span class="op">,</span> tw_in<span class="op">.</span><span class="at">tf</span>)</span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>tw_x <span class="op">=</span> tw_in<span class="op">.</span><span class="at">vx</span> <span class="op">/</span> tw_cp</span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>tw_d <span class="op">=</span> <span class="fu">tw_delayf</span>(tw_x<span class="op">,</span> tw_cp<span class="op">,</span> tw_T)</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>tw_LOS <span class="op">=</span> tw_x <span class="op">&gt;</span> <span class="fl">1.0</span> <span class="op">?</span> <span class="st">"F"</span> <span class="op">:</span> <span class="fu">tw_losOf</span>(tw_d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="result-card">
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="147" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 146;"><span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;ظرفیت بالقوه / Potential capacity c&lt;sub&gt;p&lt;/sub&gt;&lt;/div&gt;</span></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;</span><span class="sc">${</span>tw_cp<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs"> &lt;span style="font-size:0.5em"&gt;veh/h&lt;/span&gt;&lt;/div&gt;</span></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-sub"&gt;v/c = </span><span class="sc">${</span>tw_x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="154" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 153;"><span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;تأخیر کنترل / Control delay d&lt;/div&gt;</span></span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;</span><span class="sc">${</span>tw_d<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs"> &lt;span style="font-size:0.5em"&gt;s/veh&lt;/span&gt;&lt;/div&gt;</span></span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="162" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 161;"><span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="los-badge los-</span><span class="sc">${</span>tw_LOS<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="sc">}</span><span class="vs">"&gt;&lt;span class="dot"&gt;&lt;/span&gt;LOS </span><span class="sc">${</span>tw_LOS<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<section id="نمودار-حساسیت-تأخیر-در-برابر-نسبت-حجم-به-ظرفیت-sensitivity-chart-delay-vs.-volume-to-capacity-ratio" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="نمودار-حساسیت-تأخیر-در-برابر-نسبت-حجم-به-ظرفیت-sensitivity-chart-delay-vs.-volume-to-capacity-ratio"><span class="header-section-number">7.3.1</span> نمودار حساسیت: تأخیر در برابر نسبت حجم به ظرفیت | Sensitivity chart: delay vs.&nbsp;volume-to-capacity ratio</h3>
+<div class="lang-fa">
+<p>جریان تداخلی، شکاف بحرانی، و فاصله‌ی پیروی را در مقدار اسلایدر بالا ثابت نگه می‌داریم (یعنی ظرفیت <span class="math inline">\(c_p\)</span> ثابت است) و فقط x را از ۰.۱ تا ۱.۲ می‌رانیم.</p>
+</div>
+<div class="lang-en">
+<p>Conflicting flow, critical headway, and follow-up headway stay at your slider values (so capacity <span class="math inline">\(c_p\)</span> is fixed), and only x sweeps from 0.1 to 1.2.</p>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="176" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 175;"><span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1"></a>tw_curve <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">10</span><span class="op">,</span> <span class="dv">121</span>)<span class="op">.</span><span class="fu">map</span>(i <span class="kw">=&gt;</span> {</span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> x <span class="op">=</span> i <span class="op">/</span> <span class="dv">100</span><span class="op">;</span></span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {x<span class="op">,</span> <span class="dt">d</span><span class="op">:</span> <span class="fu">tw_delayf</span>(x<span class="op">,</span> tw_cp<span class="op">,</span> tw_T)}<span class="op">;</span></span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1"></a>tw_yMax <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">60</span><span class="op">,</span> d3<span class="op">.</span><span class="fu">max</span>(tw_curve<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">d</span>) <span class="op">*</span> <span class="fl">1.08</span>)</span>
+<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1"></a>tw_losBands <span class="op">=</span> [</span>
+<span id="cb6-182"><a href="#cb6-182" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">y0</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"A"</span>}<span class="op">,</span> {<span class="dt">y0</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">15</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"B"</span>}<span class="op">,</span> {<span class="dt">y0</span><span class="op">:</span> <span class="dv">15</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">25</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"C"</span>}<span class="op">,</span></span>
+<span id="cb6-183"><a href="#cb6-183" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">y0</span><span class="op">:</span> <span class="dv">25</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">35</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"D"</span>}<span class="op">,</span> {<span class="dt">y0</span><span class="op">:</span> <span class="dv">35</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"E"</span>}<span class="op">,</span> {<span class="dt">y0</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> tw_yMax<span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"F"</span>}</span>
+<span id="cb6-184"><a href="#cb6-184" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb6-185"><a href="#cb6-185" aria-hidden="true" tabindex="-1"></a>tw_losColor <span class="op">=</span> ({<span class="dt">A</span><span class="op">:</span> <span class="st">"var(--los-a)"</span><span class="op">,</span> <span class="dt">B</span><span class="op">:</span> <span class="st">"var(--los-b)"</span><span class="op">,</span> <span class="dt">C</span><span class="op">:</span> <span class="st">"var(--los-c)"</span><span class="op">,</span> <span class="dt">D</span><span class="op">:</span> <span class="st">"var(--los-d)"</span><span class="op">,</span> <span class="dt">E</span><span class="op">:</span> <span class="st">"var(--los-e)"</span><span class="op">,</span> <span class="dt">F</span><span class="op">:</span> <span class="st">"var(--los-f)"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="188" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 187;"><span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">760</span><span class="op">,</span> width)<span class="op">,</span></span>
+<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">380</span><span class="op">,</span></span>
+<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">60</span><span class="op">,</span></span>
+<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"v/c →"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.1</span><span class="op">,</span> <span class="fl">1.2</span>]}<span class="op">,</span></span>
+<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"↑ تأخیر کنترل / Control delay d (s/veh)"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> tw_yMax]<span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">rectY</span>(tw_losBands<span class="op">,</span> {<span class="dt">x1</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="fl">1.2</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="st">"y0"</span><span class="op">,</span> <span class="dt">y2</span><span class="op">:</span> <span class="st">"y1"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> tw_losColor[d<span class="op">.</span><span class="at">los</span>]<span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.16</span>})<span class="op">,</span></span>
+<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(tw_losBands<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">y1</span> <span class="op">-</span> d<span class="op">.</span><span class="at">y0</span> <span class="op">&gt;</span> tw_yMax <span class="op">*</span> <span class="fl">0.04</span>)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">1.16</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> (d<span class="op">.</span><span class="at">y0</span> <span class="op">+</span> d<span class="op">.</span><span class="at">y1</span>) <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">los</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">700</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> tw_losColor[d<span class="op">.</span><span class="at">los</span>]})<span class="op">,</span></span>
+<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(tw_curve<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"d"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--text-primary)"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.5</span>})<span class="op">,</span></span>
+<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>([{<span class="dt">x</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(tw_x<span class="op">,</span> <span class="fl">1.2</span>)<span class="op">,</span> <span class="dt">d</span><span class="op">:</span> tw_d}]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"d"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"var(--text-primary)"</span>})<span class="op">,</span></span>
+<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="fl">1.0</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--axis)"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"3,3"</span>})</span>
+<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="worked-example">
+<div class="lang-fa">
+<p><strong>مثال حل‌شده</strong> (مطابق مقادیر پیش‌فرض بالا): <span class="math inline">\(v_c=600\)</span> veh/h، <span class="math inline">\(t_c=7.1\)</span> s، <span class="math inline">\(t_f=3.5\)</span> s، <span class="math inline">\(v_x=150\)</span> veh/h.</p>
+<ul>
+<li><span class="math inline">\(c_p = 600 \times \dfrac{e^{-600\times7.1/3600}}{1-e^{-600\times3.5/3600}} = 600\times\dfrac{0.306}{0.442} \approx 416\)</span> veh/h</li>
+<li><span class="math inline">\(x = 150/416 = 0.361\)</span></li>
+<li><span class="math inline">\(d = \dfrac{3600}{416} + 900\times0.25\left[(0.361-1)+\sqrt{(0.361-1)^2+\dfrac{3600}{416}\times\dfrac{0.361}{112.5}}\right]+5 \approx 18.5\)</span> s/veh → <strong>LOS C</strong></li>
+</ul>
+</div>
+<div class="lang-en">
+<p><strong>Worked example</strong> (matching the calculator’s defaults above): <span class="math inline">\(v_c=600\)</span> veh/h, <span class="math inline">\(t_c=7.1\)</span> s, <span class="math inline">\(t_f=3.5\)</span> s, <span class="math inline">\(v_x=150\)</span> veh/h.</p>
+<ul>
+<li><span class="math inline">\(c_p = 600 \times \dfrac{e^{-600\times7.1/3600}}{1-e^{-600\times3.5/3600}} = 600\times\dfrac{0.306}{0.442} \approx 416\)</span> veh/h</li>
+<li><span class="math inline">\(x = 150/416 = 0.361\)</span></li>
+<li><span class="math inline">\(d = \dfrac{3600}{416} + 900\times0.25\left[(0.361-1)+\sqrt{(0.361-1)^2+\dfrac{3600}{416}\times\dfrac{0.361}{112.5}}\right]+5 \approx 18.5\)</span> s/veh → <strong>LOS C</strong></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="lang-fa">
+<p><strong>چرا نمودار حتی فراتر از v/c=۱.۰ هم بالا می‌رود؟</strong> فرمول تأخیر بالا برای تمام مقادیر x — از جمله شرایط کاملاً اشباع — معتبر است.</p>
+</div>
+<div class="lang-en">
+<p><strong>Why does the curve keep climbing past v/c = 1.0?</strong> The delay formula above is valid for all values of x — including fully oversaturated conditions.</p>
+</div>
+</div>
+</div>
+<div class="lang-fa">
+<p>فصل بعد (فصل ۲۱) به خویشاوندِ TWSC می‌رود: تقاطعی که در آن <em>همه</em> ورودی‌ها تابلوی ایست دارند، نه فقط خیابان فرعی.</p>
+</div>
+<div class="lang-en">
+<p>Next chapter (Chapter 21) turns to TWSC’s relative: an intersection where <em>every</em> approach has a STOP sign, not just the minor street.</p>
+</div>
+
+
+<!-- -->
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<button id="lang-toggle-btn" type="button" aria-label="Toggle language / تغییر زبان">
+  <span class="lt-fa">🌐 فارسی</span>
+  <span aria-hidden="true">/</span>
+  <span class="lt-en">EN</span>
+</button>
+<script>
+(function(){
+  var KEY = "hcm7_lang";
+  function apply(lang){
+    document.body.classList.remove("lang-mode-fa", "lang-mode-en");
+    document.body.classList.add(lang === "en" ? "lang-mode-en" : "lang-mode-fa");
+    var btn = document.getElementById("lang-toggle-btn");
+    if (btn) btn.setAttribute("data-active", lang);
+  }
+  var saved = localStorage.getItem(KEY) || "fa";
+  apply(saved);
+  document.addEventListener("DOMContentLoaded", function(){
+    apply(localStorage.getItem(KEY) || "fa");
+    var btn = document.getElementById("lang-toggle-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function(){
+      var current = localStorage.getItem(KEY) || "fa";
+      var next = current === "fa" ? "en" : "fa";
+      localStorage.setItem(KEY, next);
+      apply(next);
+    });
+  });
+})();
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB0d19pbiA9IElucHV0cy5mb3JtKHtcbiAgdmM6IElucHV0cy5yYW5nZShbMCwgMTUwMF0sIHt2YWx1ZTogNjAwLCBzdGVwOiAxMCwgbGFiZWw6IFwi2KzYsduM2KfZhiDYqtiv2KfYrtmE24wgLyBDb25mbGljdGluZyBmbG93IHZjICh2ZWgvaClcIn0pLFxuICB0YzogSW5wdXRzLnJhbmdlKFs0LjAsIDguMF0sIHt2YWx1ZTogNy4xLCBzdGVwOiAwLjEsIGxhYmVsOiBcIti02qnYp9mBINio2K3Ysdin2YbbjCAvIENyaXRpY2FsIGhlYWR3YXkgdGMgKHMpXCJ9KSxcbiAgdGY6IElucHV0cy5yYW5nZShbMi4wLCA1LjBdLCB7dmFsdWU6IDMuNSwgc3RlcDogMC4xLCBsYWJlbDogXCLZgdin2LXZhNmH4oCM24wg2b7bjNix2YjbjCAvIEZvbGxvdy11cCBoZWFkd2F5IHRmIChzKVwifSksXG4gIHZ4OiBJbnB1dHMucmFuZ2UoWzAsIDUwMF0sIHt2YWx1ZTogMTUwLCBzdGVwOiAxMCwgbGFiZWw6IFwi2KrZgtin2LbYp9uMINit2LHaqdiqINmB2LHYuduMIC8gTWlub3IgbW92ZW1lbnQgZGVtYW5kIHZ4ICh2ZWgvaClcIn0pXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidHdfVCA9IDAuMjVcbnR3X2NhcGYgPSAodmMsIHRjLCB0ZikgPT4gdmMgPD0gMCA/IDM2MDAgLyB0ZiA6IHZjICogTWF0aC5leHAoLXZjICogdGMgLyAzNjAwKSAvICgxIC0gTWF0aC5leHAoLXZjICogdGYgLyAzNjAwKSlcbnR3X2RlbGF5ZiA9ICh4LCBjbSwgVCkgPT4gMzYwMCAvIGNtICsgOTAwICogVCAqICgoeCAtIDEpICsgTWF0aC5zcXJ0KE1hdGgucG93KHggLSAxLCAyKSArICgzNjAwIC8gY20pICogKHggLyAoNDUwICogVCkpKSkgKyA1XG50d19sb3NPZiA9IGQgPT4ge1xuICBpZiAoZCA8PSAxMCkgcmV0dXJuIFwiQVwiO1xuICBpZiAoZCA8PSAxNSkgcmV0dXJuIFwiQlwiO1xuICBpZiAoZCA8PSAyNSkgcmV0dXJuIFwiQ1wiO1xuICBpZiAoZCA8PSAzNSkgcmV0dXJuIFwiRFwiO1xuICBpZiAoZCA8PSA1MCkgcmV0dXJuIFwiRVwiO1xuICByZXR1cm4gXCJGXCI7XG59XG5cbnR3X2NwID0gdHdfY2FwZih0d19pbi52YywgdHdfaW4udGMsIHR3X2luLnRmKVxudHdfeCA9IHR3X2luLnZ4IC8gdHdfY3BcbnR3X2QgPSB0d19kZWxheWYodHdfeCwgdHdfY3AsIHR3X1QpXG50d19MT1MgPSB0d194ID4gMS4wID8gXCJGXCIgOiB0d19sb3NPZih0d19kKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8ZGl2IGNsYXNzPVwic3RhdC10aWxlXCI+XG4gIDxkaXYgY2xhc3M9XCJzdGF0LWxhYmVsXCI+2LjYsdmB24zYqiDYqNin2YTZgtmI2YcgLyBQb3RlbnRpYWwgY2FwYWNpdHkgYzxzdWI+cDwvc3ViPjwvZGl2PlxuICA8ZGl2IGNsYXNzPVwic3RhdC12YWx1ZVwiPiR7dHdfY3AudG9GaXhlZCgwKX0gPHNwYW4gc3R5bGU9XCJmb250LXNpemU6MC41ZW1cIj52ZWgvaDwvc3Bhbj48L2Rpdj5cbiAgPGRpdiBjbGFzcz1cInN0YXQtc3ViXCI+di9jID0gJHt0d194LnRvRml4ZWQoMil9PC9kaXY+XG48L2Rpdj5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxkaXYgY2xhc3M9XCJzdGF0LXRpbGVcIj5cbiAgPGRpdiBjbGFzcz1cInN0YXQtbGFiZWxcIj7Yqtij2K7bjNixINqp2YbYqtix2YQgLyBDb250cm9sIGRlbGF5IGQ8L2Rpdj5cbiAgPGRpdiBjbGFzcz1cInN0YXQtdmFsdWVcIj4ke3R3X2QudG9GaXhlZCgxKX0gPHNwYW4gc3R5bGU9XCJmb250LXNpemU6MC41ZW1cIj5zL3ZlaDwvc3Bhbj48L2Rpdj5cbjwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPGRpdiBjbGFzcz1cImxvcy1iYWRnZSBsb3MtJHt0d19MT1MudG9Mb3dlckNhc2UoKX1cIj48c3BhbiBjbGFzcz1cImRvdFwiPjwvc3Bhbj5MT1MgJHt0d19MT1N9PC9kaXY+YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidHdfY3VydmUgPSBkMy5yYW5nZSgxMCwgMTIxKS5tYXAoaSA9PiB7XG4gIGNvbnN0IHggPSBpIC8gMTAwO1xuICByZXR1cm4ge3gsIGQ6IHR3X2RlbGF5Zih4LCB0d19jcCwgdHdfVCl9O1xufSlcbnR3X3lNYXggPSBNYXRoLm1heCg2MCwgZDMubWF4KHR3X2N1cnZlLCBkID0+IGQuZCkgKiAxLjA4KVxudHdfbG9zQmFuZHMgPSBbXG4gIHt5MDogMCwgeTE6IDEwLCBsb3M6IFwiQVwifSwge3kwOiAxMCwgeTE6IDE1LCBsb3M6IFwiQlwifSwge3kwOiAxNSwgeTE6IDI1LCBsb3M6IFwiQ1wifSxcbiAge3kwOiAyNSwgeTE6IDM1LCBsb3M6IFwiRFwifSwge3kwOiAzNSwgeTE6IDUwLCBsb3M6IFwiRVwifSwge3kwOiA1MCwgeTE6IHR3X3lNYXgsIGxvczogXCJGXCJ9XG5dXG50d19sb3NDb2xvciA9ICh7QTogXCJ2YXIoLS1sb3MtYSlcIiwgQjogXCJ2YXIoLS1sb3MtYilcIiwgQzogXCJ2YXIoLS1sb3MtYylcIiwgRDogXCJ2YXIoLS1sb3MtZClcIiwgRTogXCJ2YXIoLS1sb3MtZSlcIiwgRjogXCJ2YXIoLS1sb3MtZilcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJQbG90LnBsb3Qoe1xuICB3aWR0aDogTWF0aC5taW4oNzYwLCB3aWR0aCksXG4gIGhlaWdodDogMzgwLFxuICBtYXJnaW5MZWZ0OiA2MCxcbiAgeDoge2xhYmVsOiBcInYvYyDihpJcIiwgZG9tYWluOiBbMC4xLCAxLjJdfSxcbiAgeToge2xhYmVsOiBcIuKGkSDYqtij2K7bjNixINqp2YbYqtix2YQgLyBDb250cm9sIGRlbGF5IGQgKHMvdmVoKVwiLCBkb21haW46IFswLCB0d195TWF4XSwgZ3JpZDogdHJ1ZX0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5yZWN0WSh0d19sb3NCYW5kcywge3gxOiAwLjEsIHgyOiAxLjIsIHkxOiBcInkwXCIsIHkyOiBcInkxXCIsIGZpbGw6IGQgPT4gdHdfbG9zQ29sb3JbZC5sb3NdLCBmaWxsT3BhY2l0eTogMC4xNn0pLFxuICAgIFBsb3QudGV4dCh0d19sb3NCYW5kcy5maWx0ZXIoZCA9PiBkLnkxIC0gZC55MCA+IHR3X3lNYXggKiAwLjA0KSwge3g6IDEuMTYsIHk6IGQgPT4gKGQueTAgKyBkLnkxKSAvIDIsIHRleHQ6IGQgPT4gZC5sb3MsIGZvbnRXZWlnaHQ6IDcwMCwgZmlsbDogZCA9PiB0d19sb3NDb2xvcltkLmxvc119KSxcbiAgICBQbG90LmxpbmUodHdfY3VydmUsIHt4OiBcInhcIiwgeTogXCJkXCIsIHN0cm9rZTogXCJ2YXIoLS10ZXh0LXByaW1hcnkpXCIsIHN0cm9rZVdpZHRoOiAyLjV9KSxcbiAgICBQbG90LmRvdChbe3g6IE1hdGgubWluKHR3X3gsIDEuMiksIGQ6IHR3X2R9XSwge3g6IFwieFwiLCB5OiBcImRcIiwgcjogNiwgZmlsbDogXCJ2YXIoLS10ZXh0LXByaW1hcnkpXCJ9KSxcbiAgICBQbG90LnJ1bGVYKFsxLjBdLCB7c3Ryb2tlOiBcInZhcigtLWF4aXMpXCIsIHN0cm9rZURhc2hhcnJheTogXCIzLDNcIn0pXG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3R3X2luJykifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch19-signalized-intersections.html" class="pagination-link" aria-label="فصل ۱۹ | Chapter 19 — تقاطع‌های چراغ‌دار | Signalized Intersections">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">فصل ۱۹ | Chapter 19 — تقاطع‌های چراغ‌دار | Signalized Intersections</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch21-awsc-intersections.html" class="pagination-link" aria-label="فصل ۲۱ | Chapter 21 — تقاطع‌های چهارطرفه‌ی ایست | All-Way STOP-Controlled (AWSC) Intersections">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">فصل ۲۱ | Chapter 21 — تقاطع‌های چهارطرفه‌ی ایست | All-Way STOP-Controlled (AWSC) Intersections</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "فصل ۲۰ | Chapter 20 — تقاطع‌های دوطرفه‌ی ایست | Two-Way STOP-Controlled (TWSC) Intersections"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>::: {.callout-note appearance="minimal"}</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>**متناظر با متن رسمی:** HCM7، جلد ۳ (جریان با وقفه)، فصل ۲۰ «تقاطع‌های دوطرفه‌ی ایست (TWSC)».</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>**Maps to the official text:** HCM7, Volume 3 (Interrupted Flow), Chapter 20 "Two-Way STOP-Controlled (TWSC) Intersections."</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## چرا اینجا هیچ فرمول «چرخه» نمی‌بینید | Why there's no "cycle length" in this chapter</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>در تقاطع بدون چراغ، هیچ سیگنالی نوبت‌دهی نمی‌کند. در عوض، رانندگانِ خیابان فرعی باید در جریان خیابان اصلی **شکاف مناسب پیدا کنند و آن را بپذیرند** — دقیقاً مثل عبور پیاده از یک خیابان شلوغ. این نظریه‌ی «پذیرش شکاف (gap acceptance)» پایه‌ی ریاضی کاملاً متفاوتی نسبت به فصل قبل دارد: به‌جای طول سیکل و سبز، ورودی‌های اصلی ما **جریان تداخلی (conflicting flow)** و دو پارامتر رفتاری راننده‌اند: **شکاف بحرانی (critical headway)** و **فاصله‌ی پیروی (follow-up headway)**.</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**شکاف بحرانی ($t_c$):** کوتاه‌ترین فاصله‌ی زمانی بین دو خودروی متوالیِ خیابان اصلی که یک راننده‌ی معمولیِ خیابان فرعی حاضر است بپذیرد و حرکت کند.</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**فاصله‌ی پیروی ($t_f$):** حداقل فاصله‌ی زمانی بین حرکت دو خودروی متوالیِ خیابان فرعی که از یک شکاف طولانی استفاده می‌کنند (مشابه نرخ اشباع در تقاطع چراغ‌دار، اما برای صف‌ِ منتظر شکاف).</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>هرچه جریان خیابان اصلی بیشتر باشد، شکاف‌های قابل‌قبول کمیاب‌تر می‌شوند و ظرفیت حرکت فرعی افت می‌کند. این تقاطع اولین عضو از «خانواده‌ی تقاطع‌های بدون چراغ» است — دو خویشاوند دیگرش، AWSC و میدان ترافیکی، در <span class="co">[</span><span class="ot">فصل ۲۱</span><span class="co">](ch21-awsc-intersections.qmd)</span> و <span class="co">[</span><span class="ot">فصل ۲۲</span><span class="co">](ch22-roundabouts.qmd)</span> می‌آیند.</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>At an unsignalized intersection, no signal takes turns for anyone. Instead, minor-street drivers have to **find and accept a suitable gap** in the major-street stream — much like a pedestrian judging when to cross a busy street. This "gap acceptance" theory rests on completely different math from the last chapter: instead of cycle length and green time, our main inputs are the **conflicting flow rate** and two driver-behavior parameters: **critical headway** and **follow-up headway**.</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Critical headway ($t_c$):** the shortest gap between two consecutive major-street vehicles that a typical minor-street driver is willing to accept and go.</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Follow-up headway ($t_f$):** the minimum time between successive minor-street vehicles using the same long gap (similar to saturation flow at a signal, but for the queue waiting on a gap).</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>The busier the major street, the scarcer acceptable gaps become, and minor-movement capacity drops accordingly. This is the first member of the "unsignalized-intersection family" — its two relatives, AWSC and roundabouts, follow in <span class="co">[</span><span class="ot">Chapter 21</span><span class="co">](ch21-awsc-intersections.qmd)</span> and <span class="co">[</span><span class="ot">Chapter 22</span><span class="co">](ch22-roundabouts.qmd)</span>.</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## معادلات کلیدی | Key equations</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a><span class="fu">### ظرفیت بالقوه (مدل پذیرش شکاف) | Potential capacity (the gap-acceptance model)</span></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>$$c_{p,x} = v_{c,x} \cdot \frac{e^{-v_{c,x} \, t_{c,x} / 3600}}{1 - e^{-v_{c,x} \, t_{f,x} / 3600}}$$</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> نماد <span class="pp">|</span> تعریف <span class="pp">|</span> واحد <span class="pp">|</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $c_{p,x}$ <span class="pp">|</span> ظرفیت بالقوه‌ی حرکت $x$ <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $v_{c,x}$ <span class="pp">|</span> جریان تداخلی برای حرکت $x$ <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $t_{c,x}$ <span class="pp">|</span> شکاف بحرانی حرکت $x$ <span class="pp">|</span> s <span class="pp">|</span></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $t_{f,x}$ <span class="pp">|</span> فاصله‌ی پیروی حرکت $x$ <span class="pp">|</span> s <span class="pp">|</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>مقادیر پایه‌ی HCM7 (Exhibit 20-17 و 20-18) برای گردش چپ از خیابان فرعی با خیابان اصلیِ دوخطه: $t_c \approx 7.1$ s و $t_f \approx 3.5$ s — همان مقادیر پیش‌فرض ماشین‌حساب زیر.</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Symbol <span class="pp">|</span> Definition <span class="pp">|</span> Units <span class="pp">|</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $c_{p,x}$ <span class="pp">|</span> Potential capacity of movement $x$ <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $v_{c,x}$ <span class="pp">|</span> Conflicting flow rate for movement $x$ <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $t_{c,x}$ <span class="pp">|</span> Critical headway for movement $x$ <span class="pp">|</span> s <span class="pp">|</span></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $t_{f,x}$ <span class="pp">|</span> Follow-up headway for movement $x$ <span class="pp">|</span> s <span class="pp">|</span></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>HCM7's base values (Exhibits 20-17 and 20-18) for a minor-street left turn against a two-lane major street: $t_c \approx 7.1$ s and $t_f \approx 3.5$ s — the calculator's defaults below.</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a><span class="fu">### تأخیر کنترل | Control delay</span></span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>$$d_x = \frac{3600}{c_{m,x}} + 900\,T\left<span class="co">[</span><span class="ot">(x-1) + \sqrt{(x-1)^2 + \frac{3600}{c_{m,x}} \cdot \dfrac{x}{450\,T}}\right</span><span class="co">]</span> + 5$$</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> نماد <span class="pp">|</span> تعریف <span class="pp">|</span> واحد <span class="pp">|</span></span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $d_x$ <span class="pp">|</span> تأخیر کنترل حرکت $x$ <span class="pp">|</span> s/veh <span class="pp">|</span></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $v_x$ <span class="pp">|</span> نرخ جریان حرکت $x$ <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $c_{m,x}$ <span class="pp">|</span> ظرفیت حرکت $x$ (پس از هرگونه تعدیل رتبه‌ی تداخل) <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $x = v_x/c_{m,x}$ <span class="pp">|</span> نسبت حجم به ظرفیت <span class="pp">|</span> — <span class="pp">|</span></span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $T$ <span class="pp">|</span> مدت دوره‌ی تحلیل (معمولاً ۰.۲۵) <span class="pp">|</span> h <span class="pp">|</span></span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>عدد ثابت «$+5$» ثانیه، کاهش‌سرعت تا توقف و شتاب‌گیری دوباره را جبران می‌کند — جزئی که در فرمول تقاطع چراغ‌دار وجود نداشت، چون آنجا این اثر در $d_1$ نهفته است.</span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Symbol <span class="pp">|</span> Definition <span class="pp">|</span> Units <span class="pp">|</span></span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $d_x$ <span class="pp">|</span> Control delay for movement $x$ <span class="pp">|</span> s/veh <span class="pp">|</span></span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $v_x$ <span class="pp">|</span> Flow rate for movement $x$ <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $c_{m,x}$ <span class="pp">|</span> Capacity of movement $x$ (after any rank-based adjustment) <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $x = v_x/c_{m,x}$ <span class="pp">|</span> Volume-to-capacity ratio <span class="pp">|</span> — <span class="pp">|</span></span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $T$ <span class="pp">|</span> Analysis period duration (typically 0.25) <span class="pp">|</span> h <span class="pp">|</span></span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>The constant "+5" seconds accounts for deceleration to a stop and re-acceleration — a term that didn't appear explicitly at the signalized intersection, because there it's folded into $d_1$.</span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a><span class="fu">### معیار سطح سرویس | LOS criteria</span></span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>این جدول با جدول تقاطع چراغ‌دار فرق دارد — چون کاربران به‌طور طبیعی انتظار تأخیر بیشتری از یک تقاطع بدون چراغ ندارند و بی‌قاعدگی آن را دیرتر می‌بخشند. این جدول در سراسر کل خانواده‌ی تقاطع‌های بدون چراغ (TWSC، AWSC، میدان) یکسان است:</span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>This table differs from the signalized one — users don't naturally expect more delay from an unsignalized intersection, so they're less forgiving of it. This table is the same across the entire unsignalized-intersection family (TWSC, AWSC, roundabouts):</span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> LOS <span class="pp">|</span> تأخیر کنترل / Control Delay (s/veh) <span class="pp">|</span></span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---:|:---|</span></span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> A <span class="pp">|</span> 0 – 10 <span class="pp">|</span></span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> B <span class="pp">|</span> &gt; 10 – 15 <span class="pp">|</span></span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> C <span class="pp">|</span> &gt; 15 – 25 <span class="pp">|</span></span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> D <span class="pp">|</span> &gt; 25 – 35 <span class="pp">|</span></span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> E <span class="pp">|</span> &gt; 35 – 50 <span class="pp">|</span></span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> F <span class="pp">|</span> &gt; 50، یا v/c &gt; 1.0 / or v/c &gt; 1.0 <span class="pp">|</span></span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>**نکته:** LOS در TWSC فقط برای حرکات فرعی (و گردش چپ خیابان اصلی) تعریف می‌شود — نه برای کل تقاطع یا رویکرد خیابان اصلی — چون خودروهای مستقیمِ خیابان اصلی اساساً تأخیر صفر دارند و میانگین‌گیری با آن‌ها، مشکلاتِ واقعی حرکات فرعی را پنهان می‌کند.</span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a>**Note:** TWSC LOS is only defined for minor movements (and major-street left turns) — not for the whole intersection or the major-street approach — because major-street through vehicles experience essentially zero delay, and averaging them in would mask real problems on the minor movements.</span>
+<span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a><span class="fu">## ماشین‌حساب تعاملی: حرکت گردش چپ از خیابان فرعی (TWSC) | Interactive calculator: minor-street left turn (TWSC)</span></span>
+<span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"ojs-inputs"</span><span class="dt">&gt;</span></span>
+<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a>viewof tw_in <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vc</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">1500</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">600</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"جریان تداخلی / Conflicting flow vc (veh/h)"</span>})<span class="op">,</span></span>
+<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tc</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">4.0</span><span class="op">,</span> <span class="fl">8.0</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">7.1</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"شکاف بحرانی / Critical headway tc (s)"</span>})<span class="op">,</span></span>
+<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tf</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">2.0</span><span class="op">,</span> <span class="fl">5.0</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">3.5</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"فاصله‌ی پیروی / Follow-up headway tf (s)"</span>})<span class="op">,</span></span>
+<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vx</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">500</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">150</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"تقاضای حرکت فرعی / Minor movement demand vx (veh/h)"</span>})</span>
+<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb8-128"><a href="#cb8-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a>tw_T <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a>tw_capf <span class="op">=</span> (vc<span class="op">,</span> tc<span class="op">,</span> tf) <span class="kw">=&gt;</span> vc <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">?</span> <span class="dv">3600</span> <span class="op">/</span> tf <span class="op">:</span> vc <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="op">-</span>vc <span class="op">*</span> tc <span class="op">/</span> <span class="dv">3600</span>) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="op">-</span>vc <span class="op">*</span> tf <span class="op">/</span> <span class="dv">3600</span>))</span>
+<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a>tw_delayf <span class="op">=</span> (x<span class="op">,</span> cm<span class="op">,</span> T) <span class="kw">=&gt;</span> <span class="dv">3600</span> <span class="op">/</span> cm <span class="op">+</span> <span class="dv">900</span> <span class="op">*</span> T <span class="op">*</span> ((x <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">pow</span>(x <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span>) <span class="op">+</span> (<span class="dv">3600</span> <span class="op">/</span> cm) <span class="op">*</span> (x <span class="op">/</span> (<span class="dv">450</span> <span class="op">*</span> T)))) <span class="op">+</span> <span class="dv">5</span></span>
+<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a>tw_losOf <span class="op">=</span> d <span class="kw">=&gt;</span> {</span>
+<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">10</span>) <span class="cf">return</span> <span class="st">"A"</span><span class="op">;</span></span>
+<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">15</span>) <span class="cf">return</span> <span class="st">"B"</span><span class="op">;</span></span>
+<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">25</span>) <span class="cf">return</span> <span class="st">"C"</span><span class="op">;</span></span>
+<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">35</span>) <span class="cf">return</span> <span class="st">"D"</span><span class="op">;</span></span>
+<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d <span class="op">&lt;=</span> <span class="dv">50</span>) <span class="cf">return</span> <span class="st">"E"</span><span class="op">;</span></span>
+<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">"F"</span><span class="op">;</span></span>
+<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-144"><a href="#cb8-144" aria-hidden="true" tabindex="-1"></a>tw_cp <span class="op">=</span> <span class="fu">tw_capf</span>(tw_in<span class="op">.</span><span class="at">vc</span><span class="op">,</span> tw_in<span class="op">.</span><span class="at">tc</span><span class="op">,</span> tw_in<span class="op">.</span><span class="at">tf</span>)</span>
+<span id="cb8-145"><a href="#cb8-145" aria-hidden="true" tabindex="-1"></a>tw_x <span class="op">=</span> tw_in<span class="op">.</span><span class="at">vx</span> <span class="op">/</span> tw_cp</span>
+<span id="cb8-146"><a href="#cb8-146" aria-hidden="true" tabindex="-1"></a>tw_d <span class="op">=</span> <span class="fu">tw_delayf</span>(tw_x<span class="op">,</span> tw_cp<span class="op">,</span> tw_T)</span>
+<span id="cb8-147"><a href="#cb8-147" aria-hidden="true" tabindex="-1"></a>tw_LOS <span class="op">=</span> tw_x <span class="op">&gt;</span> <span class="fl">1.0</span> <span class="op">?</span> <span class="st">"F"</span> <span class="op">:</span> <span class="fu">tw_losOf</span>(tw_d)</span>
+<span id="cb8-148"><a href="#cb8-148" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-149"><a href="#cb8-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-150"><a href="#cb8-150" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"result-card"</span><span class="dt">&gt;</span></span>
+<span id="cb8-153"><a href="#cb8-153" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-154"><a href="#cb8-154" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb8-155"><a href="#cb8-155" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;ظرفیت بالقوه / Potential capacity c&lt;sub&gt;p&lt;/sub&gt;&lt;/div&gt;</span></span>
+<span id="cb8-156"><a href="#cb8-156" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;</span><span class="sc">${</span>tw_cp<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs"> &lt;span style="font-size:0.5em"&gt;veh/h&lt;/span&gt;&lt;/div&gt;</span></span>
+<span id="cb8-157"><a href="#cb8-157" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-sub"&gt;v/c = </span><span class="sc">${</span>tw_x<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb8-158"><a href="#cb8-158" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb8-159"><a href="#cb8-159" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-162"><a href="#cb8-162" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-163"><a href="#cb8-163" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb8-164"><a href="#cb8-164" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;تأخیر کنترل / Control delay d&lt;/div&gt;</span></span>
+<span id="cb8-165"><a href="#cb8-165" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;</span><span class="sc">${</span>tw_d<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs"> &lt;span style="font-size:0.5em"&gt;s/veh&lt;/span&gt;&lt;/div&gt;</span></span>
+<span id="cb8-166"><a href="#cb8-166" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb8-167"><a href="#cb8-167" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-168"><a href="#cb8-168" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb8-169"><a href="#cb8-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-172"><a href="#cb8-172" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-173"><a href="#cb8-173" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="los-badge los-</span><span class="sc">${</span>tw_LOS<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="sc">}</span><span class="vs">"&gt;&lt;span class="dot"&gt;&lt;/span&gt;LOS </span><span class="sc">${</span>tw_LOS<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb8-174"><a href="#cb8-174" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-175"><a href="#cb8-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-176"><a href="#cb8-176" aria-hidden="true" tabindex="-1"></a><span class="fu">### نمودار حساسیت: تأخیر در برابر نسبت حجم به ظرفیت | Sensitivity chart: delay vs. volume-to-capacity ratio</span></span>
+<span id="cb8-177"><a href="#cb8-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-178"><a href="#cb8-178" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-179"><a href="#cb8-179" aria-hidden="true" tabindex="-1"></a>جریان تداخلی، شکاف بحرانی، و فاصله‌ی پیروی را در مقدار اسلایدر بالا ثابت نگه می‌داریم (یعنی ظرفیت $c_p$ ثابت است) و فقط x را از ۰.۱ تا ۱.۲ می‌رانیم.</span>
+<span id="cb8-180"><a href="#cb8-180" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-181"><a href="#cb8-181" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-182"><a href="#cb8-182" aria-hidden="true" tabindex="-1"></a>Conflicting flow, critical headway, and follow-up headway stay at your slider values (so capacity $c_p$ is fixed), and only x sweeps from 0.1 to 1.2.</span>
+<span id="cb8-183"><a href="#cb8-183" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-184"><a href="#cb8-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-187"><a href="#cb8-187" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-188"><a href="#cb8-188" aria-hidden="true" tabindex="-1"></a>tw_curve <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">10</span><span class="op">,</span> <span class="dv">121</span>)<span class="op">.</span><span class="fu">map</span>(i <span class="kw">=&gt;</span> {</span>
+<span id="cb8-189"><a href="#cb8-189" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> x <span class="op">=</span> i <span class="op">/</span> <span class="dv">100</span><span class="op">;</span></span>
+<span id="cb8-190"><a href="#cb8-190" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {x<span class="op">,</span> <span class="dt">d</span><span class="op">:</span> <span class="fu">tw_delayf</span>(x<span class="op">,</span> tw_cp<span class="op">,</span> tw_T)}<span class="op">;</span></span>
+<span id="cb8-191"><a href="#cb8-191" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-192"><a href="#cb8-192" aria-hidden="true" tabindex="-1"></a>tw_yMax <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">60</span><span class="op">,</span> d3<span class="op">.</span><span class="fu">max</span>(tw_curve<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">d</span>) <span class="op">*</span> <span class="fl">1.08</span>)</span>
+<span id="cb8-193"><a href="#cb8-193" aria-hidden="true" tabindex="-1"></a>tw_losBands <span class="op">=</span> [</span>
+<span id="cb8-194"><a href="#cb8-194" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">y0</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"A"</span>}<span class="op">,</span> {<span class="dt">y0</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">15</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"B"</span>}<span class="op">,</span> {<span class="dt">y0</span><span class="op">:</span> <span class="dv">15</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">25</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"C"</span>}<span class="op">,</span></span>
+<span id="cb8-195"><a href="#cb8-195" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">y0</span><span class="op">:</span> <span class="dv">25</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">35</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"D"</span>}<span class="op">,</span> {<span class="dt">y0</span><span class="op">:</span> <span class="dv">35</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"E"</span>}<span class="op">,</span> {<span class="dt">y0</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> tw_yMax<span class="op">,</span> <span class="dt">los</span><span class="op">:</span> <span class="st">"F"</span>}</span>
+<span id="cb8-196"><a href="#cb8-196" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb8-197"><a href="#cb8-197" aria-hidden="true" tabindex="-1"></a>tw_losColor <span class="op">=</span> ({<span class="dt">A</span><span class="op">:</span> <span class="st">"var(--los-a)"</span><span class="op">,</span> <span class="dt">B</span><span class="op">:</span> <span class="st">"var(--los-b)"</span><span class="op">,</span> <span class="dt">C</span><span class="op">:</span> <span class="st">"var(--los-c)"</span><span class="op">,</span> <span class="dt">D</span><span class="op">:</span> <span class="st">"var(--los-d)"</span><span class="op">,</span> <span class="dt">E</span><span class="op">:</span> <span class="st">"var(--los-e)"</span><span class="op">,</span> <span class="dt">F</span><span class="op">:</span> <span class="st">"var(--los-f)"</span>})</span>
+<span id="cb8-198"><a href="#cb8-198" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-199"><a href="#cb8-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-202"><a href="#cb8-202" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-203"><a href="#cb8-203" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb8-204"><a href="#cb8-204" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">760</span><span class="op">,</span> width)<span class="op">,</span></span>
+<span id="cb8-205"><a href="#cb8-205" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">380</span><span class="op">,</span></span>
+<span id="cb8-206"><a href="#cb8-206" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">60</span><span class="op">,</span></span>
+<span id="cb8-207"><a href="#cb8-207" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"v/c →"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.1</span><span class="op">,</span> <span class="fl">1.2</span>]}<span class="op">,</span></span>
+<span id="cb8-208"><a href="#cb8-208" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"↑ تأخیر کنترل / Control delay d (s/veh)"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> tw_yMax]<span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb8-209"><a href="#cb8-209" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb8-210"><a href="#cb8-210" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">rectY</span>(tw_losBands<span class="op">,</span> {<span class="dt">x1</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="fl">1.2</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="st">"y0"</span><span class="op">,</span> <span class="dt">y2</span><span class="op">:</span> <span class="st">"y1"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> tw_losColor[d<span class="op">.</span><span class="at">los</span>]<span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.16</span>})<span class="op">,</span></span>
+<span id="cb8-211"><a href="#cb8-211" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(tw_losBands<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">y1</span> <span class="op">-</span> d<span class="op">.</span><span class="at">y0</span> <span class="op">&gt;</span> tw_yMax <span class="op">*</span> <span class="fl">0.04</span>)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">1.16</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> (d<span class="op">.</span><span class="at">y0</span> <span class="op">+</span> d<span class="op">.</span><span class="at">y1</span>) <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">los</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">700</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> tw_losColor[d<span class="op">.</span><span class="at">los</span>]})<span class="op">,</span></span>
+<span id="cb8-212"><a href="#cb8-212" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(tw_curve<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"d"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--text-primary)"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.5</span>})<span class="op">,</span></span>
+<span id="cb8-213"><a href="#cb8-213" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>([{<span class="dt">x</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(tw_x<span class="op">,</span> <span class="fl">1.2</span>)<span class="op">,</span> <span class="dt">d</span><span class="op">:</span> tw_d}]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"d"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"var(--text-primary)"</span>})<span class="op">,</span></span>
+<span id="cb8-214"><a href="#cb8-214" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="fl">1.0</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--axis)"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"3,3"</span>})</span>
+<span id="cb8-215"><a href="#cb8-215" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb8-216"><a href="#cb8-216" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-217"><a href="#cb8-217" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-218"><a href="#cb8-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-219"><a href="#cb8-219" aria-hidden="true" tabindex="-1"></a>::: {.worked-example}</span>
+<span id="cb8-220"><a href="#cb8-220" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-221"><a href="#cb8-221" aria-hidden="true" tabindex="-1"></a>**مثال حل‌شده** (مطابق مقادیر پیش‌فرض بالا): $v_c=600$ veh/h، $t_c=7.1$ s، $t_f=3.5$ s، $v_x=150$ veh/h.</span>
+<span id="cb8-222"><a href="#cb8-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-223"><a href="#cb8-223" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$c_p = 600 \times \dfrac{e^{-600\times7.1/3600}}{1-e^{-600\times3.5/3600}} = 600\times\dfrac{0.306}{0.442} \approx 416$ veh/h</span>
+<span id="cb8-224"><a href="#cb8-224" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$x = 150/416 = 0.361$</span>
+<span id="cb8-225"><a href="#cb8-225" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$d = \dfrac{3600}{416} + 900\times0.25\left<span class="co">[</span><span class="ot">(0.361-1)+\sqrt{(0.361-1)^2+\dfrac{3600}{416}\times\dfrac{0.361}{112.5}}\right</span><span class="co">]</span>+5 \approx 18.5$ s/veh → **LOS C**</span>
+<span id="cb8-226"><a href="#cb8-226" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-227"><a href="#cb8-227" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-228"><a href="#cb8-228" aria-hidden="true" tabindex="-1"></a>**Worked example** (matching the calculator's defaults above): $v_c=600$ veh/h, $t_c=7.1$ s, $t_f=3.5$ s, $v_x=150$ veh/h.</span>
+<span id="cb8-229"><a href="#cb8-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-230"><a href="#cb8-230" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$c_p = 600 \times \dfrac{e^{-600\times7.1/3600}}{1-e^{-600\times3.5/3600}} = 600\times\dfrac{0.306}{0.442} \approx 416$ veh/h</span>
+<span id="cb8-231"><a href="#cb8-231" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$x = 150/416 = 0.361$</span>
+<span id="cb8-232"><a href="#cb8-232" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$d = \dfrac{3600}{416} + 900\times0.25\left<span class="co">[</span><span class="ot">(0.361-1)+\sqrt{(0.361-1)^2+\dfrac{3600}{416}\times\dfrac{0.361}{112.5}}\right</span><span class="co">]</span>+5 \approx 18.5$ s/veh → **LOS C**</span>
+<span id="cb8-233"><a href="#cb8-233" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-234"><a href="#cb8-234" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-235"><a href="#cb8-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-236"><a href="#cb8-236" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb8-237"><a href="#cb8-237" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-238"><a href="#cb8-238" aria-hidden="true" tabindex="-1"></a>**چرا نمودار حتی فراتر از v/c=۱.۰ هم بالا می‌رود؟** فرمول تأخیر بالا برای تمام مقادیر x — از جمله شرایط کاملاً اشباع — معتبر است.</span>
+<span id="cb8-239"><a href="#cb8-239" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-240"><a href="#cb8-240" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-241"><a href="#cb8-241" aria-hidden="true" tabindex="-1"></a>**Why does the curve keep climbing past v/c = 1.0?** The delay formula above is valid for all values of x — including fully oversaturated conditions.</span>
+<span id="cb8-242"><a href="#cb8-242" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-243"><a href="#cb8-243" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-244"><a href="#cb8-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-245"><a href="#cb8-245" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-246"><a href="#cb8-246" aria-hidden="true" tabindex="-1"></a>فصل بعد (فصل ۲۱) به خویشاوندِ TWSC می‌رود: تقاطعی که در آن *همه* ورودی‌ها تابلوی ایست دارند، نه فقط خیابان فرعی.</span>
+<span id="cb8-247"><a href="#cb8-247" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-248"><a href="#cb8-248" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-249"><a href="#cb8-249" aria-hidden="true" tabindex="-1"></a>Next chapter (Chapter 21) turns to TWSC's relative: an intersection where *every* approach has a STOP sign, not just the minor street.</span>
+<span id="cb8-250"><a href="#cb8-250" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>ساخته‌شده با Quarto + Observable JS | Built with Quarto + Observable JS</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>غیررسمی و صرفاً آموزشی — جایگزین متن رسمی HCM نیست | Unofficial, educational use only — not a substitute for the official HCM</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
