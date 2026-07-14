@@ -35,14 +35,36 @@ Output goes to `_book/`.
 
 ## Publish to GitHub Pages
 
-A workflow at `.github/workflows/publish.yml` builds the book and pushes it to
-the `gh-pages` branch on every push to `main`. One-time setup after your first
-push:
+The site is already built and pushed to the `gh-pages` branch of this repo.
+One manual, one-time step is needed to make it live (GitHub doesn't allow
+enabling Pages through a restricted API token):
 
-1. Push this repository to GitHub.
-2. In **Settings → Pages**, set **Source** to "Deploy from a branch" and pick
-   the `gh-pages` branch (it will exist after the first workflow run).
-3. Subsequent pushes to `main` redeploy automatically.
+1. Go to **Settings → Pages** in this repository.
+2. Under **Build and deployment → Source**, choose "Deploy from a branch."
+3. Set **Branch** to `gh-pages`, folder `/ (root)`, then **Save**.
+4. The site will be live at `https://sabernaseralavi-60.github.io/2022HCM/`
+   within a minute or two.
+
+### Keeping it updated automatically
+
+A ready-to-use workflow lives locally at `.github/workflows/publish.yml` (it
+wasn't pushed because the token used to publish this repo doesn't have the
+`workflow` permission). To enable auto-deploy on every push to `main`:
+
+- Either add `workflow` scope/permission to a token and push that one file, or
+- Use GitHub's web UI ("Add file → Create new file" at that exact path) and
+  paste in the workflow content, which re-renders and redeploys `gh-pages` on
+  every push to `main`.
+
+Until then, redeploy manually after edits:
+
+```bash
+quarto render
+git switch gh-pages   # or: git worktree add gh-pages-wt gh-pages
+cp -r _book/* .
+git add -A && git commit -m "Update site" && git push origin gh-pages
+git switch main
+```
 
 ## Credits & sources
 
