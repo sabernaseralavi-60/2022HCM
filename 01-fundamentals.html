@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Interactive, bilingual (Persian/English) chapter-by-chapter companion to the HCM 7th Edition, with live calculators and sensitivity charts for freeway, signalized-intersection, and unsignalized-intersection analysis.">
+
+<title>2&nbsp; ۱. مبانی ظرفیت و سطح سرویس | 1. Capacity &amp; LOS Fundamentals – راهنمای تعاملی HCM7 | Interactive HCM7 Companion</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./02-freeway-facilities.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-e7de840f4b1d91ebdfeff5ef92e494a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-43395fad9baac447b39f717f20eb8fd1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e7de840f4b1d91ebdfeff5ef92e494a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-fundamentals.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">۱. مبانی ظرفیت و سطح سرویس | 1. Capacity &amp; LOS Fundamentals</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">راهنمای تعاملی HCM7 | Interactive HCM7 Companion</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">خوش آمدید | Welcome</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-fundamentals.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">۱. مبانی ظرفیت و سطح سرویس | 1. Capacity &amp; LOS Fundamentals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-freeway-facilities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">۲. عملکرد آزادراه | 2. Freeway Facilities</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-signalized-intersections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">۳. تقاطع‌های چراغ‌دار | 3. Signalized Intersections</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-unsignalized-intersections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">۴. تقاطع‌های بدون چراغ | 4. Unsignalized Intersections</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">۵. مرجع سریع | 5. Quick Reference</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">این صفحه | On this page</h2>
+   
+  <ul>
+  <li><a href="#چرا-این-فصل-مهم-است-why-this-chapter-matters" id="toc-چرا-این-فصل-مهم-است-why-this-chapter-matters" class="nav-link active" data-scroll-target="#چرا-این-فصل-مهم-است-why-this-chapter-matters"><span class="header-section-number">2.1</span> چرا این فصل مهم است | Why this chapter matters</a></li>
+  <li><a href="#حجم-تقاضا-نرخ-جریان-سه-واژهی-شبیه-به-هم-volume-demand-and-flow-rate-three-similar-sounding-terms" id="toc-حجم-تقاضا-نرخ-جریان-سه-واژهی-شبیه-به-هم-volume-demand-and-flow-rate-three-similar-sounding-terms" class="nav-link" data-scroll-target="#حجم-تقاضا-نرخ-جریان-سه-واژهی-شبیه-به-هم-volume-demand-and-flow-rate-three-similar-sounding-terms"><span class="header-section-number">2.2</span> حجم، تقاضا، نرخ جریان: سه واژه‌ی شبیه به هم | Volume, demand, and flow rate: three similar-sounding terms</a></li>
+  <li><a href="#معادلات-کلیدی-key-equations" id="toc-معادلات-کلیدی-key-equations" class="nav-link" data-scroll-target="#معادلات-کلیدی-key-equations"><span class="header-section-number">2.3</span> معادلات کلیدی | Key equations</a>
+  <ul class="collapse">
+  <li><a href="#ضریب-ساعت-اوج-phf-peak-hour-factor-phf" id="toc-ضریب-ساعت-اوج-phf-peak-hour-factor-phf" class="nav-link" data-scroll-target="#ضریب-ساعت-اوج-phf-peak-hour-factor-phf"><span class="header-section-number">2.3.1</span> ضریب ساعت اوج (PHF) | Peak Hour Factor (PHF)</a></li>
+  <li><a href="#نسبت-حجم-به-ظرفیت-vc-volume-to-capacity-ratio-vc" id="toc-نسبت-حجم-به-ظرفیت-vc-volume-to-capacity-ratio-vc" class="nav-link" data-scroll-target="#نسبت-حجم-به-ظرفیت-vc-volume-to-capacity-ratio-vc"><span class="header-section-number">2.3.2</span> نسبت حجم به ظرفیت (v/c) | Volume-to-capacity ratio (v/c)</a></li>
+  </ul></li>
+  <li><a href="#مفهوم-سطح-سرویس-los-the-idea-of-level-of-service-los" id="toc-مفهوم-سطح-سرویس-los-the-idea-of-level-of-service-los" class="nav-link" data-scroll-target="#مفهوم-سطح-سرویس-los-the-idea-of-level-of-service-los"><span class="header-section-number">2.4</span> مفهوم سطح سرویس (LOS) | The idea of Level of Service (LOS)</a></li>
+  <li><a href="#ماشینحساب-تعاملی-کاوشگر-phf-interactive-calculator-phf-explorer" id="toc-ماشینحساب-تعاملی-کاوشگر-phf-interactive-calculator-phf-explorer" class="nav-link" data-scroll-target="#ماشینحساب-تعاملی-کاوشگر-phf-interactive-calculator-phf-explorer"><span class="header-section-number">2.5</span> ماشین‌حساب تعاملی: کاوشگر PHF | Interactive calculator: PHF explorer</a>
+  <ul class="collapse">
+  <li><a href="#نمودار-حساسیت-نرخ-جریان-اوج-در-برابر-phf-sensitivity-chart-peak-flow-rate-vs.-phf" id="toc-نمودار-حساسیت-نرخ-جریان-اوج-در-برابر-phf-sensitivity-chart-peak-flow-rate-vs.-phf" class="nav-link" data-scroll-target="#نمودار-حساسیت-نرخ-جریان-اوج-در-برابر-phf-sensitivity-chart-peak-flow-rate-vs.-phf"><span class="header-section-number">2.5.1</span> نمودار حساسیت: نرخ جریان اوج در برابر PHF | Sensitivity chart: peak flow rate vs.&nbsp;PHF</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">۱. مبانی ظرفیت و سطح سرویس | 1. Capacity &amp; LOS Fundamentals</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div class="lang-fa">
+<p><strong>متناظر با متن رسمی:</strong> HCM7، جلد ۱ (مفاهیم)، فصل ۴ «مفاهیم عملیات ترافیک و ظرفیت» و فصل ۵ «مفاهیم کیفیت و سطح سرویس».</p>
+</div>
+<div class="lang-en">
+<p><strong>Maps to the official text:</strong> HCM7, Volume 1 (Concepts), Chapter 4 “Traffic Operations and Capacity Concepts” and Chapter 5 “Quality and Level-of-Service Concepts.”</p>
+</div>
+</div>
+</div>
+</div>
+<section id="چرا-این-فصل-مهم-است-why-this-chapter-matters" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="چرا-این-فصل-مهم-است-why-this-chapter-matters"><span class="header-section-number">2.1</span> چرا این فصل مهم است | Why this chapter matters</h2>
+<div class="lang-fa">
+<p>پیش از آنکه سراغ یک آزادراه، تقاطع چراغ‌دار، یا تقاطع بدون چراغ برویم، باید زبان مشترک HCM را یاد بگیریم. تقریباً هر فصل HCM7 — از فصل ۱۰ تا ۲۴ — روی همین چند مفهوم بنا شده: <strong>تقاضا</strong>، <strong>ظرفیت</strong>، <strong>نسبت حجم به ظرفیت</strong>، و <strong>سطح سرویس (LOS)</strong>. اگر این چهار مفهوم را خوب بفهمید، خواندن هر فصل دیگر این کتاب بسیار ساده‌تر می‌شود.</p>
+</div>
+<div class="lang-en">
+<p>Before we get to a freeway, a signalized intersection, or an unsignalized one, we need HCM’s shared vocabulary. Nearly every methodological chapter in HCM7 — Chapters 10 through 24 — is built on the same handful of concepts: <strong>demand</strong>, <strong>capacity</strong>, the <strong>volume-to-capacity ratio</strong>, and <strong>Level of Service (LOS)</strong>. Get comfortable with these four, and every other chapter in this book gets a lot easier to read.</p>
+</div>
+</section>
+<section id="حجم-تقاضا-نرخ-جریان-سه-واژهی-شبیه-به-هم-volume-demand-and-flow-rate-three-similar-sounding-terms" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="حجم-تقاضا-نرخ-جریان-سه-واژهی-شبیه-به-هم-volume-demand-and-flow-rate-three-similar-sounding-terms"><span class="header-section-number">2.2</span> حجم، تقاضا، نرخ جریان: سه واژه‌ی شبیه به هم | Volume, demand, and flow rate: three similar-sounding terms</h2>
+<div class="lang-fa">
+<ul>
+<li><strong>حجم (Volume, V)</strong> — تعداد واقعی وسایل نقلیه‌ای که در یک بازه‌ی زمانی مشخص (معمولاً یک ساعت) از یک نقطه عبور می‌کنند؛ چیزی که با شمارش ترافیک اندازه می‌گیرید. واحد: veh/h.</li>
+<li><strong>تقاضا (Demand)</strong> — حجمی که <em>می‌خواهد</em> از تسهیلات عبور کند، حتی اگر ظرفیت اجازه ندهد (در شرایط اشباع، تقاضای واقعی از حجم مشاهده‌شده بیشتر است چون برخی وسایل نقلیه در صف می‌مانند).</li>
+<li><strong>نرخ جریان (Flow Rate, v)</strong> — معادل ساعتی حجمِ یک بازه‌ی کوتاه‌تر (معمولاً ۱۵ دقیقه)، وقتی آن بازه را به یک ساعت کامل تعمیم می‌دهیم. چون ترافیک در داخل یک ساعت یکنواخت نیست، HCM تحلیل را بر پایه‌ی نرخ جریانِ ۱۵ دقیقه‌ی اوج انجام می‌دهد، نه حجم کل ساعت.</li>
+</ul>
+<p><strong>ظرفیت (Capacity, c)</strong> حداکثر نرخ جریانی است که یک تسهیل می‌تواند در شرایط غالب (هندسه، ترافیک، کنترل) به‌طور معقول از خود عبور دهد — واحد آن هم veh/h است.</p>
+</div>
+<div class="lang-en">
+<ul>
+<li><strong>Volume (V)</strong> — the actual number of vehicles passing a point in a given period (usually one hour); what you get from a traffic count. Units: veh/h.</li>
+<li><strong>Demand</strong> — the volume that <em>wants</em> to use a facility, even if capacity won’t allow it (under saturation, true demand exceeds observed volume because some vehicles are stuck in queue).</li>
+<li><strong>Flow rate (v)</strong> — the hourly equivalent of a shorter period (usually 15 minutes), projected up to a full hour. Because traffic isn’t uniform within an hour, HCM analyses are based on the peak 15-minute flow rate, not the total hourly volume.</li>
+</ul>
+<p><strong>Capacity (c)</strong> is the maximum flow rate a facility can reasonably sustain under prevailing conditions (geometry, traffic, and control) — also in veh/h.</p>
+</div>
+</section>
+<section id="معادلات-کلیدی-key-equations" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="معادلات-کلیدی-key-equations"><span class="header-section-number">2.3</span> معادلات کلیدی | Key equations</h2>
+<section id="ضریب-ساعت-اوج-phf-peak-hour-factor-phf" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="ضریب-ساعت-اوج-phf-peak-hour-factor-phf"><span class="header-section-number">2.3.1</span> ضریب ساعت اوج (PHF) | Peak Hour Factor (PHF)</h3>
+<div class="lang-fa">
+<p>ترافیک در داخل یک ساعت هرگز کاملاً یکنواخت نیست — همیشه یک بازه‌ی ۱۵ دقیقه‌ای «اوج‌تر» از بقیه وجود دارد. <strong>ضریب ساعت اوج (Peak Hour Factor)</strong> این ناهمواری را اندازه می‌گیرد: نسبت حجم کل ساعت به نرخ جریانِ ساعتیِ معادلِ ۱۵ دقیقه‌ی اوج.</p>
+</div>
+<div class="lang-en">
+<p>Traffic is never perfectly uniform within an hour — there’s always a “peakiest” 15-minute window. The <strong>Peak Hour Factor</strong> measures that unevenness: the ratio of the total hourly volume to the hourly-equivalent flow rate of the peak 15 minutes.</p>
+</div>
+<p><span class="math display">\[PHF = \frac{V}{4 \times V_{15}}\]</span></p>
+<div class="lang-fa">
+<p>که در آن:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>نماد</th>
+<th>تعریف</th>
+<th>واحد آمریکایی</th>
+<th>واحد متریک</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(PHF\)</span></td>
+<td>ضریب ساعت اوج (بدون بُعد، معمولاً ۰.۷۰ تا ۱.۰۰)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(V\)</span></td>
+<td>حجم ساعتی</td>
+<td>veh/h</td>
+<td>veh/h</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(V_{15}\)</span></td>
+<td>حجم در ۱۵ دقیقه‌ی اوج ساعت تحلیل</td>
+<td>veh/15min</td>
+<td>veh/15min</td>
+</tr>
+</tbody>
+</table>
+<p>هرچه PHF به ۱.۰۰ نزدیک‌تر باشد، ترافیک یکنواخت‌تر است. مقادیر معمول در شهرهای بزرگ بین ۰.۸۵ تا ۰.۹۵ است.</p>
+<p>با داشتن PHF، می‌توان جهت معادله را برعکس کرد و نرخ جریان اوج معادل را از حجم ساعتی به دست آورد:</p>
+</div>
+<div class="lang-en">
+<p>where:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Definition</th>
+<th>US units</th>
+<th>Metric units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(PHF\)</span></td>
+<td>Peak hour factor (dimensionless, typically 0.70–1.00)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(V\)</span></td>
+<td>Hourly volume</td>
+<td>veh/h</td>
+<td>veh/h</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(V_{15}\)</span></td>
+<td>Volume during the peak 15 min of the analysis hour</td>
+<td>veh/15min</td>
+<td>veh/15min</td>
+</tr>
+</tbody>
+</table>
+<p>The closer PHF is to 1.00, the more uniform traffic is. Typical big-city values run 0.85–0.95.</p>
+<p>Once PHF is known, the equation can be flipped to get the peak-equivalent flow rate from the hourly volume:</p>
+</div>
+<p><span class="math display">\[v = \frac{V}{PHF}\]</span></p>
+</section>
+<section id="نسبت-حجم-به-ظرفیت-vc-volume-to-capacity-ratio-vc" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="نسبت-حجم-به-ظرفیت-vc-volume-to-capacity-ratio-vc"><span class="header-section-number">2.3.2</span> نسبت حجم به ظرفیت (v/c) | Volume-to-capacity ratio (v/c)</h3>
+<div class="lang-fa">
+<p>مهم‌ترین شاخصِ فشارِ ترافیکی در HCM، نسبت نرخ جریان تقاضا به ظرفیت است:</p>
+</div>
+<div class="lang-en">
+<p>The single most important stress indicator in the HCM is the ratio of demand flow rate to capacity:</p>
+</div>
+<p><span class="math display">\[X = \frac{v}{c}\]</span></p>
+<div class="lang-fa">
+<p>وقتی <span class="math inline">\(X &lt; 1\)</span> ظرفیت کافی است؛ وقتی <span class="math inline">\(X = 1\)</span> تسهیل دقیقاً روی مرز ظرفیت کار می‌کند؛ و وقتی <span class="math inline">\(X &gt; 1\)</span> تقاضا از ظرفیت پیشی گرفته و صف به‌طور پیوسته رشد می‌کند (اشباع). در فصل‌های بعدی خواهید دید که X ورودی اصلیِ تقریباً هر فرمول تأخیر در HCM است.</p>
+</div>
+<div class="lang-en">
+<p>When <span class="math inline">\(X &lt; 1\)</span> there’s spare capacity; at <span class="math inline">\(X = 1\)</span> the facility runs exactly at its capacity edge; and when <span class="math inline">\(X &gt; 1\)</span> demand exceeds capacity and the queue grows without bound (oversaturation). In later chapters, you’ll see X feed directly into nearly every HCM delay equation.</p>
+</div>
+</section>
+</section>
+<section id="مفهوم-سطح-سرویس-los-the-idea-of-level-of-service-los" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="مفهوم-سطح-سرویس-los-the-idea-of-level-of-service-los"><span class="header-section-number">2.4</span> مفهوم سطح سرویس (LOS) | The idea of Level of Service (LOS)</h2>
+<div class="lang-fa">
+<p><strong>سطح سرویس (Level of Service – LOS)</strong> روشی است برای ترجمه‌ی یک عدد فنی (تأخیر، تراکم، سرعت، یا هر شاخص دیگر) به یک حرف قابل‌فهم از A (بهترین) تا F (بدترین) — دقیقاً مثل نمره دادن به کیفیت سفر از دید کاربر.</p>
+<p>نکته‌ی مهمی که تازه‌واردها معمولاً از آن غافل می‌شوند: <strong>معیار LOS برای هر نوع تسهیل فرق می‌کند.</strong> «B بودن» در یک آزادراه به‌معنای چگالی کم است؛ «B بودن» در یک تقاطع چراغ‌دار به‌معنای تأخیر کم است. حتی آستانه‌های عددی هم بین انواع تقاطع فرق دارد — یک تقاطع بدون چراغ با ۳۰ ثانیه تأخیر می‌تواند LOS D بگیرد، در حالی‌که همان ۳۰ ثانیه در یک تقاطع چراغ‌دار فقط LOS C است؛ زیرا کاربران به‌طور طبیعی انتظار متفاوتی از این دو نوع تسهیل دارند. جدول زیر پیش‌نمایشی از فصل‌های بعدی است:</p>
+</div>
+<div class="lang-en">
+<p><strong>Level of Service (LOS)</strong> translates a technical number — delay, density, speed, or some other measure — into a letter grade from A (best) to F (worst) that’s easy to communicate, much like grading trip quality from the traveler’s point of view.</p>
+<p>A point newcomers often miss: <strong>the LOS yardstick changes by facility type.</strong> Being “LOS B” on a freeway means low density; being “LOS B” at a signalized intersection means low delay. Even the numeric thresholds differ between intersection types — an unsignalized intersection with 30 s of delay can be LOS D, while the same 30 s at a signalized intersection is only LOS C, because users naturally hold the two facility types to different expectations. The table below previews what’s coming in later chapters:</p>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>نوع تسهیل / Facility</th>
+<th>معیار LOS / LOS measure</th>
+<th>فصل / Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>آزادراه (پایه) / Basic freeway segment</td>
+<td>چگالی (pc/mi/ln) / Density</td>
+<td><a href="./02-freeway-facilities.html">۲ / Ch. 2</a></td>
+</tr>
+<tr class="even">
+<td>تقاطع چراغ‌دار / Signalized intersection</td>
+<td>تأخیر کنترل (s/veh) / Control delay</td>
+<td><a href="./03-signalized-intersections.html">۳ / Ch. 3</a></td>
+</tr>
+<tr class="odd">
+<td>تقاطع بدون چراغ / Unsignalized intersection</td>
+<td>تأخیر کنترل (s/veh) / Control delay</td>
+<td><a href="./04-unsignalized-intersections.html">۴ / Ch. 4</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ماشینحساب-تعاملی-کاوشگر-phf-interactive-calculator-phf-explorer" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="ماشینحساب-تعاملی-کاوشگر-phf-interactive-calculator-phf-explorer"><span class="header-section-number">2.5</span> ماشین‌حساب تعاملی: کاوشگر PHF | Interactive calculator: PHF explorer</h2>
+<div class="lang-fa">
+<p>با اسلایدرهای زیر بازی کنید تا ببینید چطور یک PHF پایین‌تر (ترافیک ناهموارتر) باعث می‌شود نرخ جریان اوجِ واقعی، به‌طرز چشمگیری از حجم متوسط ساعتی بیشتر شود — همان چیزی که طراحان باید برای آن ظرفیت در نظر بگیرند.</p>
+</div>
+<div class="lang-en">
+<p>Play with the sliders below to see how a lower PHF (peakier traffic) pushes the true peak flow rate well above the average hourly volume — the number designers actually have to provide capacity for.</p>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="128" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 127;"><span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>viewof phf_in <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>  <span class="dt">V</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">200</span><span class="op">,</span> <span class="dv">3000</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">1200</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"حجم ساعتی / Hourly volume V (veh/h)"</span>})<span class="op">,</span></span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>  <span class="dt">PHF</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.70</span><span class="op">,</span> <span class="fl">1.00</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.90</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"ضریب ساعت اوج / Peak hour factor PHF"</span>})</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="136" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 135;"><span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>phf_v <span class="op">=</span> phf_in<span class="op">.</span><span class="at">V</span> <span class="op">/</span> phf_in<span class="op">.</span><span class="at">PHF</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>phf_v15 <span class="op">=</span> phf_v <span class="op">/</span> <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="result-card">
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="141" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 140;"><span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;نرخ جریان اوج / Peak flow rate v&lt;/div&gt;</span></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;</span><span class="sc">${</span>phf_v<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs"> &lt;span style="font-size:0.55em"&gt;veh/h&lt;/span&gt;&lt;/div&gt;</span></span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="147" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 146;"><span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;معادل حجم ۱۵ دقیقه / Equivalent V₁₅&lt;/div&gt;</span></span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;</span><span class="sc">${</span>phf_v15<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs"> &lt;span style="font-size:0.55em"&gt;veh/15min&lt;/span&gt;&lt;/div&gt;</span></span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="153" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 152;"><span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;مازاد بر میانگین / Surge above average&lt;/div&gt;</span></span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;+</span><span class="sc">${</span>((phf_v<span class="op">/</span>phf_in<span class="op">.</span><span class="at">V</span> <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs">%&lt;/div&gt;</span></span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-sub"&gt;نسبت به نرخ یکنواخت / vs. a perfectly uniform hour&lt;/div&gt;</span></span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<section id="نمودار-حساسیت-نرخ-جریان-اوج-در-برابر-phf-sensitivity-chart-peak-flow-rate-vs.-phf" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="نمودار-حساسیت-نرخ-جریان-اوج-در-برابر-phf-sensitivity-chart-peak-flow-rate-vs.-phf"><span class="header-section-number">2.5.1</span> نمودار حساسیت: نرخ جریان اوج در برابر PHF | Sensitivity chart: peak flow rate vs.&nbsp;PHF</h3>
+<div class="lang-fa">
+<p>خط زیر نشان می‌دهد که با ثابت نگه‌داشتن حجم ساعتی (مقدار اسلایدر V)، نرخ جریان اوج معادل چطور با تغییر PHF از ۰.۷۰ تا ۱.۰۰ تغییر می‌کند. نقطه‌ی برجسته، مقدار فعلیِ اسلایدرهاست.</p>
+</div>
+<div class="lang-en">
+<p>The line below holds the hourly volume fixed (your V slider) and shows how the equivalent peak flow rate changes as PHF sweeps from 0.70 to 1.00. The highlighted point is your current slider setting.</p>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="171" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 170;"><span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a>phf_curve <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">70</span><span class="op">,</span> <span class="dv">101</span>)<span class="op">.</span><span class="fu">map</span>(p <span class="kw">=&gt;</span> ({<span class="dt">phf</span><span class="op">:</span> p <span class="op">/</span> <span class="dv">100</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> phf_in<span class="op">.</span><span class="at">V</span> <span class="op">/</span> (p <span class="op">/</span> <span class="dv">100</span>)}))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="175" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 174;"><span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">760</span><span class="op">,</span> width)<span class="op">,</span></span>
+<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">340</span><span class="op">,</span></span>
+<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">60</span><span class="op">,</span></span>
+<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"PHF →"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.70</span><span class="op">,</span> <span class="fl">1.00</span>]}<span class="op">,</span></span>
+<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"↑ نرخ جریان اوج / Peak flow rate v (veh/h)"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(phf_curve<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"phf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--series-1)"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.5</span>})<span class="op">,</span></span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>([{<span class="dt">phf</span><span class="op">:</span> phf_in<span class="op">.</span><span class="at">PHF</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> phf_v}]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"phf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"var(--series-1)"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--text-primary)"</span>})<span class="op">,</span></span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([phf_in<span class="op">.</span><span class="at">V</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--text-muted)"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4,3"</span>})<span class="op">,</span></span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([{<span class="dt">phf</span><span class="op">:</span> <span class="fl">0.705</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> phf_in<span class="op">.</span><span class="at">V</span>}]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"phf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> [<span class="st">"V (uniform, PHF=1.0)"</span>]<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">8</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"var(--text-muted)"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">11</span>})</span>
+<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="worked-example">
+<div class="lang-fa">
+<p><strong>مثال حل‌شده.</strong> شمارش میدانی یک راه شریانی نشان می‌دهد حجم ساعتیِ <span class="math inline">\(V = 1{,}000\)</span> veh/h و بیشترین حجم ۱۵ دقیقه‌ای درون آن ساعت <span class="math inline">\(V_{15} = 290\)</span> veh است.</p>
+<ul>
+<li>گام ۱: <span class="math inline">\(PHF = \dfrac{1000}{4 \times 290} = 0.862\)</span></li>
+<li>گام ۲: <span class="math inline">\(v = \dfrac{1000}{0.862} \approx 1160\)</span> veh/h</li>
+</ul>
+<p>یعنی اگرچه حجم متوسط ساعتی ۱۰۰۰ خودرو در ساعت است، تسهیل باید برای نرخ جریان معادل ۱۱۶۰ خودرو در ساعت ظرفیت داشته باشد — حدود ۱۶٪ بیشتر از میانگین ساده.</p>
+</div>
+<div class="lang-en">
+<p><strong>Worked example.</strong> A field count on an arterial shows an hourly volume of <span class="math inline">\(V = 1{,}000\)</span> veh/h, with the busiest 15 minutes of that hour carrying <span class="math inline">\(V_{15} = 290\)</span> veh.</p>
+<ul>
+<li>Step 1: <span class="math inline">\(PHF = \dfrac{1000}{4 \times 290} = 0.862\)</span></li>
+<li>Step 2: <span class="math inline">\(v = \dfrac{1000}{0.862} \approx 1160\)</span> veh/h</li>
+</ul>
+<p>So even though the average hourly volume is 1,000 vehicles, the facility needs to provide capacity for an equivalent flow rate of about 1,160 vehicles per hour — roughly 16% above the simple average.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="lang-fa">
+<p><strong>برداشت کلیدی:</strong> هر وقت در فصل‌های بعدی به یک ورودیِ «نرخ جریان» یا «v» برخوردید، به‌خاطر داشته باشید که این عدد از قبل شامل تعدیل PHF است — نه حجم خام ساعتی.</p>
+</div>
+<div class="lang-en">
+<p><strong>Key takeaway:</strong> whenever a later chapter asks for a “flow rate” or “v” input, remember it already has the PHF adjustment baked in — it’s not the raw hourly volume.</p>
+</div>
+</div>
+</div>
+<div class="lang-fa">
+<p>پیش به فصل بعدی: از این مفاهیم پایه شروع می‌کنیم و روی اولین تسهیل واقعی — بخش‌های پایه‌ی آزادراه — پیاده می‌کنیم.</p>
+</div>
+<div class="lang-en">
+<p>On to the next chapter: we’ll take these foundations and apply them to our first real facility type — basic freeway segments.</p>
+</div>
+
+
+<!-- -->
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<button id="lang-toggle-btn" type="button" aria-label="Toggle language / تغییر زبان">
+  <span class="lt-fa">🌐 فارسی</span>
+  <span aria-hidden="true">/</span>
+  <span class="lt-en">EN</span>
+</button>
+<script>
+(function(){
+  var KEY = "hcm7_lang";
+  function apply(lang){
+    document.body.classList.remove("lang-mode-fa", "lang-mode-en");
+    document.body.classList.add(lang === "en" ? "lang-mode-en" : "lang-mode-fa");
+    var btn = document.getElementById("lang-toggle-btn");
+    if (btn) btn.setAttribute("data-active", lang);
+  }
+  var saved = localStorage.getItem(KEY) || "fa";
+  apply(saved);
+  document.addEventListener("DOMContentLoaded", function(){
+    apply(localStorage.getItem(KEY) || "fa");
+    var btn = document.getElementById("lang-toggle-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function(){
+      var current = localStorage.getItem(KEY) || "fa";
+      var next = current === "fa" ? "en" : "fa";
+      localStorage.setItem(KEY, next);
+      apply(next);
+    });
+  });
+})();
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBwaGZfaW4gPSBJbnB1dHMuZm9ybSh7XHJcbiAgVjogSW5wdXRzLnJhbmdlKFsyMDAsIDMwMDBdLCB7dmFsdWU6IDEyMDAsIHN0ZXA6IDIwLCBsYWJlbDogXCLYrdis2YUg2LPYp9i52KrbjCAvIEhvdXJseSB2b2x1bWUgViAodmVoL2gpXCJ9KSxcclxuICBQSEY6IElucHV0cy5yYW5nZShbMC43MCwgMS4wMF0sIHt2YWx1ZTogMC45MCwgc3RlcDogMC4wMSwgbGFiZWw6IFwi2LbYsduM2Kgg2LPYp9i52Kog2KfZiNisIC8gUGVhayBob3VyIGZhY3RvciBQSEZcIn0pXHJcbn0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InBoZl92ID0gcGhmX2luLlYgLyBwaGZfaW4uUEhGXHJcbnBoZl92MTUgPSBwaGZfdiAvIDRcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8ZGl2IGNsYXNzPVwic3RhdC10aWxlXCI+XHJcbiAgPGRpdiBjbGFzcz1cInN0YXQtbGFiZWxcIj7Zhtix2K4g2KzYsduM2KfZhiDYp9mI2KwgLyBQZWFrIGZsb3cgcmF0ZSB2PC9kaXY+XHJcbiAgPGRpdiBjbGFzcz1cInN0YXQtdmFsdWVcIj4ke3BoZl92LnRvRml4ZWQoMCl9IDxzcGFuIHN0eWxlPVwiZm9udC1zaXplOjAuNTVlbVwiPnZlaC9oPC9zcGFuPjwvZGl2PlxyXG48L2Rpdj5gXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPGRpdiBjbGFzcz1cInN0YXQtdGlsZVwiPlxyXG4gIDxkaXYgY2xhc3M9XCJzdGF0LWxhYmVsXCI+2YXYudin2K/ZhCDYrdis2YUg27HbtSDYr9mC24zZgtmHIC8gRXF1aXZhbGVudCBW4oKB4oKFPC9kaXY+XHJcbiAgPGRpdiBjbGFzcz1cInN0YXQtdmFsdWVcIj4ke3BoZl92MTUudG9GaXhlZCgwKX0gPHNwYW4gc3R5bGU9XCJmb250LXNpemU6MC41NWVtXCI+dmVoLzE1bWluPC9zcGFuPjwvZGl2PlxyXG48L2Rpdj5gXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPGRpdiBjbGFzcz1cInN0YXQtdGlsZVwiPlxyXG4gIDxkaXYgY2xhc3M9XCJzdGF0LWxhYmVsXCI+2YXYp9iy2KfYryDYqNixINmF24zYp9mG2q/bjNmGIC8gU3VyZ2UgYWJvdmUgYXZlcmFnZTwvZGl2PlxyXG4gIDxkaXYgY2xhc3M9XCJzdGF0LXZhbHVlXCI+KyR7KChwaGZfdi9waGZfaW4uViAtIDEpICogMTAwKS50b0ZpeGVkKDApfSU8L2Rpdj5cclxuICA8ZGl2IGNsYXNzPVwic3RhdC1zdWJcIj7Zhtiz2KjYqiDYqNmHINmG2LHYriDbjNqp2YbZiNin2K7YqiAvIHZzLiBhIHBlcmZlY3RseSB1bmlmb3JtIGhvdXI8L2Rpdj5cclxuPC9kaXY+YFxyXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJwaGZfY3VydmUgPSBkMy5yYW5nZSg3MCwgMTAxKS5tYXAocCA9PiAoe3BoZjogcCAvIDEwMCwgdjogcGhmX2luLlYgLyAocCAvIDEwMCl9KSlcclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiUGxvdC5wbG90KHtcclxuICB3aWR0aDogTWF0aC5taW4oNzYwLCB3aWR0aCksXHJcbiAgaGVpZ2h0OiAzNDAsXHJcbiAgbWFyZ2luTGVmdDogNjAsXHJcbiAgeDoge2xhYmVsOiBcIlBIRiDihpJcIiwgZG9tYWluOiBbMC43MCwgMS4wMF19LFxyXG4gIHk6IHtsYWJlbDogXCLihpEg2YbYsdiuINis2LHbjNin2YYg2KfZiNisIC8gUGVhayBmbG93IHJhdGUgdiAodmVoL2gpXCIsIGdyaWQ6IHRydWV9LFxyXG4gIG1hcmtzOiBbXHJcbiAgICBQbG90LmxpbmUocGhmX2N1cnZlLCB7eDogXCJwaGZcIiwgeTogXCJ2XCIsIHN0cm9rZTogXCJ2YXIoLS1zZXJpZXMtMSlcIiwgc3Ryb2tlV2lkdGg6IDIuNX0pLFxyXG4gICAgUGxvdC5kb3QoW3twaGY6IHBoZl9pbi5QSEYsIHY6IHBoZl92fV0sIHt4OiBcInBoZlwiLCB5OiBcInZcIiwgcjogNiwgZmlsbDogXCJ2YXIoLS1zZXJpZXMtMSlcIiwgc3Ryb2tlOiBcInZhcigtLXRleHQtcHJpbWFyeSlcIn0pLFxyXG4gICAgUGxvdC5ydWxlWShbcGhmX2luLlZdLCB7c3Ryb2tlOiBcInZhcigtLXRleHQtbXV0ZWQpXCIsIHN0cm9rZURhc2hhcnJheTogXCI0LDNcIn0pLFxyXG4gICAgUGxvdC50ZXh0KFt7cGhmOiAwLjcwNSwgdjogcGhmX2luLlZ9XSwge3g6IFwicGhmXCIsIHk6IFwidlwiLCB0ZXh0OiBbXCJWICh1bmlmb3JtLCBQSEY9MS4wKVwiXSwgZHk6IC04LCB0ZXh0QW5jaG9yOiBcInN0YXJ0XCIsIGZpbGw6IFwidmFyKC0tdGV4dC1tdXRlZClcIiwgZm9udFNpemU6IDExfSlcclxuICBdXHJcbn0pXHJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgncGhmX2luJykifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="خوش آمدید | Welcome">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">خوش آمدید | Welcome</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./02-freeway-facilities.html" class="pagination-link" aria-label="۲. عملکرد آزادراه | 2. Freeway Facilities">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">۲. عملکرد آزادراه | 2. Freeway Facilities</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "۱. مبانی ظرفیت و سطح سرویس | 1. Capacity &amp; LOS Fundamentals"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>::: {.callout-note appearance="minimal"}</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>**متناظر با متن رسمی:** HCM7، جلد ۱ (مفاهیم)، فصل ۴ «مفاهیم عملیات ترافیک و ظرفیت» و فصل ۵ «مفاهیم کیفیت و سطح سرویس».</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>**Maps to the official text:** HCM7, Volume 1 (Concepts), Chapter 4 "Traffic Operations and Capacity Concepts" and Chapter 5 "Quality and Level-of-Service Concepts."</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## چرا این فصل مهم است | Why this chapter matters</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>پیش از آنکه سراغ یک آزادراه، تقاطع چراغ‌دار، یا تقاطع بدون چراغ برویم، باید زبان مشترک HCM را یاد بگیریم. تقریباً هر فصل HCM7 — از فصل ۱۰ تا ۲۴ — روی همین چند مفهوم بنا شده: **تقاضا**، **ظرفیت**، **نسبت حجم به ظرفیت**، و **سطح سرویس (LOS)**. اگر این چهار مفهوم را خوب بفهمید، خواندن هر فصل دیگر این کتاب بسیار ساده‌تر می‌شود.</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>Before we get to a freeway, a signalized intersection, or an unsignalized one, we need HCM's shared vocabulary. Nearly every methodological chapter in HCM7 — Chapters 10 through 24 — is built on the same handful of concepts: **demand**, **capacity**, the **volume-to-capacity ratio**, and **Level of Service (LOS)**. Get comfortable with these four, and every other chapter in this book gets a lot easier to read.</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## حجم، تقاضا، نرخ جریان: سه واژه‌ی شبیه به هم | Volume, demand, and flow rate: three similar-sounding terms</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**حجم (Volume, V)** — تعداد واقعی وسایل نقلیه‌ای که در یک بازه‌ی زمانی مشخص (معمولاً یک ساعت) از یک نقطه عبور می‌کنند؛ چیزی که با شمارش ترافیک اندازه می‌گیرید. واحد: veh/h.</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**تقاضا (Demand)** — حجمی که *می‌خواهد* از تسهیلات عبور کند، حتی اگر ظرفیت اجازه ندهد (در شرایط اشباع، تقاضای واقعی از حجم مشاهده‌شده بیشتر است چون برخی وسایل نقلیه در صف می‌مانند).</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**نرخ جریان (Flow Rate, v)** — معادل ساعتی حجمِ یک بازه‌ی کوتاه‌تر (معمولاً ۱۵ دقیقه)، وقتی آن بازه را به یک ساعت کامل تعمیم می‌دهیم. چون ترافیک در داخل یک ساعت یکنواخت نیست، HCM تحلیل را بر پایه‌ی نرخ جریانِ ۱۵ دقیقه‌ی اوج انجام می‌دهد، نه حجم کل ساعت.</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>**ظرفیت (Capacity, c)** حداکثر نرخ جریانی است که یک تسهیل می‌تواند در شرایط غالب (هندسه، ترافیک، کنترل) به‌طور معقول از خود عبور دهد — واحد آن هم veh/h است.</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Volume (V)** — the actual number of vehicles passing a point in a given period (usually one hour); what you get from a traffic count. Units: veh/h.</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Demand** — the volume that *wants* to use a facility, even if capacity won't allow it (under saturation, true demand exceeds observed volume because some vehicles are stuck in queue).</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Flow rate (v)** — the hourly equivalent of a shorter period (usually 15 minutes), projected up to a full hour. Because traffic isn't uniform within an hour, HCM analyses are based on the peak 15-minute flow rate, not the total hourly volume.</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>**Capacity (c)** is the maximum flow rate a facility can reasonably sustain under prevailing conditions (geometry, traffic, and control) — also in veh/h.</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## معادلات کلیدی | Key equations</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a><span class="fu">### ضریب ساعت اوج (PHF) | Peak Hour Factor (PHF)</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>ترافیک در داخل یک ساعت هرگز کاملاً یکنواخت نیست — همیشه یک بازه‌ی ۱۵ دقیقه‌ای «اوج‌تر» از بقیه وجود دارد. **ضریب ساعت اوج (Peak Hour Factor)** این ناهمواری را اندازه می‌گیرد: نسبت حجم کل ساعت به نرخ جریانِ ساعتیِ معادلِ ۱۵ دقیقه‌ی اوج.</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>Traffic is never perfectly uniform within an hour — there's always a "peakiest" 15-minute window. The **Peak Hour Factor** measures that unevenness: the ratio of the total hourly volume to the hourly-equivalent flow rate of the peak 15 minutes.</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>$$PHF = \frac{V}{4 \times V_{15}}$$</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>که در آن:</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> نماد <span class="pp">|</span> تعریف <span class="pp">|</span> واحد آمریکایی <span class="pp">|</span> واحد متریک <span class="pp">|</span></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $PHF$ <span class="pp">|</span> ضریب ساعت اوج (بدون بُعد، معمولاً ۰.۷۰ تا ۱.۰۰) <span class="pp">|</span> — <span class="pp">|</span> — <span class="pp">|</span></span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $V$ <span class="pp">|</span> حجم ساعتی <span class="pp">|</span> veh/h <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $V_{15}$ <span class="pp">|</span> حجم در ۱۵ دقیقه‌ی اوج ساعت تحلیل <span class="pp">|</span> veh/15min <span class="pp">|</span> veh/15min <span class="pp">|</span></span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>هرچه PHF به ۱.۰۰ نزدیک‌تر باشد، ترافیک یکنواخت‌تر است. مقادیر معمول در شهرهای بزرگ بین ۰.۸۵ تا ۰.۹۵ است.</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>با داشتن PHF، می‌توان جهت معادله را برعکس کرد و نرخ جریان اوج معادل را از حجم ساعتی به دست آورد:</span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>where:</span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Symbol <span class="pp">|</span> Definition <span class="pp">|</span> US units <span class="pp">|</span> Metric units <span class="pp">|</span></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $PHF$ <span class="pp">|</span> Peak hour factor (dimensionless, typically 0.70–1.00) <span class="pp">|</span> — <span class="pp">|</span> — <span class="pp">|</span></span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $V$ <span class="pp">|</span> Hourly volume <span class="pp">|</span> veh/h <span class="pp">|</span> veh/h <span class="pp">|</span></span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $V_{15}$ <span class="pp">|</span> Volume during the peak 15 min of the analysis hour <span class="pp">|</span> veh/15min <span class="pp">|</span> veh/15min <span class="pp">|</span></span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>The closer PHF is to 1.00, the more uniform traffic is. Typical big-city values run 0.85–0.95.</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>Once PHF is known, the equation can be flipped to get the peak-equivalent flow rate from the hourly volume:</span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>$$v = \frac{V}{PHF}$$</span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a><span class="fu">### نسبت حجم به ظرفیت (v/c) | Volume-to-capacity ratio (v/c)</span></span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>مهم‌ترین شاخصِ فشارِ ترافیکی در HCM، نسبت نرخ جریان تقاضا به ظرفیت است:</span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a>The single most important stress indicator in the HCM is the ratio of demand flow rate to capacity:</span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a>$$X = \frac{v}{c}$$</span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>وقتی $X &lt; 1$ ظرفیت کافی است؛ وقتی $X = 1$ تسهیل دقیقاً روی مرز ظرفیت کار می‌کند؛ و وقتی $X &gt; 1$ تقاضا از ظرفیت پیشی گرفته و صف به‌طور پیوسته رشد می‌کند (اشباع). در فصل‌های بعدی خواهید دید که X ورودی اصلیِ تقریباً هر فرمول تأخیر در HCM است.</span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a>When $X &lt; 1$ there's spare capacity; at $X = 1$ the facility runs exactly at its capacity edge; and when $X &gt; 1$ demand exceeds capacity and the queue grows without bound (oversaturation). In later chapters, you'll see X feed directly into nearly every HCM delay equation.</span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a><span class="fu">## مفهوم سطح سرویس (LOS) | The idea of Level of Service (LOS)</span></span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a>**سطح سرویس (Level of Service – LOS)** روشی است برای ترجمه‌ی یک عدد فنی (تأخیر، تراکم، سرعت، یا هر شاخص دیگر) به یک حرف قابل‌فهم از A (بهترین) تا F (بدترین) — دقیقاً مثل نمره دادن به کیفیت سفر از دید کاربر.</span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a>نکته‌ی مهمی که تازه‌واردها معمولاً از آن غافل می‌شوند: **معیار LOS برای هر نوع تسهیل فرق می‌کند.** «B بودن» در یک آزادراه به‌معنای چگالی کم است؛ «B بودن» در یک تقاطع چراغ‌دار به‌معنای تأخیر کم است. حتی آستانه‌های عددی هم بین انواع تقاطع فرق دارد — یک تقاطع بدون چراغ با ۳۰ ثانیه تأخیر می‌تواند LOS D بگیرد، در حالی‌که همان ۳۰ ثانیه در یک تقاطع چراغ‌دار فقط LOS C است؛ زیرا کاربران به‌طور طبیعی انتظار متفاوتی از این دو نوع تسهیل دارند. جدول زیر پیش‌نمایشی از فصل‌های بعدی است:</span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>**Level of Service (LOS)** translates a technical number — delay, density, speed, or some other measure — into a letter grade from A (best) to F (worst) that's easy to communicate, much like grading trip quality from the traveler's point of view.</span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a>A point newcomers often miss: **the LOS yardstick changes by facility type.** Being "LOS B" on a freeway means low density; being "LOS B" at a signalized intersection means low delay. Even the numeric thresholds differ between intersection types — an unsignalized intersection with 30 s of delay can be LOS D, while the same 30 s at a signalized intersection is only LOS C, because users naturally hold the two facility types to different expectations. The table below previews what's coming in later chapters:</span>
+<span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> نوع تسهیل / Facility <span class="pp">|</span> معیار LOS / LOS measure <span class="pp">|</span> فصل / Chapter <span class="pp">|</span></span>
+<span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> آزادراه (پایه) / Basic freeway segment <span class="pp">|</span> چگالی (pc/mi/ln) / Density <span class="pp">|</span> <span class="co">[</span><span class="ot">۲ / Ch. 2</span><span class="co">](02-freeway-facilities.qmd)</span> <span class="pp">|</span></span>
+<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> تقاطع چراغ‌دار / Signalized intersection <span class="pp">|</span> تأخیر کنترل (s/veh) / Control delay <span class="pp">|</span> <span class="co">[</span><span class="ot">۳ / Ch. 3</span><span class="co">](03-signalized-intersections.qmd)</span> <span class="pp">|</span></span>
+<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> تقاطع بدون چراغ / Unsignalized intersection <span class="pp">|</span> تأخیر کنترل (s/veh) / Control delay <span class="pp">|</span> <span class="co">[</span><span class="ot">۴ / Ch. 4</span><span class="co">](04-unsignalized-intersections.qmd)</span> <span class="pp">|</span></span>
+<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## ماشین‌حساب تعاملی: کاوشگر PHF | Interactive calculator: PHF explorer</span></span>
+<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a>با اسلایدرهای زیر بازی کنید تا ببینید چطور یک PHF پایین‌تر (ترافیک ناهموارتر) باعث می‌شود نرخ جریان اوجِ واقعی، به‌طرز چشمگیری از حجم متوسط ساعتی بیشتر شود — همان چیزی که طراحان باید برای آن ظرفیت در نظر بگیرند.</span>
+<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a>Play with the sliders below to see how a lower PHF (peakier traffic) pushes the true peak flow rate well above the average hourly volume — the number designers actually have to provide capacity for.</span>
+<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a>viewof phf_in <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a>  <span class="dt">V</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">200</span><span class="op">,</span> <span class="dv">3000</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">1200</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"حجم ساعتی / Hourly volume V (veh/h)"</span>})<span class="op">,</span></span>
+<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a>  <span class="dt">PHF</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.70</span><span class="op">,</span> <span class="fl">1.00</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.90</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"ضریب ساعت اوج / Peak hour factor PHF"</span>})</span>
+<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a>phf_v <span class="op">=</span> phf_in<span class="op">.</span><span class="at">V</span> <span class="op">/</span> phf_in<span class="op">.</span><span class="at">PHF</span></span>
+<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a>phf_v15 <span class="op">=</span> phf_v <span class="op">/</span> <span class="dv">4</span></span>
+<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-144"><a href="#cb8-144" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"result-card"</span><span class="dt">&gt;</span></span>
+<span id="cb8-147"><a href="#cb8-147" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-148"><a href="#cb8-148" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb8-149"><a href="#cb8-149" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;نرخ جریان اوج / Peak flow rate v&lt;/div&gt;</span></span>
+<span id="cb8-150"><a href="#cb8-150" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;</span><span class="sc">${</span>phf_v<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs"> &lt;span style="font-size:0.55em"&gt;veh/h&lt;/span&gt;&lt;/div&gt;</span></span>
+<span id="cb8-151"><a href="#cb8-151" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb8-152"><a href="#cb8-152" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-155"><a href="#cb8-155" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-156"><a href="#cb8-156" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb8-157"><a href="#cb8-157" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;معادل حجم ۱۵ دقیقه / Equivalent V₁₅&lt;/div&gt;</span></span>
+<span id="cb8-158"><a href="#cb8-158" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;</span><span class="sc">${</span>phf_v15<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs"> &lt;span style="font-size:0.55em"&gt;veh/15min&lt;/span&gt;&lt;/div&gt;</span></span>
+<span id="cb8-159"><a href="#cb8-159" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb8-160"><a href="#cb8-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-163"><a href="#cb8-163" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-164"><a href="#cb8-164" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="stat-tile"&gt;</span></span>
+<span id="cb8-165"><a href="#cb8-165" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-label"&gt;مازاد بر میانگین / Surge above average&lt;/div&gt;</span></span>
+<span id="cb8-166"><a href="#cb8-166" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-value"&gt;+</span><span class="sc">${</span>((phf_v<span class="op">/</span>phf_in<span class="op">.</span><span class="at">V</span> <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs">%&lt;/div&gt;</span></span>
+<span id="cb8-167"><a href="#cb8-167" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="stat-sub"&gt;نسبت به نرخ یکنواخت / vs. a perfectly uniform hour&lt;/div&gt;</span></span>
+<span id="cb8-168"><a href="#cb8-168" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb8-169"><a href="#cb8-169" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-170"><a href="#cb8-170" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb8-171"><a href="#cb8-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-172"><a href="#cb8-172" aria-hidden="true" tabindex="-1"></a><span class="fu">### نمودار حساسیت: نرخ جریان اوج در برابر PHF | Sensitivity chart: peak flow rate vs. PHF</span></span>
+<span id="cb8-173"><a href="#cb8-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-174"><a href="#cb8-174" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-175"><a href="#cb8-175" aria-hidden="true" tabindex="-1"></a>خط زیر نشان می‌دهد که با ثابت نگه‌داشتن حجم ساعتی (مقدار اسلایدر V)، نرخ جریان اوج معادل چطور با تغییر PHF از ۰.۷۰ تا ۱.۰۰ تغییر می‌کند. نقطه‌ی برجسته، مقدار فعلیِ اسلایدرهاست.</span>
+<span id="cb8-176"><a href="#cb8-176" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-177"><a href="#cb8-177" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-178"><a href="#cb8-178" aria-hidden="true" tabindex="-1"></a>The line below holds the hourly volume fixed (your V slider) and shows how the equivalent peak flow rate changes as PHF sweeps from 0.70 to 1.00. The highlighted point is your current slider setting.</span>
+<span id="cb8-179"><a href="#cb8-179" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-180"><a href="#cb8-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-183"><a href="#cb8-183" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-184"><a href="#cb8-184" aria-hidden="true" tabindex="-1"></a>phf_curve <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">70</span><span class="op">,</span> <span class="dv">101</span>)<span class="op">.</span><span class="fu">map</span>(p <span class="kw">=&gt;</span> ({<span class="dt">phf</span><span class="op">:</span> p <span class="op">/</span> <span class="dv">100</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> phf_in<span class="op">.</span><span class="at">V</span> <span class="op">/</span> (p <span class="op">/</span> <span class="dv">100</span>)}))</span>
+<span id="cb8-185"><a href="#cb8-185" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-186"><a href="#cb8-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-189"><a href="#cb8-189" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb8-190"><a href="#cb8-190" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb8-191"><a href="#cb8-191" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">760</span><span class="op">,</span> width)<span class="op">,</span></span>
+<span id="cb8-192"><a href="#cb8-192" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">340</span><span class="op">,</span></span>
+<span id="cb8-193"><a href="#cb8-193" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">60</span><span class="op">,</span></span>
+<span id="cb8-194"><a href="#cb8-194" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"PHF →"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.70</span><span class="op">,</span> <span class="fl">1.00</span>]}<span class="op">,</span></span>
+<span id="cb8-195"><a href="#cb8-195" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"↑ نرخ جریان اوج / Peak flow rate v (veh/h)"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb8-196"><a href="#cb8-196" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb8-197"><a href="#cb8-197" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(phf_curve<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"phf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--series-1)"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.5</span>})<span class="op">,</span></span>
+<span id="cb8-198"><a href="#cb8-198" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>([{<span class="dt">phf</span><span class="op">:</span> phf_in<span class="op">.</span><span class="at">PHF</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> phf_v}]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"phf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"var(--series-1)"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--text-primary)"</span>})<span class="op">,</span></span>
+<span id="cb8-199"><a href="#cb8-199" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([phf_in<span class="op">.</span><span class="at">V</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"var(--text-muted)"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4,3"</span>})<span class="op">,</span></span>
+<span id="cb8-200"><a href="#cb8-200" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([{<span class="dt">phf</span><span class="op">:</span> <span class="fl">0.705</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> phf_in<span class="op">.</span><span class="at">V</span>}]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"phf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"v"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> [<span class="st">"V (uniform, PHF=1.0)"</span>]<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">8</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"var(--text-muted)"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">11</span>})</span>
+<span id="cb8-201"><a href="#cb8-201" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb8-202"><a href="#cb8-202" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-203"><a href="#cb8-203" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-204"><a href="#cb8-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-205"><a href="#cb8-205" aria-hidden="true" tabindex="-1"></a>::: {.worked-example}</span>
+<span id="cb8-206"><a href="#cb8-206" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-207"><a href="#cb8-207" aria-hidden="true" tabindex="-1"></a>**مثال حل‌شده.** شمارش میدانی یک راه شریانی نشان می‌دهد حجم ساعتیِ $V = 1{,}000$ veh/h و بیشترین حجم ۱۵ دقیقه‌ای درون آن ساعت $V_{15} = 290$ veh است.</span>
+<span id="cb8-208"><a href="#cb8-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-209"><a href="#cb8-209" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>گام ۱: $PHF = \dfrac{1000}{4 \times 290} = 0.862$</span>
+<span id="cb8-210"><a href="#cb8-210" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>گام ۲: $v = \dfrac{1000}{0.862} \approx 1160$ veh/h</span>
+<span id="cb8-211"><a href="#cb8-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-212"><a href="#cb8-212" aria-hidden="true" tabindex="-1"></a>یعنی اگرچه حجم متوسط ساعتی ۱۰۰۰ خودرو در ساعت است، تسهیل باید برای نرخ جریان معادل ۱۱۶۰ خودرو در ساعت ظرفیت داشته باشد — حدود ۱۶٪ بیشتر از میانگین ساده.</span>
+<span id="cb8-213"><a href="#cb8-213" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-214"><a href="#cb8-214" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-215"><a href="#cb8-215" aria-hidden="true" tabindex="-1"></a>**Worked example.** A field count on an arterial shows an hourly volume of $V = 1{,}000$ veh/h, with the busiest 15 minutes of that hour carrying $V_{15} = 290$ veh.</span>
+<span id="cb8-216"><a href="#cb8-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-217"><a href="#cb8-217" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Step 1: $PHF = \dfrac{1000}{4 \times 290} = 0.862$</span>
+<span id="cb8-218"><a href="#cb8-218" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Step 2: $v = \dfrac{1000}{0.862} \approx 1160$ veh/h</span>
+<span id="cb8-219"><a href="#cb8-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-220"><a href="#cb8-220" aria-hidden="true" tabindex="-1"></a>So even though the average hourly volume is 1,000 vehicles, the facility needs to provide capacity for an equivalent flow rate of about 1,160 vehicles per hour — roughly 16% above the simple average.</span>
+<span id="cb8-221"><a href="#cb8-221" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-222"><a href="#cb8-222" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-223"><a href="#cb8-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-224"><a href="#cb8-224" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb8-225"><a href="#cb8-225" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-226"><a href="#cb8-226" aria-hidden="true" tabindex="-1"></a>**برداشت کلیدی:** هر وقت در فصل‌های بعدی به یک ورودیِ «نرخ جریان» یا «v» برخوردید، به‌خاطر داشته باشید که این عدد از قبل شامل تعدیل PHF است — نه حجم خام ساعتی.</span>
+<span id="cb8-227"><a href="#cb8-227" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-228"><a href="#cb8-228" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-229"><a href="#cb8-229" aria-hidden="true" tabindex="-1"></a>**Key takeaway:** whenever a later chapter asks for a "flow rate" or "v" input, remember it already has the PHF adjustment baked in — it's not the raw hourly volume.</span>
+<span id="cb8-230"><a href="#cb8-230" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-231"><a href="#cb8-231" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-232"><a href="#cb8-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-233"><a href="#cb8-233" aria-hidden="true" tabindex="-1"></a>::: {.lang-fa}</span>
+<span id="cb8-234"><a href="#cb8-234" aria-hidden="true" tabindex="-1"></a>پیش به فصل بعدی: از این مفاهیم پایه شروع می‌کنیم و روی اولین تسهیل واقعی — بخش‌های پایه‌ی آزادراه — پیاده می‌کنیم.</span>
+<span id="cb8-235"><a href="#cb8-235" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb8-236"><a href="#cb8-236" aria-hidden="true" tabindex="-1"></a>::: {.lang-en}</span>
+<span id="cb8-237"><a href="#cb8-237" aria-hidden="true" tabindex="-1"></a>On to the next chapter: we'll take these foundations and apply them to our first real facility type — basic freeway segments.</span>
+<span id="cb8-238"><a href="#cb8-238" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>ساخته‌شده با Quarto + Observable JS | Built with Quarto + Observable JS</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>غیررسمی و صرفاً آموزشی — جایگزین متن رسمی HCM نیست | Unofficial, educational use only — not a substitute for the official HCM</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
